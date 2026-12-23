@@ -7,7 +7,7 @@
 <meta name="description" content="Junte, divida, comprima, assine, numere, tarje, recorte, converta e faça OCR de PDFs direto no navegador. Seus arquivos nunca saem do seu aparelho. Sem limite, sem cadastro, funciona offline.">
 <meta name="theme-color" content="#5b4fe9">
 <meta property="og:title" content="Papelada · todas as ferramentas de PDF no seu navegador">
-<meta property="og:description" content="38 ferramentas de PDF num lugar só: sem upload, sem limite, sem cadastro.">
+<meta property="og:description" content="43 ferramentas de PDF num lugar só: sem upload, sem limite, sem cadastro.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.3.2/index.css">
@@ -304,6 +304,17 @@ dialog::backdrop{background:#0a0a1288;backdrop-filter:blur(3px)}
 .dlg input[type=text],.dlg input[type=number],.dlg input[type=password],.dlg select,.dlg textarea{width:100%;border:1px solid var(--ln);border-radius:11px;padding:10px 12px;background:var(--sf2);outline:0;transition:.15s}
 .dlg input:focus,.dlg select:focus,.dlg textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px #5b4fe922}
 .dlg textarea{min-height:230px;font:13px/1.5 ui-monospace,Consolas,monospace}
+#taPal{min-height:70px}
+.achados{max-height:46vh;overflow:auto;display:grid;gap:4px}
+.achados h5{margin:10px 0 2px;font-size:13px}.achados h5 small{color:var(--mu);font-weight:500}
+.achados label{display:flex;gap:8px;align-items:center;font-size:13px}.achados code{font-size:12.5px}.achados label small{color:var(--mu)}
+.bol{border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.bol.ok{border-color:#10b98166;background:#10b9810d}.bol.alerta{border-color:#f59e0b88;background:#f59e0b10}.bol.ruim{border-color:#ef444488;background:#ef444412}
+.bolt{font-weight:700;margin-bottom:8px}.bol.ok .bolt{color:#10b981}.bol.alerta .bolt{color:#f59e0b}.bol.ruim .bolt{color:#ef4444}
+.bol dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:0;font-size:13.5px}.bol dt{color:var(--mu)}.bol dd{margin:0;word-break:break-word}
+.bol .av{font-size:13px;margin:8px 0 0;line-height:1.45}
+.bcod{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}.bcod code{font-size:12.5px;word-break:break-all;flex:1;min-width:200px}
+.selo{display:inline-block;font-size:11px;font-weight:700;background:#047857;color:#fff;border-radius:6px;padding:1px 6px;margin-left:4px}
 .ops{display:grid;gap:8px}
 .ops label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--ln);border-radius:13px;padding:11px 13px;cursor:pointer;transition:.12s}
 .ops label:hover{border-color:var(--ln2)}
@@ -477,7 +488,7 @@ dialog::backdrop{background:#0a0a1288;backdrop-filter:blur(3px)}
       </div>
     </section>
   </div>
-  <footer>Feita com projetos de código aberto, todos rodando no seu navegador: <a href="https://github.com/Hopding/pdf-lib">pdf-lib</a>, <a href="https://github.com/mozilla/pdf.js">PDF.js</a>, <a href="https://github.com/naptha/tesseract.js">Tesseract.js</a>, <a href="https://github.com/jamsinclair/jSquash">jSquash (mozjpeg)</a>, <a href="https://github.com/dolanmiu/docx">docx</a>, <a href="https://github.com/SheetJS/sheetjs">SheetJS</a>, <a href="https://github.com/hoppergee/heic-to">heic-to</a>, <a href="https://github.com/kpdecker/jsdiff">jsdiff</a>, <a href="https://github.com/VolodymyrBaydalka/docxjs">docx-preview</a>, <a href="https://github.com/zumerlab/snapdom">snapdom</a>, <a href="https://github.com/aiden0z/pptx-renderer">pptx-renderer</a>, <a href="https://github.com/digitalbazaar/forge">node-forge</a>, <a href="https://github.com/foliojs/fontkit">fontkit</a>, fontes <a href="https://fontsource.org">Fontsource</a>, LibreOffice via <a href="https://zetaoffice.net">ZetaOffice</a> e <a href="https://github.com/smither777/pdfsmaller-pdfencryptlite">pdf-encrypt-lite</a>.<br>Sem anúncios, sem rastreamento, sem cookies · <a href="https://github.com/GabrielDlara22/papelada">código aberto (MIT)</a></footer>
+  <footer>Feita com projetos de código aberto, todos rodando no seu navegador: <a href="https://github.com/Hopding/pdf-lib">pdf-lib</a>, <a href="https://github.com/mozilla/pdf.js">PDF.js</a>, <a href="https://github.com/naptha/tesseract.js">Tesseract.js</a>, <a href="https://github.com/jamsinclair/jSquash">jSquash (mozjpeg)</a>, <a href="https://github.com/dolanmiu/docx">docx</a>, <a href="https://github.com/SheetJS/sheetjs">SheetJS</a>, <a href="https://github.com/hoppergee/heic-to">heic-to</a>, <a href="https://github.com/kpdecker/jsdiff">jsdiff</a>, <a href="https://github.com/VolodymyrBaydalka/docxjs">docx-preview</a>, <a href="https://github.com/zumerlab/snapdom">snapdom</a>, <a href="https://github.com/aiden0z/pptx-renderer">pptx-renderer</a>, <a href="https://github.com/digitalbazaar/forge">node-forge</a>, <a href="https://github.com/foliojs/fontkit">fontkit</a>, fontes <a href="https://fontsource.org">Fontsource</a>, LibreOffice via <a href="https://zetaoffice.net">ZetaOffice</a>, <a href="https://github.com/gitbrent/PptxGenJS">PptxGenJS</a> e <a href="https://github.com/smither777/pdfsmaller-pdfencryptlite">pdf-encrypt-lite</a>.<br>Sem anúncios, sem rastreamento, sem cookies · <a href="https://github.com/GabrielDlara22/papelada">código aberto (MIT)</a></footer>
 </div>
 
 <!-- ======================= ÁREA DE TRABALHO ======================= -->
@@ -603,7 +614,12 @@ const ICS = {
 ICS.word2pdf = ICS.word; ICS.excel2pdf = ICS.excel;
 ICS.editar = '<path d="M4 7V5h12v2M10 5v13M8 18h4"/><path d="M15 13h5M17.5 11v9M15.5 20h4"/>';
 ICS.lote = '<rect x="7" y="7" width="13" height="15" rx="2"/><path d="M4 17V5a2 2 0 0 1 2-2h10"/><path d="m10.5 14.5 2 2 4-4"/>';
-ICS.pdfa = '<path d="M21 8v13H3V8"/><path d="M1 3h22v5H1zM10 12h4"/>';
+ICS.tarjaauto = '<rect x="3" y="9" width="11" height="4" rx="1" fill="currentColor"/><path d="M3 17h14M3 5h8"/><path d="M18 3l1 2.2 2.2 1-2.2 1L18 9.4l-1-2.2-2.2-1 2.2-1z"/>';
+ICS.verificar = '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>';
+ICS.boleto = '<path d="M3 5v14M6 5v14M8 5v14M11 5v14M15 5v14M17 5v14M21 5v14"/>';
+ICS.pdf2ppt = '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M8 21h8M7 8h6M7 12h10"/>';
+ICS.reparar = '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>';
+ICS.pdfa ='<path d="M21 8v13H3V8"/><path d="M1 3h22v5H1zM10 12h4"/>';
 ICS.ppt2pdf ='<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M8 21h8"/><path d="M8 13V9h2.5a1.5 1.5 0 0 1 0 3H8"/><path d="M14 13l2-4 2 4"/>';
 ICS.certificado = '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9h6M7 12h4"/><circle cx="16.5" cy="15.5" r="3"/><path d="m15 18-1 4 2.5-1.2L19 22l-1-4"/>';
 const ic = (n, extra = '') => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" ${extra}>${ICS[n] || ''}</svg>`;
@@ -634,7 +650,8 @@ const LIB = {
   docx: 'https://cdn.jsdelivr.net/npm/docx@9.19.0/dist/index.iife.js',
   xlsx: 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js',
   forge: 'https://cdn.jsdelivr.net/npm/node-forge@1.4.5/dist/forge.min.js',
-  fontkit: 'https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js'
+  fontkit: 'https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js',
+  pptx: 'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js'
 };
 const MODS = { moz: 'https://cdn.jsdelivr.net/npm/@jsquash/jpeg@1.6.0/encode.js', heic: 'https://cdn.jsdelivr.net/npm/heic-to@1.6.7/dist/heic-to.js', docxprev: 'https://cdn.jsdelivr.net/npm/docx-preview@0.3.6/+esm', snap: 'https://cdn.jsdelivr.net/npm/@zumer/snapdom@3.11.0/+esm', pptx: 'https://cdn.jsdelivr.net/npm/@aiden0z/pptx-renderer@1.4.0/dist/aiden0z-pptx-renderer.browser.es.js' };
 const EXT_OFFICE = /\.(docx|pptx|xlsx|xlsm|xls|ods|csv)$/i;
@@ -1485,17 +1502,22 @@ const TOOLS = [
   { id: 'ocr', cat: 'conv', t: 'OCR: PDF pesquisável', d: 'Lê o texto de documentos escaneados para buscar e copiar.', c: '#9333ea' },
   { id: 'word', cat: 'conv', t: 'PDF para Word', d: 'Vira um .docx editável, com parágrafos, títulos e negrito.', c: '#2b579a', novo: 1 },
   { id: 'excel', cat: 'conv', t: 'PDF para Excel', d: 'Tabelas viram planilha, e "R$ 1.250,00" já vira número.', c: '#217346', novo: 1 },
+  { id: 'pdf2ppt', cat: 'conv', t: 'PDF para PowerPoint', d: 'Cada página vira um slide, com o texto editável por cima.', c: '#c43e1c', novo: 1 },
   { id: 'extimg', cat: 'conv', t: 'Tirar as imagens do PDF', d: 'Salva as fotos de dentro do PDF na qualidade original.', c: '#c026d3', novo: 1 },
   { id: 'texto', cat: 'conv', t: 'PDF para texto', d: 'Copie todo o texto do PDF de uma vez.', c: '#475569' },
   { id: 'scanner', cat: 'conv', t: 'Digitalizar papel', d: 'Use a câmera do celular para transformar papel em PDF.', c: '#0284c7', link: 'https://gabrieldlara22.github.io/digitaliza/' },
   { id: 'comprimir', cat: 'otim', t: 'Comprimir PDF', d: 'Deixa o arquivo bem menor para mandar por e-mail ou WhatsApp.', c: '#0e9f6e' },
   { id: 'lote', cat: 'otim', t: 'Vários PDFs de uma vez', d: 'Comprima, proteja ou numere dezenas de PDFs separados e baixe um .zip.', c: '#4f46e5', novo: 1, livre: 1 },
+  { id: 'reparar', cat: 'otim', t: 'Reparar PDF', d: 'Recupera PDF que não abre: cortado no download, com defeito ou mal gerado.', c: '#57534e', novo: 1, livre: 1 },
   { id: 'cinza', cat: 'otim', t: 'Preto e branco', d: 'Converte para tons de cinza, bom para imprimir.', c: '#52525b' },
   { id: 'nup', cat: 'otim', t: 'Várias páginas por folha', d: '2, 4 ou 6 páginas por folha para imprimir gastando menos.', c: '#16a34a', novo: 1 },
   { id: 'tarjar', cat: 'priv', t: 'Tarjar de verdade', d: 'Esconda CPF, valores e nomes: o texto embaixo some de fato.', c: '#3f3f46' },
   { id: 'certificado', cat: 'priv', t: 'Assinatura com certificado', d: 'Assine com seu certificado digital A1 (ICP-Brasil). Tem validade jurídica.', c: '#0f766e', novo: 1 },
   { id: 'proteger', cat: 'priv', t: 'Proteger com senha', d: 'Só abre quem tiver a senha. Dá para bloquear cópia e impressão.', c: '#b91c1c', novo: 1 },
   { id: 'senha', cat: 'priv', t: 'Remover senha', d: 'Abra com a senha uma vez e baixe o PDF sem proteção.', c: '#b7791f' },
+  { id: 'tarjaauto', cat: 'priv', t: 'Tarja automática (LGPD)', d: 'Acha sozinho CPF, CNPJ, RG, e-mail, telefone e cartão, confere os dígitos e tarja de verdade.', c: '#18181b', novo: 1 },
+  { id: 'verificar', cat: 'priv', t: 'Verificar assinatura digital', d: 'Quem assinou, quando, e se o PDF foi mexido depois. Sem enviar o arquivo.', c: '#047857', novo: 1, livre: 1 },
+  { id: 'boleto', cat: 'priv', t: 'Conferir boleto', d: 'Lê o código, confere os dígitos, banco, valor e vencimento. Ajuda a pegar boleto adulterado.', c: '#b45309', novo: 1 },
   { id: 'meta', cat: 'priv', t: 'Limpar dados escondidos', d: 'Sai sem autor, programa e histórico, ou com os dados que você definir.', c: '#0e7490' }
 ];
 const T = id => TOOLS.find(t => t.id === id);
@@ -1551,9 +1573,312 @@ $('#dlg').addEventListener('close', () => { if (dlgFechar) { const f = dlgFechar
 const val = id => $('#' + id).value, marcado = n => { const r = document.querySelector(`input[name="${n}"]:checked`); return r && r.value; };
 const alvoTxt = () => sel.size ? `as ${sel.size} páginas selecionadas` : `todas as ${S.pages.length} páginas`;
 
+/* =================== ferramentas que quase ninguém tem =================== */
+const escolheArquivo = accept => new Promise(r => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; i.onchange = () => r(i.files[0]); i.click(); });
+const soDig = s => s.replace(/\D/g, '');
+const cpfOk = s => { const d = soDig(s); if (d.length !== 11 || /^(\d)\1+$/.test(d)) return false; for (const n of [9, 10]) { let sm = 0; for (let i = 0; i < n; i++) sm += +d[i] * (n + 1 - i); if ((sm * 10) % 11 % 10 !== +d[n]) return false; } return true; };
+const cnpjOk = s => { const d = soDig(s); if (d.length !== 14 || /^(\d)\1+$/.test(d)) return false; const dv = n => { let sm = 0, p = n - 7; for (let i = 0; i < n; i++) { sm += +d[i] * p--; if (p < 2) p = 9; } const r = sm % 11; return r < 2 ? 0 : 11 - r; }; return dv(12) === +d[12] && dv(13) === +d[13]; };
+const luhnOk = s => { const d = soDig(s); if (d.length < 13 || d.length > 19) return false; let sm = 0; for (let i = 0; i < d.length; i++) { let v = +d[d.length - 1 - i]; if (i % 2) { v *= 2; if (v > 9) v -= 9; } sm += v; } return sm % 10 === 0; };
+const pisOk = s => { const d = soDig(s); if (d.length !== 11) return false; const w = [3, 2, 9, 8, 7, 6, 5, 4, 3, 2]; let sm = 0; for (let i = 0; i < 10; i++) sm += +d[i] * w[i]; let v = 11 - sm % 11; if (v >= 10) v = 0; return v === +d[10]; };
+const DADOS = [
+  ['cpf', 'CPF', 'com dígito verificador conferido', /\b\d{3}\.?\d{3}\.?\d{3}[-–.\s]?\d{2}\b/g, cpfOk, 1],
+  ['cnpj', 'CNPJ', 'com dígito verificador conferido', /\b\d{2}\.?\d{3}\.?\d{3}\/?\d{4}[-–]?\d{2}\b/g, cnpjOk, 1],
+  ['rg', 'RG', 'no formato 12.345.678-9', /\b\d{1,2}\.\d{3}\.\d{3}[-–][\dxX]\b/g, null, 1],
+  ['email', 'E-mail', '', /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, null, 1],
+  ['tel', 'Telefone e celular', '(41) 99999-9999 e parecidos', /(?:\+?55\s?)?(?:\(\d{2}\)|\b\d{2})\s?9?\d{4}[-\s.]\d{4}\b/g, null, 1],
+  ['cartao', 'Cartão de crédito', 'só os que passam na conta de verificação', /\b\d{4}([ -]?)\d{4}\1\d{4}\1\d{1,7}\b/g, luhnOk, 1],
+  ['pis', 'PIS / NIS / NIT', 'com dígito conferido', /\b\d{3}\.\d{5}\.\d{2}-\d\b/g, pisOk, 1],
+  ['cep', 'CEP', '', /\b\d{5}-\d{3}\b/g, null, 0]
+];
+// texto da página com a posição de cada letra (para achar e tarjar só o trecho certo)
+const ctxLetra = document.createElement('canvas').getContext('2d');
+async function textoComPosicao(p) {
+  const s = SRC[p.src], pg = await s.pdf.getPage(p.i + 1), tc = await pg.getTextContent();
+  let txt = '', ant = null; const pos = [];
+  for (const t of tc.items) {
+    if (!t.str) { if (t.hasEOL) { txt += '\n'; pos.push(null); ant = null; } continue; }
+    const [a, b, c, d, x, y] = t.transform, horiz = Math.abs(b) < .01 && Math.abs(c) < .01 && a > 0, sz = Math.abs(d) || Math.hypot(c, d) || 10;
+    if (ant) { if (Math.abs(ant.y - y) > sz * .5) { txt += '\n'; pos.push(null); } else if (x - ant.x2 > sz * .15 && !/\s$/.test(txt) && !/^\s/.test(t.str)) { txt += ' '; pos.push(null); } }
+    ctxLetra.font = `100px ${(tc.styles[t.fontName] || {}).fontFamily || 'sans-serif'}`;
+    const ws = [...t.str].map(ch => ctxLetra.measureText(ch).width), tot = ws.reduce((m, v) => m + v, 0) || 1; let acc = 0;
+    for (let i = 0; i < ws.length; i++) { const x0 = x + t.width * acc / tot; acc += ws[i]; pos.push(horiz ? { x0, x1: x + t.width * acc / tot, y, sz } : null); }
+    txt += [...t.str].join(''); ant = { x2: x + t.width, y };
+    if (t.hasEOL) { txt += '\n'; pos.push(null); ant = null; }
+  }
+  return { txt: [...txt], pos, str: txt };
+}
+function caixasDoTrecho(p, pos, i0, i1) { // junta as letras por linha e devolve caixas normalizadas (ângulo 0)
+  const inf = infoDe(p), linhas = new Map();
+  for (let i = i0; i < i1; i++) { const q = pos[i]; if (!q) continue; const k = Math.round(q.y); const l = linhas.get(k); if (l) { l.x0 = Math.min(l.x0, q.x0); l.x1 = Math.max(l.x1, q.x1); l.sz = Math.max(l.sz, q.sz); } else linhas.set(k, { ...q }); }
+  return [...linhas.values()].map(l => { const top = l.y + l.sz * .9, bot = l.y - l.sz * .3, pad = l.sz * .08; return { x: (l.x0 - pad - inf.ox) / inf.w, y: 1 - (top - inf.oy) / inf.h, w: (l.x1 - l.x0 + 2 * pad) / inf.w, h: (top - bot) / inf.h }; });
+}
+const mascara = s => s.replace(/[\dA-Za-z](?=.{2})/g, (c, i) => i < 3 ? c : '•');
+function dlgTarjaAuto() {
+  const lista = sel.size ? alvos() : S.pages;
+  abreDlg({ tool: 'tarjaauto', sub: `Procura em ${alvoTxt()} e marca cada ocorrência com uma tarja preta de verdade (o texto embaixo some do arquivo ao baixar). CPF, CNPJ, cartão e PIS só entram se os dígitos verificadores baterem, para não tarjar número qualquer.`,
+    corpo: `<div class="ops">${DADOS.map(([k, n, s, , , on]) => `<label><input type="checkbox" name="ta" value="${k}" ${on ? 'checked' : ''}><span><b>${n}</b>${s ? `<small>${s}</small>` : ''}</span></label>`).join('')}</div><label class="f" style="margin-top:12px">Também tarjar estas palavras ou nomes (um por linha)</label><textarea id="taPal" rows="3" placeholder="Maria da Silva&#10;Salário"></textarea>` },
+    [{ t: 'Cancelar', fn: () => { } }, { t: 'Procurar', pri: true, ic: 'buscar', fn: () => { tarjaAuto(lista, $$('input[name=ta]:checked').map(i => i.value), val('taPal').split(/\n+/).map(s => s.trim()).filter(s => s.length > 1)); } }]);
+}
+async function tarjaAuto(lista, tipos, palavras) {
+  try {
+    const regras = DADOS.filter(d => tipos.includes(d[0])).map(([k, n, , re, ok]) => ({ k, n, re, ok }));
+    if (palavras.length) regras.push({ k: 'pal', n: 'Palavras escolhidas', re: new RegExp(palavras.map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')).join('|'), 'gi') });
+    const achados = [], semTexto = []; let n = 0;
+    for (const p of lista) {
+      busy('Procurando dados pessoais…', ++n / lista.length, `página ${n} de ${lista.length}`); if (!p.src) continue;
+      const T_ = await textoComPosicao(p); if (T_.str.replace(/\s/g, '').length < 5) { semTexto.push(S.pages.indexOf(p) + 1); continue; }
+      const usados = [];
+      // os índices do regex são em unidades UTF-16; a lista de posições é por letra: converte
+      const idx = []; { let u = 0; T_.txt.forEach((ch, i) => { for (let j = 0; j < ch.length; j++) idx[u++] = i; }); idx[u] = T_.txt.length; }
+      for (const r of regras) for (const m of T_.str.matchAll(r.re)) {
+        if (r.ok && !r.ok(m[0])) continue;
+        const a = idx[m.index], b = idx[m.index + m[0].length]; if (usados.some(([x, y]) => a < y && b > x)) continue; usados.push([a, b]);
+        const caixas = caixasDoTrecho(p, T_.pos, a, b); if (caixas.length) achados.push({ p, k: r.k, n: r.n, txt: m[0], caixas });
+      }
+    }
+    busyOff();
+    if (!achados.length) return toast(semTexto.length ? `Nada encontrado. ${semTexto.length} página(s) não têm texto (escaneadas): rode o OCR antes.` : 'Não achei nenhum dado desses no documento', 6000, 'info');
+    const porTipo = {}; achados.forEach(a => (porTipo[a.n] ||= []).push(a));
+    abreDlg({ tool: 'tarjaauto', titulo: `Achei ${achados.length} dado${achados.length > 1 ? 's' : ''} para tarjar`, sub: 'Desmarque o que não quer esconder.' + (semTexto.length ? ` As páginas ${semTexto.join(', ')} não têm texto (escaneadas): rode o OCR nelas antes.` : ''),
+      corpo: `<div class="achados">${Object.entries(porTipo).map(([n, l]) => `<h5>${n} <small>${l.length}</small></h5>` + l.map(a => `<label><input type="checkbox" checked data-a="${achados.indexOf(a)}"> <code>${esc(mascara(a.txt))}</code> <small>pág. ${S.pages.indexOf(a.p) + 1}</small></label>`).join('')).join('')}</div>` },
+      [{ t: 'Cancelar', fn: () => { } }, { t: 'Tarjar', pri: true, ic: 'tarjar', fn: () => {
+        const esc_ = $$('.achados input:checked').map(i => achados[+i.dataset.a]); if (!esc_.length) return; marca();
+        for (const a of esc_) for (const b of a.caixas) a.p.ov.push({ t: 'tarja', ang: 0, box: b, auto: 1 });
+        atualiza(); toast(`${esc_.length} tarja${esc_.length > 1 ? 's' : ''} colocada${esc_.length > 1 ? 's' : ''}. Confira as páginas e baixe: o texto embaixo some de verdade.`, 6500, 'tarjar');
+      } }]);
+  } catch (e) { busyOff(); console.error(e); toast('Erro ao procurar: ' + e.message, 7000); }
+}
+
+/* ---- boleto: lê a linha digitável, confere os dígitos e compara com o que está escrito ---- */
+const BANCOS = { '001': 'Banco do Brasil', '033': 'Santander', '104': 'Caixa', '237': 'Bradesco', '341': 'Itaú', '260': 'Nubank', '077': 'Inter', '336': 'C6', '756': 'Sicoob', '748': 'Sicredi', '041': 'Banrisul', '422': 'Safra', '212': 'Original', '655': 'Votorantim', '070': 'BRB', '004': 'Banco do Nordeste', '021': 'Banestes', '085': 'Ailos', '136': 'Unicred', '380': 'PicPay', '323': 'Mercado Pago', '290': 'PagBank', '197': 'Stone', '403': 'Cora', '208': 'BTG Pactual', '389': 'Mercantil', '047': 'Banese', '037': 'Banpará', '003': 'Banco da Amazônia', '746': 'Modal', '643': 'Pine', '630': 'Letsbank', '079': 'PicPay Bank', '102': 'XP', '348': 'XP', '274': 'Grafeno', '332': 'Acesso', '461': 'Asaas', '536': 'Neon' };
+const SEGMENTOS = { 1: 'Prefeitura', 2: 'Saneamento (água/esgoto)', 3: 'Energia elétrica e gás', 4: 'Telecomunicações', 5: 'Órgãos do governo', 6: 'Carnê / empresas', 7: 'Multa de trânsito', 9: 'Uso do banco' };
+const mod10 = n => { let s = 0, m = 2; for (let i = n.length - 1; i >= 0; i--) { const v = +n[i] * m; s += v > 9 ? v - 9 : v; m = m === 2 ? 1 : 2; } return (10 - s % 10) % 10; };
+const mod11 = (n, arr) => { let s = 0, m = 2; for (let i = n.length - 1; i >= 0; i--) { s += +n[i] * m; m = m === 9 ? 2 : m + 1; } const r = s % 11; if (arr) return r < 2 ? 0 : r === 10 ? 1 : 11 - r; const d = 11 - r; return d === 0 || d >= 10 ? 1 : d; };
+const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+function lerBoleto(dig) {
+  if (dig.length === 47) {
+    const cb = dig.slice(0, 4) + dig[32] + dig.slice(33, 47) + dig.slice(4, 9) + dig.slice(10, 20) + dig.slice(21, 31);
+    const campos = mod10(dig.slice(0, 9)) === +dig[9] && mod10(dig.slice(10, 20)) === +dig[20] && mod10(dig.slice(21, 31)) === +dig[31];
+    const geral = mod11(cb.slice(0, 4) + cb.slice(5)) === +cb[4], fator = +dig.slice(33, 37), valor = +dig.slice(37) / 100;
+    let venc = null;
+    if (fator) { const dia = 864e5, hoje = Date.now(), c1 = Date.UTC(1997, 9, 7) + fator * dia, c2 = Date.UTC(2025, 1, 22) + (fator - 1000) * dia; venc = new Date(Math.abs(c1 - hoje) < Math.abs(c2 - hoje) ? c1 : c2); }
+    return { tipo: 'Boleto bancário', banco: dig.slice(0, 3), nomeBanco: BANCOS[dig.slice(0, 3)] || 'banco ' + dig.slice(0, 3), ok: campos && geral, valor, venc, linha: `${dig.slice(0, 5)}.${dig.slice(5, 10)} ${dig.slice(10, 15)}.${dig.slice(15, 21)} ${dig.slice(21, 26)}.${dig.slice(26, 32)} ${dig[32]} ${dig.slice(33)}` };
+  }
+  if (dig.length === 48 && dig[0] === '8') {
+    const bl = [0, 1, 2, 3].map(i => dig.slice(i * 12, i * 12 + 12)), arr = +dig[2] >= 8;
+    const ok = bl.every(b => (arr ? mod11(b.slice(0, 11), 1) : mod10(b.slice(0, 11))) === +b[11]);
+    const cb = bl.map(b => b.slice(0, 11)).join(''), real = /[68]/.test(dig[2]), sem = cb.slice(0, 3) + cb.slice(4);
+    const geral = (arr ? mod11(sem, 1) : mod10(sem)) === +cb[3];
+    return { tipo: 'Conta / tributo (arrecadação)', segmento: SEGMENTOS[cb[1]] || 'outro', ok: ok && geral, valor: real ? +cb.slice(4, 15) / 100 : null, venc: null, linha: bl.map(b => b.slice(0, 11) + '-' + b[11]).join(' ') };
+  }
+  return null;
+}
+async function confereBoleto() {
+  try {
+    const lista = sel.size ? alvos() : S.pages, achou = [], vistos = new Set(); let txtTudo = '';
+    for (const p of lista) {
+      if (!p.src) continue; const T_ = await textoComPosicao(p), s = T_.str; txtTudo += '\n' + s;
+      const cands = [...s.matchAll(/\d{5}[.\s]?\d{5}\s*\d{5}[.\s]?\d{6}\s*\d{5}[.\s]?\d{6}\s*\d\s*\d{14}/g), ...s.matchAll(/(?<!\d)\d{47,48}(?!\d)/g), ...s.matchAll(/8\d{10}[-\s]?\d\s*\d{11}[-\s]?\d\s*\d{11}[-\s]?\d\s*\d{11}[-\s]?\d/g)];
+      for (const m of cands) { const d = soDig(m[0]); if (vistos.has(d)) continue; const b = lerBoleto(d); if (b) { vistos.add(d); achou.push({ ...b, pag: S.pages.indexOf(p) + 1, txtPag: s }); } }
+    }
+    if (!achou.length) return toast(txtTudo.replace(/\s/g, '').length < 20 ? 'Este boleto é imagem (escaneado/foto): rode o OCR primeiro e depois confira.' : 'Não achei a linha digitável de um boleto neste documento', 6500, 'info');
+    const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const html = achou.map(b => {
+      const txtTudo = b.txtPag, tn = norm(txtTudo); // compara com o que está escrito na mesma página do código
+    const valoresEscritos = [...txtTudo.matchAll(/\d{1,3}(?:\.\d{3})*,\d{2}/g)].map(m => +m[0].replace(/\./g, '').replace(',', '.'));
+    const datasEscritas = [...txtTudo.matchAll(/\b(\d{2})\/(\d{2})\/(\d{4})\b/g)].map(m => `${m[3]}-${m[2]}-${m[1]}`);
+      const avisos = [];
+      if (!b.ok) avisos.push('Os dígitos verificadores <b>não batem</b>: o código foi digitado ou alterado errado. Não pague por este código.');
+      if (b.nomeBanco && BANCOS[b.banco]) { const chave = norm(b.nomeBanco).split(' ').filter(w => w.length > 2 && !['banco', 'do', 'da'].includes(w)); if (chave.length && !chave.some(w => tn.includes(w)) && !tn.includes(b.banco + '-')) avisos.push(`O código manda o dinheiro para o <b>${b.nomeBanco}</b>, mas não achei esse banco escrito no boleto. Golpistas trocam o código e mantêm o logotipo: confira antes de pagar.`); }
+      if (b.valor && valoresEscritos.length && !valoresEscritos.some(v => Math.abs(v - b.valor) < .005)) avisos.push(`O valor do código (${brl(b.valor)}) não aparece escrito no boleto.`);
+      if (b.venc && datasEscritas.length && !datasEscritas.includes(b.venc.toISOString().slice(0, 10))) avisos.push('A data de vencimento do código não aparece escrita no boleto.');
+      const linhas = [['Tipo', b.tipo], b.nomeBanco ? ['Banco que recebe', b.nomeBanco] : ['Segmento', b.segmento], ['Valor', b.valor ? brl(b.valor) : 'não informado no código'], ['Vencimento', b.venc ? b.venc.toLocaleDateString('pt-BR', { timeZone: 'UTC' }) : 'sem data no código'], ['Dígitos verificadores', b.ok ? '✔ conferidos' : '✘ errados'], ['Página', b.pag]];
+      return `<div class="bol ${avisos.length ? 'alerta' : 'ok'}"><div class="bolt">${avisos.length ? '⚠ Confira antes de pagar' : '✔ Tudo confere'}</div><dl>${linhas.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>${avisos.map(a => `<p class="av">${a}</p>`).join('')}<div class="bcod"><code>${b.linha}</code><button class="btn sm" data-copia="${soDig(b.linha)}">${ic('copiar')}Copiar</button></div></div>`;
+    }).join('');
+    abreDlg({ tool: 'boleto', titulo: achou.length > 1 ? `${achou.length} boletos encontrados` : 'Boleto conferido', sub: 'Tudo conferido aqui no seu aparelho. A Papelada não consegue saber quem é o dono da conta: confira também o nome do beneficiário no app do banco, antes de confirmar o pagamento.', corpo: html },
+      [{ t: 'Fechar', pri: true, fn: () => { } }]);
+    $$('[data-copia]').forEach(b => b.onclick = async () => { await navigator.clipboard.writeText(b.dataset.copia).catch(() => { }); toast('Código copiado: cole no app do banco', 2500, 'check'); });
+  } catch (e) { console.error(e); toast('Erro ao ler o boleto: ' + e.message, 7000); }
+}
+
+/* ---- verificar assinaturas digitais (PAdES / CAdES / PKCS#7) sem enviar o arquivo ---- */
+async function verificaEC(spki, A, hash, dadosBin, sigBin) { // assinatura com chave de curva elíptica (ECDSA), pela criptografia do navegador
+  if (A.derToOid(spki.value[0].value[0].value) !== '1.2.840.10045.2.1') return null;
+  const curva = { '1.2.840.10045.3.1.7': ['P-256', 32], '1.3.132.0.34': ['P-384', 48], '1.3.132.0.35': ['P-521', 66] }[A.derToOid(spki.value[0].value[1].value)]; if (!curva) return null;
+  const u8 = s => Uint8Array.from(s, ch => ch.charCodeAt(0));
+  const chave = await crypto.subtle.importKey('spki', u8(A.toDer(spki).getBytes()), { name: 'ECDSA', namedCurve: curva[0] }, false, ['verify']);
+  const rs = A.fromDer(sigBin).value.map(i => { let v = i.value.replace(/^\x00+/, ''); return '\x00'.repeat(Math.max(0, curva[1] - v.length)) + v; }).join('');
+  return crypto.subtle.verify({ name: 'ECDSA', hash }, chave, u8(rs), u8(dadosBin));
+}
+async function verificaAssinaturas(arq) {
+  const f = arq || await escolheArquivo('application/pdf,.pdf'); if (!f) return;
+  try {
+    busy('Conferindo as assinaturas…'); await libs(); await script(LIB.forge);
+    const bytes = new Uint8Array(await f.arrayBuffer()), { PDFDict, PDFName, PDFArray, PDFHexString, PDFString } = PDFLib, N = PDFName.of;
+    const doc = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true, updateMetadata: false });
+    const sigs = [];
+    for (const [, o] of doc.context.enumerateIndirectObjects()) if (o instanceof PDFDict && o.get(N('ByteRange')) instanceof PDFArray && o.get(N('Contents'))) sigs.push(o);
+    if (!sigs.length) { busyOff(); return abreDlg({ tool: 'verificar', titulo: 'Este PDF não tem assinatura digital', sub: 'Pode ter uma assinatura desenhada ou uma imagem de assinatura, mas não tem assinatura digital com certificado (essa é a que tem validade jurídica e trava o documento).' }, [{ t: 'Fechar', pri: true, fn: () => { } }]); }
+    const txt = v => v instanceof PDFString || v instanceof PDFHexString ? v.decodeText() : '';
+    const res = [];
+    for (const sd of sigs) {
+      const r = { nome: txt(sd.lookup(N('Name'))), motivo: txt(sd.lookup(N('Reason'))), local: txt(sd.lookup(N('Location'))), avisos: [] };
+      const m = /D:(\d{4})(\d{2})?(\d{2})?(\d{2})?(\d{2})?(\d{2})?([Z+-])?(\d{2})?'?(\d{2})?/.exec(txt(sd.lookup(N('M'))));
+      if (m) { const [, Y, Mo = '01', D = '01', h = '00', mi = '00', s = '00', z, oh = '00', om = '00'] = m; r.quando = new Date(`${Y}-${Mo}-${D}T${h}:${mi}:${s}${!z || z === 'Z' ? 'Z' : `${z}${oh}:${om}`}`); r.quandoPDF = 1; }
+      try {
+        const br = sd.lookup(N('ByteRange')).asArray().map(n => n.asNumber()), [a, b, c, d] = br;
+        r.inteiro = c + d === bytes.length; r.fim = c + d;
+        const dados = new Uint8Array(b + d); dados.set(bytes.subarray(a, a + b)); dados.set(bytes.subarray(c, c + d), b);
+        const cont = sd.lookup(N('Contents')), cms = cont.asBytes();
+        const A = forge.asn1, raw = forge.util.binary.raw.encode(cms), ci = A.fromDer(forge.util.createBuffer(raw), { strict: false, parseAllBytes: false });
+        const sdata = ci.value[1].value[0], partes = sdata.value;
+        const certsNo = partes.find(x => x.tagClass === A.Class.CONTEXT_SPECIFIC && x.type === 0), sis = partes[partes.length - 1], si = sis.value[0].value;
+        const oidAlg = A.derToOid(si[2].value[0].value), algs = { '1.3.14.3.2.26': ['SHA-1', 'sha1'], '2.16.840.1.101.3.4.2.1': ['SHA-256', 'sha256'], '2.16.840.1.101.3.4.2.2': ['SHA-384', 'sha384'], '2.16.840.1.101.3.4.2.3': ['SHA-512', 'sha512'] }, alg = algs[oidAlg];
+        if (!alg) throw new Error('algoritmo de resumo desconhecido (' + oidAlg + ')');
+        const atrNo = si.find(x => x.tagClass === A.Class.CONTEXT_SPECIFIC && x.type === 0), sigNo = si.find((x, i) => i > 2 && x.type === A.Type.OCTETSTRING && x.tagClass === A.Class.UNIVERSAL);
+        const resumo = new Uint8Array(await crypto.subtle.digest(alg[0], dados)), resumoB = forge.util.binary.raw.encode(resumo);
+        let pacote = resumoB, assinaAtr = null;
+        if (atrNo) {
+          for (const at of atrNo.value) { const oid = A.derToOid(at.value[0].value), v = at.value[1].value[0];
+            if (oid === '1.2.840.113549.1.9.4') r.resumoOk = v.value === resumoB;
+            if (oid === '1.2.840.113549.1.9.5') try { r.quandoPDF = 0; r.quando = v.type === A.Type.UTCTIME ? A.utcTimeToDate(v.value) : A.generalizedTimeToDate(v.value); } catch { } }
+          assinaAtr = A.toDer(A.create(A.Class.UNIVERSAL, A.Type.SET, true, atrNo.value)).getBytes();
+        } else r.resumoOk = null;
+        // o certificado de quem assinou
+        const sid = si[1], serial = sid.value[1] ? forge.util.bytesToHex(sid.value[1].value) : null;
+        const certs = (certsNo ? certsNo.value : []).filter(x => x.type === A.Type.SEQUENCE);
+        const certA = certs.find(x => forge.util.bytesToHex(x.value[0].value[x.value[0].value[0].tagClass === A.Class.CONTEXT_SPECIFIC ? 1 : 0].value) === serial) || certs[0];
+        if (certA) {
+          const tbs = certA.value[0].value, o = tbs[0].tagClass === A.Class.CONTEXT_SPECIFIC ? 1 : 0, nm = x => Object.fromEntries(forge.pki.RDNAttributesAsArray(x).map(a => [a.shortName || a.name, a.value]));
+          const sub = nm(tbs[o + 4]), iss = nm(tbs[o + 2]), val = tbs[o + 3].value.map(v => v.type === A.Type.UTCTIME ? A.utcTimeToDate(v.value) : A.generalizedTimeToDate(v.value));
+          r.quem = sub.CN || sub.O || 'desconhecido'; r.emissor = iss.CN || iss.O || ''; r.icp = /ICP-Brasil/i.test(JSON.stringify(nm(tbs[o + 2])) + JSON.stringify(sub)); r.validade = val;
+          const quando = r.quando || new Date(); if (quando < val[0] || quando > val[1]) r.avisos.push('O certificado estava fora da validade na data da assinatura.');
+          try { const cert = forge.pki.certificateFromAsn1(certA), md = forge.md[alg[1]].create(); md.update(assinaAtr || forge.util.binary.raw.encode(dados)); r.assinOk = cert.publicKey.verify(md.digest().bytes(), sigNo.value); }
+          catch (e) { r.assinOk = await verificaEC(tbs[o + 5], A, alg[0], assinaAtr || forge.util.binary.raw.encode(dados), sigNo.value).catch(() => null); if (r.assinOk == null) r.avisos.push('Tipo de chave que este verificador ainda não confere (a parte do conteúdo foi conferida).'); }
+        }
+      } catch (e) { console.warn(e); r.erro = e.message; }
+      res.push(r);
+    }
+    busyOff();
+    res.sort((x, y) => (x.fim || 0) - (y.fim || 0));
+    const ultimo = res[res.length - 1];
+    const html = res.map((r, i) => {
+      const integra = r.resumoOk !== false && r.assinOk !== false && !r.erro, mexido = !r.inteiro && r !== ultimo ? 'Depois desta assinatura o PDF recebeu outra assinatura (normal em documentos com várias pessoas).' : !r.inteiro ? '<b>O PDF foi alterado depois desta assinatura</b> (o trecho assinado continua intacto, mas há conteúdo adicionado depois).' : '';
+      const st = r.erro ? ['alerta', '⚠ Não consegui ler esta assinatura'] : !integra ? ['ruim', '✘ Assinatura inválida: o documento foi modificado'] : r.assinOk == null ? ['alerta', '⚠ Conteúdo intacto, mas não consegui conferir a assinatura em si'] : mexido && r === ultimo ? ['alerta', '⚠ Assinatura válida, mas o PDF mudou depois'] : ['ok', '✔ Assinatura válida e documento íntegro'];
+      const dl = [['Assinado por', esc(r.quem || r.nome || '?')], ['Certificado emitido por', esc(r.emissor || '?') + (r.icp ? ' <span class="selo">ICP-Brasil</span>' : '')], ['Quando', r.quando && !isNaN(r.quando) ? r.quando.toLocaleString('pt-BR') + (r.quandoPDF ? ' <small>(horário do computador de quem assinou)</small>' : '') : 'sem data'], r.motivo && ['Motivo', esc(r.motivo)], r.local && ['Local', esc(r.local)], ['Conteúdo assinado', r.resumoOk === false ? '✘ foi alterado' : r.resumoOk ? '✔ intacto' : '—'], ['Assinatura matemática', r.assinOk === false ? '✘ não confere' : r.assinOk ? '✔ confere com o certificado' : '—']].filter(Boolean);
+      return `<div class="bol ${st[0]}"><div class="bolt">${res.length > 1 ? `Assinatura ${i + 1}: ` : ''}${st[1]}</div><dl>${dl.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>${mexido ? `<p class="av">${mexido}</p>` : ''}${r.avisos.map(a => `<p class="av">${a}</p>`).join('')}${r.erro ? `<p class="av">${esc(r.erro)}</p>` : ''}</div>`;
+    }).join('');
+    abreDlg({ tool: 'verificar', titulo: `${res.length} assinatura${res.length > 1 ? 's' : ''} digital${res.length > 1 ? 'is' : ''} em ${esc(f.name)}`, sub: 'Conferido aqui no seu aparelho: o arquivo não foi enviado. Isto confere a integridade e quem assinou; para a validação oficial da cadeia ICP-Brasil, use também o validar.iti.gov.br.', corpo: html },
+      [{ t: 'Fechar', pri: true, fn: () => { } }]);
+  } catch (e) { busyOff(); console.error(e); toast('Não consegui conferir: ' + e.message, 7000); }
+}
+
+/* ---- PDF para PowerPoint: fundo da página como imagem (sem o texto) + o texto em caixas editáveis ---- */
+function corNaArea(c, x, y, w, h) {
+  x = Math.max(0, x | 0); y = Math.max(0, y | 0); w = Math.min(c.width - x, Math.ceil(w)); h = Math.min(c.height - y, Math.ceil(h)); if (w < 2 || h < 2) return '111111';
+  const d = c.getContext('2d', { willReadFrequently: true }).getImageData(x, y, w, h).data, px = [];
+  for (let i = 0; i < d.length; i += 4) { const l = .299 * d[i] + .587 * d[i + 1] + .114 * d[i + 2]; px.push([l, d[i], d[i + 1], d[i + 2]]); }
+  px.sort((a, b) => a[0] - b[0]); const fundo = px[px.length - 1][0], esc_ = px.slice(0, Math.max(1, Math.ceil(px.length * .15))); if (fundo - esc_[0][0] < 40) return '111111';
+  return [1, 2, 3].map(k => Math.round(esc_.reduce((s, p) => s + p[k], 0) / esc_.length).toString(16).padStart(2, '0')).join('');
+}
+async function paraPowerPoint() {
+  try {
+    busy('Preparando o PowerPoint…'); await script(LIB.pptx);
+    const lista = sel.size ? alvos() : S.pages, bytes = await geraFinal(lista, { saida: { compr: 'nao', cinza: false } });
+    const doc = await pdfjsLib.getDocument({ data: bytes.slice(), isEvalSupported: false }).promise;
+    const semTxt = await PDFLib.PDFDocument.load(bytes); for (const pg of semTxt.getPages()) try { apagaTextoEm(semTxt, pg, [{ x0: -1e7, x1: 1e7, y0: -1e7, y1: 1e7 }]); } catch (e) { console.warn(e); }
+    const fundo = await pdfjsLib.getDocument({ data: await semTxt.save(), isEvalSupported: false }).promise;
+    const pp = new PptxGenJS(), v1 = (await doc.getPage(1)).getViewport({ scale: 1 }), W = v1.width / 72, H = v1.height / 72;
+    pp.defineLayout({ name: 'PAP', width: W, height: H }); pp.layout = 'PAP'; pp.title = nomeBase();
+    for (let i = 1; i <= doc.numPages; i++) {
+      busy('Montando os slides…', i / doc.numPages, `slide ${i} de ${doc.numPages}`);
+      const pg = await doc.getPage(i), L = await linhasDaPagina(pg), vp = pg.getViewport({ scale: 1 }), sx = W * 72 / vp.width, sy = H * 72 / vp.height, k = Math.min(2, 2200 / Math.max(vp.width, vp.height));
+      const rend = async (pd, cv) => { const v = pd.getViewport({ scale: k }); cv.width = v.width; cv.height = v.height; const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); await pd.render({ canvasContext: g, viewport: v }).promise; };
+      const cf = document.createElement('canvas'), co = document.createElement('canvas'); await rend(await fundo.getPage(i), cf); await rend(pg, co);
+      const sl = pp.addSlide(); sl.background = { data: cf.toDataURL('image/jpeg', .85) };
+      // uma linha pode ter colunas: corta onde há um vão grande entre os pedaços
+      const trechos = [];
+      for (const l of L.linhas) { let t = null; for (const it of l.itens) { if (!t || it.x - t.x2 > it.size * 1.2 || it.fam !== t.fam) { t = { x: it.x, x2: it.x2, y: l.y, size: it.size, bold: it.bold, fam: it.fam, texto: it.str }; trechos.push(t); } else { t.texto += (it.x - t.x2 > it.size * .18 && !/\s$/.test(t.texto) && !/^\s/.test(it.str) ? ' ' : '') + it.str; t.x2 = Math.max(t.x2, it.x2); t.size = Math.max(t.size, it.size); t.bold = t.bold && it.bold; } } }
+      const FACE = { arimo: 'Arial', tinos: 'Times New Roman', carlito: 'Calibri', caladea: 'Cambria', cousine: 'Courier New' };
+      for (const l of trechos) {
+        const txt = l.texto.replace(/\s+/g, ' ').trim(); if (!txt) continue;
+        const top = l.y - l.size * .9, cor = corNaArea(co, l.x * k, top * k, (l.x2 - l.x) * k, l.size * 1.1 * k);
+        sl.addText(txt, { x: l.x * sx / 72, y: (l.y - l.size * 1.02) * sy / 72, w: Math.max(.2, (l.x2 - l.x) * sx / 72 * 1.04 + .05), h: l.size * 1.3 * sy / 72, fontSize: Math.max(5, Math.round(l.size * sy * 2) / 2), bold: l.bold, fontFace: FACE[l.fam] || 'Arial', color: cor, margin: 0, valign: 'top', wrap: false, fit: 'none' });
+      }
+      cf.width = co.width = 1;
+    }
+    doc.destroy(); fundo.destroy();
+    const blob = await pp.write({ outputType: 'blob' }); busyOff();
+    baixa(blob, nomeBase() + '.pptx'); toast('PowerPoint baixado: o texto de cada slide é editável', 5000, 'check');
+  } catch (e) { busyOff(); console.error(e); toast('Erro ao converter para PowerPoint: ' + e.message, 7000); }
+}
+
+/* ---- reparar PDF ---- */
+// arquivo cortado (download incompleto): o índice de páginas fica no fim e se perde. Acha as páginas que sobraram e escreve um índice novo
+function remendaFim(b) {
+  let s = new TextDecoder('latin1').decode(b); const fimObj = s.lastIndexOf('endobj'); if (fimObj < 0) return null;
+  s = s.slice(0, fimObj + 6); const objs = new Map(), ordem = [];
+  for (const m of s.matchAll(/(\d+)\s+\d+\s+obj\b([\s\S]*?)endobj/g)) { objs.set(+m[1], m[2]); ordem.push(+m[1]); }
+  const refsOk = t => { const c = /\/Contents\s*(\[[^\]]*\]|\d+\s+\d+\s+R)/.exec(t); return !c || [...c[1].matchAll(/(\d+)\s+\d+\s+R/g)].every(m => objs.has(+m[1])); }; // o conteúdo da página ainda existe?
+  const todas = [...new Set(ordem)].filter(n => { const t = objs.get(n); return /^\s*<</.test(t) && /\/Type\s*\/Page(?![a-zA-Z])/.test(t) && !/stream/.test(t); });
+  const pags = todas.filter(n => refsOk(objs.get(n)));
+  if (!pags.length) return null;
+  remendaFim.perdidas = todas.length - pags.length;
+  remendaFim.fontes = [...s.matchAll(/\/Font\s*<<([^>]*)>>/g)].some(m => [...m[1].matchAll(/(\d+)\s+\d+\s+R/g)].some(r => !objs.has(+r[1])));
+  const max = Math.max(...objs.keys()), cat = max + 1, raiz = max + 2;
+  const herda = (t, ch, n = 0) => { const p = /\/Parent\s+(\d+)\s+\d+\s+R/.exec(t), pt = p && objs.get(+p[1]); if (!pt || n > 8) return null; const m = new RegExp('/' + ch + '\\s*(\\[[^\\]]*\\]|\\d+\\s+\\d+\\s+R)').exec(pt); return m ? m[1] : herda(pt, ch, n + 1); };
+  let extra = '\n';
+  for (const n of pags) {
+    let t = objs.get(n), add = '';
+    for (const [ch, padrao] of [['MediaBox', '[0 0 612 792]'], ['Resources', null], ['Rotate', null]]) if (!new RegExp('/' + ch + '\\b').test(t)) { const v = herda(t, ch) || padrao; if (v) add += ` /${ch} ${v}`; }
+    t = t.replace(/\/Parent\s+\d+\s+\d+\s+R/, '').replace('<<', `<< /Parent ${raiz} 0 R${add}`);
+    extra += `${n} 0 obj${t}endobj\n`;
+  }
+  extra += `${cat} 0 obj << /Type /Catalog /Pages ${raiz} 0 R >> endobj\n${raiz} 0 obj << /Type /Pages /Kids [${pags.map(n => n + ' 0 R').join(' ')}] /Count ${pags.length} >> endobj\ntrailer\n<< /Size ${max + 3} /Root ${cat} 0 R >>\n%%EOF\n`;
+  const fim = Uint8Array.from(extra, ch => ch.charCodeAt(0) & 255), out = new Uint8Array(fimObj + 6 + fim.length);
+  out.set(b.subarray(0, fimObj + 6)); out.set(fim, fimObj + 6); return out;
+}
+async function reparaPDF(arq) {
+  const f = arq || await escolheArquivo('application/pdf,.pdf'); if (!f) return;
+  try {
+    busy('Tentando recuperar ' + f.name + '…'); await libs();
+    let b = new Uint8Array(await f.arrayBuffer()); const feito = [];
+    const ini = new TextDecoder('latin1').decode(b.subarray(0, Math.min(b.length, 4096))), k = ini.indexOf('%PDF');
+    if (k > 0) { b = b.slice(k); feito.push('tinha lixo antes do começo do PDF'); }
+    if (k < 0) feito.push('não começa como PDF (tentei assim mesmo)');
+    if (!/%%EOF/.test(new TextDecoder('latin1').decode(b.subarray(Math.max(0, b.length - 2048))))) feito.push('estava cortado no fim (download incompleto?)');
+    let pj = null, lib = null;
+    try { pj = await pdfjsLib.getDocument({ data: b.slice(), isEvalSupported: false, stopAtErrors: false }).promise; } catch (e) { console.warn('pdf.js', e); }
+    try { lib = await PDFLib.PDFDocument.load(b, { ignoreEncryption: true, throwOnInvalidObject: false, updateMetadata: false }); } catch (e) { console.warn('pdf-lib', e); }
+    let nLib = lib ? (() => { try { return lib.getPageCount(); } catch { return 0; } })() : 0, nPj = pj ? pj.numPages : 0;
+    if (!nLib || !nPj) { const b2 = remendaFim(b); if (b2) { // índice perdido: reconstrói e tenta de novo
+      try { const pj2 = await pdfjsLib.getDocument({ data: b2.slice(), isEvalSupported: false, stopAtErrors: false }).promise; if (pj2.numPages) { pj = pj2; nPj = pj2.numPages; } } catch (e) { console.warn(e); }
+      try { const l2 = await PDFLib.PDFDocument.load(b2, { ignoreEncryption: true, throwOnInvalidObject: false, updateMetadata: false }); if (l2.getPageCount()) { lib = l2; nLib = l2.getPageCount(); } } catch (e) { console.warn(e); }
+      if (nLib || nPj) { feito.push('o índice de páginas tinha se perdido e foi reconstruído com as páginas que sobraram'); if (remendaFim.perdidas) feito.push(`${remendaFim.perdidas} página(s) estavam na parte que faltou e não têm como voltar`); if (remendaFim.fontes) feito.push('algumas fontes ficavam na parte perdida: o texto pode aparecer com outra letra'); }
+    } }
+    const total = Math.max(nLib, nPj);
+    if (!total) throw new Error('não sobrou nenhuma página que dê para ler neste arquivo');
+    const out = await PDFLib.PDFDocument.create(); let vet = 0, img = 0, perdidas = 0;
+    for (let i = 0; i < total; i++) {
+      busy('Recuperando páginas…', (i + 1) / total, `página ${i + 1} de ${total}`);
+      let foi = false;
+      if (i < nLib && pj && i < nPj) try { const pgj = await pj.getPage(i + 1); await pgj.getOperatorList(); const [cp] = await out.copyPages(lib, [i]); out.addPage(cp); vet++; foi = true; } catch (e) { console.warn('vetor', i, e); }
+      if (!foi && pj && i < nPj) try { const pgj = await pj.getPage(i + 1), v = pgj.getViewport({ scale: 150 / 72 }), c = novoCv(v.width, v.height), g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); await pgj.render({ canvasContext: g, viewport: v }).promise; const im = await out.embedJpg(await jpegBytes(c, .85)), w = v.width * 72 / 150, h = v.height * 72 / 150; out.addPage([w, h]).drawImage(im, { x: 0, y: 0, width: w, height: h }); img++; foi = true; } catch (e) { console.warn('imagem', i, e); }
+      if (!foi && i < nLib) try { const [cp] = await out.copyPages(lib, [i]); out.addPage(cp); vet++; foi = true; } catch (e) { }
+      if (!foi) perdidas++;
+    }
+    if (!out.getPageCount()) throw new Error('não consegui recuperar nenhuma página');
+    const nome = f.name.replace(/\.pdf$/i, '') + '-reparado.pdf', bytes = await out.save({ useObjectStreams: true });
+    await addPDF(bytes, nome); busyOff(); mostraWs(); atualiza();
+    abreDlg({ tool: 'reparar', titulo: perdidas ? `Recuperei ${out.getPageCount()} de ${total} páginas` : `PDF recuperado: ${out.getPageCount()} página${out.getPageCount() > 1 ? 's' : ''}`, sub: [feito.length ? 'O que havia de errado: ' + feito.join('; ') + '.' : 'A estrutura interna do arquivo foi refeita do zero.', img ? `${img} página(s) estavam danificadas por dentro e foram salvas como imagem.` : 'Todo o texto continua texto.', 'Ele já está aberto aqui: é só baixar.'].join(' ') },
+      [{ t: 'Baixar agora', pri: true, ic: 'baixar', fn: () => baixa(new Blob([bytes], { type: 'application/pdf' }), nome) }, { t: 'Fechar', fn: () => { } }]);
+  } catch (e) { busyOff(); console.error(e); toast('Não consegui reparar: ' + e.message, 7000); }
+}
 function ferramenta(id) {
   if (id === 'lote') return dlgLote();
   if (id === 'pdfa') return paraPDFA();
+  if (id === 'verificar') return verificaAssinaturas();
+  if (id === 'reparar') return reparaPDF();
   if (!S.pages.length) return toast('Abra um arquivo primeiro');
   const pagIni = () => sel.size ? S.pages.indexOf(alvos()[0]) : 0;
   const F = {
@@ -1566,7 +1891,7 @@ function ferramenta(id) {
     extrair: () => sel.size ? acao('extrair') : toast('Selecione as páginas que quer tirar e clique em "Baixar" na barra de baixo', 5000, 'extrair'),
     branco: () => acao('branco'),
     buscar: () => { $('#procura').focus(); toast('Digite uma palavra: as páginas que têm ela ficam marcadas', 4000, 'buscar'); },
-    word: paraWord, excel: paraExcel, extimg: extraiImagens,
+    word: paraWord, excel: paraExcel, extimg: extraiImagens, pdf2ppt: paraPowerPoint, tarjaauto: dlgTarjaAuto, boleto: confereBoleto,
     word2pdf: () => { $('#file').accept = T('word2pdf').abre; $('#file').click(); }, excel2pdf: () => { $('#file').accept = T('excel2pdf').abre; $('#file').click(); }, ppt2pdf: () => { $('#file').accept = T('ppt2pdf').abre; $('#file').click(); },
     proteger: dlgProteger, certificado: dlgCertificado, lote: dlgLote, formulario: dlgFormulario, comparar: dlgComparar, rubricar: rubrica,
     dividir: dlgDividir, comprimir: dlgComprimir, pdf2img: dlgImagens, texto: extraiTexto, ocr: dlgOCR, numerar: dlgNumerar, marca: dlgMarca, meta: dlgMeta, recortar: dlgRecortar, nup: dlgNup, vazias: achaVazias,
@@ -1813,34 +2138,80 @@ async function achaVazias() {
 }
 
 /* ---- leitura do layout do texto (para Word e Excel) ---- */
-async function linhasDaPagina(pg) {
+// texto em duas colunas (artigos, jornais): acha o "corredor" vazio entre elas para ler a esquerda inteira e depois a direita
+function corredor(itens, W) {
+  if (itens.length < 30) return null;
+  const linhas = new Map(); for (const it of itens) { const k = Math.round(it.y / 2); (linhas.get(k) || linhas.set(k, []).get(k)).push(it); }
+  if (linhas.size < 10) return null;
+  const L = [...linhas.values()], N = L.length; let melhor = null, menor = Infinity;
+  for (let x = W * .3; x <= W * .7; x += W / 200) {
+    let cruza = 0, esq = 0, dir = 0; // linhas que passam por cima deste x; linhas com texto à esquerda; à direita
+    for (const l of L) { if (l.some(i => i.x < x && i.x2 > x)) cruza++; else { if (l.some(i => i.x2 <= x)) esq++; if (l.some(i => i.x >= x)) dir++; } }
+    if (esq < N * .25 || dir < N * .25) continue;
+    if (cruza < menor || (cruza === menor && Math.abs(x - W / 2) < Math.abs(melhor - W / 2))) { menor = cruza; melhor = x; }
+  }
+  if (melhor == null || menor > Math.max(3, N * .2)) return null; // título e autores podem atravessar
+  // tabela não é coluna de texto: dos dois lados as linhas precisam ser compridas (texto corrido)
+  const larg = lado => { const ws = L.map(l => l.filter(lado)).filter(a => a.length).map(a => Math.max(...a.map(i => i.x2)) - Math.min(...a.map(i => i.x))).sort((a, b) => a - b); return ws[Math.floor(ws.length * .75)] || 0; };
+  return larg(i => i.x2 <= melhor) > W * .25 && larg(i => i.x >= melhor) > W * .25 ? melhor : null;
+}
+async function linhasDaPagina(pg, { colunas = false } = {}) {
   const tc = await pg.getTextContent(), vp = pg.getViewport({ scale: 1 });
-  let negrito = {}; try { await pg.getOperatorList(); for (const it of tc.items) if (it.fontName && negrito[it.fontName] == null) negrito[it.fontName] = pg.commonObjs.has(it.fontName) && /bold|black|heavy|semibold|demi/i.test(pg.commonObjs.get(it.fontName).name || ''); } catch { }
-  const itens = tc.items.filter(it => it.str && it.str.trim()).map(it => { const [a, b, , , e, f] = pdfjsLib.Util.transform(vp.transform, it.transform), size = Math.hypot(a, b) || 10; return { x: e, y: f, x2: e + it.width, size, str: it.str, bold: !!negrito[it.fontName] }; });
+  let negrito = {}, fam = {}; try { await pg.getOperatorList(); for (const it of tc.items) if (it.fontName && negrito[it.fontName] == null) { const nm = pg.commonObjs.has(it.fontName) ? pg.commonObjs.get(it.fontName).name || '' : ''; negrito[it.fontName] = /bold|black|heavy|semibold|demi/i.test(nm); fam[it.fontName] = famDeNome(nm, (tc.styles[it.fontName] || {}).fontFamily); } } catch { }
+  const itens = tc.items.filter(it => it.str && it.str.trim()).map(it => { const [a, b, , , e, f] = pdfjsLib.Util.transform(vp.transform, it.transform), size = Math.hypot(a, b) || 10; return { x: e, y: f, x2: e + it.width * (vp.scale || 1), size, str: it.str, bold: !!negrito[it.fontName], fam: fam[it.fontName] || 'arimo' }; });
   itens.sort((p, q) => p.y - q.y || p.x - q.x);
+  const cx = colunas ? corredor(itens, vp.width) : null;
+  for (const it of itens) it.col = cx == null ? 0 : it.x < cx && it.x2 > cx ? -1 : it.x >= cx ? 2 : 1;
+  if (cx != null) { // a linha inteira é de largura total se algo atravessa o corredor ou se os pedaços dos dois lados estão colados
+    const rows = []; // linhas visuais: expoentes (∗, +, ¹) um pouco acima entram na mesma linha
+    for (const it of itens) { const r = rows.find(r => Math.abs(r.y - it.y) < Math.max(r.sz, it.size) * .55); if (r) { r.push(it); if (it.size > r.sz) { r.sz = it.size; r.y = it.y; } } else { const n = [it]; n.y = it.y; n.sz = it.size; rows.push(n); } }
+    for (const r of rows) {
+      const E_ = r.filter(i => i.col === 1), D_ = r.filter(i => i.col === 2), sz = Math.max(...r.map(i => i.size));
+      if (r.some(i => i.col === -1) || (E_.length && D_.length && Math.min(...D_.map(i => i.x)) - Math.max(...E_.map(i => i.x2)) < sz * 1.2)) r.forEach(i => i.col = -1);
+    }
+  }
   const linhas = [];
-  for (const it of itens) { const l = linhas.find(l => Math.abs(l.y - it.y) < Math.max(l.size, it.size) * .45); if (l) { l.itens.push(it); l.size = Math.max(l.size, it.size); } else linhas.push({ y: it.y, size: it.size, itens: [it] }); }
+  for (const it of itens) { const l = linhas.find(l => l.col === it.col && Math.abs(l.y - it.y) < Math.max(l.size, it.size) * .45); if (l) { l.itens.push(it); l.size = Math.max(l.size, it.size); } else linhas.push({ y: it.y, size: it.size, col: it.col, itens: [it] }); }
   for (const l of linhas) { l.itens.sort((p, q) => p.x - q.x); l.x = l.itens[0].x; l.x2 = Math.max(...l.itens.map(i => i.x2)); l.bold = l.itens.every(i => i.bold); l.texto = l.itens.reduce((t, i, k) => { const ant = l.itens[k - 1]; return t + (ant && i.x - ant.x2 > i.size * .18 && !/\s$/.test(t) && !/^\s/.test(i.str) ? ' ' : '') + i.str; }, '').replace(/\s+/g, ' ').trim(); }
-  linhas.sort((p, q) => p.y - q.y);
-  return { linhas, w: vp.width, h: vp.height };
+  if (cx != null) { // o que atravessa as colunas e está em cima (título) vem primeiro; depois coluna da esquerda, da direita e o resto de largura total
+    const yc = linhas.filter(l => l.col > 0).map(l => l.y).sort((a, b) => a - b), y0 = yc[Math.min(yc.length - 1, 2)]; // ignora 1–2 pedacinhos soltos no alto
+    for (const l of linhas) l.grupo = l.col === -1 ? (l.y < y0 ? 0 : 3) : l.col;
+    linhas.sort((p, q) => p.grupo - q.grupo || p.y - q.y);
+  } else linhas.sort((p, q) => p.y - q.y);
+  return { linhas, w: vp.width, h: vp.height, colunas: cx != null };
 }
 async function docFinalTexto() { const lista = sel.size ? alvos() : S.pages, bytes = await geraFinal(lista, { saida: { compr: 'nao', cinza: false } }); return pdfjsLib.getDocument({ data: bytes.slice(), isEvalSupported: false }).promise; }
 async function paraWord() {
   try {
     busy('Preparando o Word…'); await script(LIB.docx); const D = docx, doc = await docFinalTexto(), paginas = [];
-    for (let i = 1; i <= doc.numPages; i++) { busy('Lendo o layout…', i / doc.numPages, `página ${i} de ${doc.numPages}`); paginas.push(await linhasDaPagina(await doc.getPage(i))); }
+    for (let i = 1; i <= doc.numPages; i++) { busy('Lendo o layout…', i / doc.numPages, `página ${i} de ${doc.numPages}`); paginas.push(await linhasDaPagina(await doc.getPage(i), { colunas: true })); }
     doc.destroy();
     const tams = paginas.flatMap(p => p.linhas.flatMap(l => l.itens.map(i => Math.round(i.size)))).sort((a, b) => a - b), base = tams[Math.floor(tams.length / 2)] || 11;
-    const filhos = []; let vazias = 0;
+    const filhos = []; let vazias = 0, tabelas = 0;
     paginas.forEach((pg, n) => {
       if (n) filhos.push(new D.Paragraph({ children: [new D.PageBreak()] }));
       if (!pg.linhas.length) { vazias++; filhos.push(new D.Paragraph({ children: [new D.TextRun({ text: `[Página ${n + 1}: não tem texto, provavelmente é escaneada. Rode o OCR da Papelada antes e converta de novo.]`, italics: true, color: '888888' })] })); return; }
       let par = null; const fecha = () => { if (!par) return; const t = par.texto.replace(/\s+/g, ' ').trim(), r = par.size / base;
         const heading = r >= 1.55 ? D.HeadingLevel.HEADING_1 : r >= 1.25 ? D.HeadingLevel.HEADING_2 : undefined;
         filhos.push(new D.Paragraph({ heading, alignment: par.centro ? D.AlignmentType.CENTER : undefined, spacing: { after: 120 }, children: [new D.TextRun({ text: t, bold: par.bold || undefined, size: Math.round(par.size * 2), font: 'Calibri', color: heading ? '1F1F1F' : undefined })] })); par = null; };
+      // linha "de tabela": pedaços separados por vãos grandes
+      const segs = l => { const out = []; let t = null; for (const it of l.itens) { if (!t || it.x - t.x2 > it.size * 1.5) { t = { x: it.x, x2: it.x2, txt: it.str, bold: it.bold }; out.push(t); } else { t.txt += (it.x - t.x2 > it.size * .18 && !/\s$/.test(t.txt) && !/^\s/.test(it.str) ? ' ' : '') + it.str; t.x2 = it.x2; t.bold = t.bold && it.bold; } } return out; };
+      const alinha = (a, b) => a.every((c, i) => b[i] && b[i].x < c.x2 + 4 && b[i].x2 > c.x - 4 || (b[i] && Math.abs(b[i].x - c.x) < 30)); // as colunas caem uma embaixo da outra
+      let pular = -1;
       pg.linhas.forEach((l, k) => {
+        if (k <= pular) return;
+        const sg = segs(l);
+        if (sg.length >= 2) { // tabela: 2+ linhas seguidas com o mesmo número de colunas alinhadas
+          const run = [sg]; let j = k + 1;
+          while (j < pg.linhas.length && pg.linhas[j].grupo === l.grupo && pg.linhas[j].y - pg.linhas[j - 1].y < l.size * 3) { const s2 = segs(pg.linhas[j]); if (s2.length !== sg.length || !alinha(sg, s2)) break; run.push(s2); j++; }
+          if (run.length >= 2) {
+            fecha(); pular = j - 1;
+            filhos.push(new D.Table({ width: { size: 100, type: D.WidthType.PERCENTAGE }, rows: run.map(r => new D.TableRow({ children: r.map(c => new D.TableCell({ children: [new D.Paragraph({ children: [new D.TextRun({ text: c.txt.replace(/\s+/g, ' ').trim(), bold: c.bold || undefined })] })] })) })) }));
+            filhos.push(new D.Paragraph({ children: [] })); tabelas++; return;
+          }
+        }
         const ant = pg.linhas[k - 1], centro = Math.abs((l.x + l.x2) / 2 - pg.w / 2) < pg.w * .04 && l.x2 - l.x < pg.w * .6;
-        const novo = !par || !ant || l.y - ant.y > Math.max(l.size, ant.size) * 1.65 || Math.abs(l.size - par.size) > par.size * .12 || l.bold !== par.bold || centro !== par.centro || l.x > ant.x + l.size * 1.5 || (ant.x2 < pg.w * .62 && /[.:;!?]$/.test(ant.texto));
+        const novo = !par || !ant || l.grupo !== ant.grupo || l.y - ant.y > Math.max(l.size, ant.size) * 1.65 || Math.abs(l.size - par.size) > par.size * .12 || l.bold !== par.bold || centro !== par.centro || l.x > ant.x + l.size * 1.5 || (ant.x2 < pg.w * .62 && /[.:;!?]$/.test(ant.texto));
         if (novo) { fecha(); par = { texto: l.texto, size: l.size, bold: l.bold, centro }; }
         else par.texto = /[a-zà-ú]-$/i.test(par.texto) && /^[a-zà-ú]/.test(l.texto) ? par.texto.slice(0, -1) + l.texto : par.texto + ' ' + l.texto;
       });
@@ -1849,7 +2220,7 @@ async function paraWord() {
     const arq = new D.Document({ creator: 'Papelada', styles: { default: { document: { run: { font: 'Calibri' } } } }, sections: [{ children: filhos }] });
     const blob = await D.Packer.toBlob(arq); busyOff();
     baixa(blob, nomeBase() + '.docx');
-    toast(vazias ? `Word baixado. ${vazias} página(s) sem texto: use o OCR nelas primeiro.` : 'Word baixado: dá para editar no Word, no Google Docs ou no LibreOffice', 5500, 'check');
+    toast(vazias ? `Word baixado. ${vazias} página(s) sem texto: use o OCR nelas primeiro.` : `Word baixado${tabelas ? ` com ${tabelas} tabela${tabelas > 1 ? 's' : ''} de verdade` : ''}: dá para editar no Word, no Google Docs ou no LibreOffice`, 5500, 'check');
   } catch (e) { busyOff(); console.error(e); toast('Erro ao converter para Word: ' + e.message, 7000); }
 }
 const numeroBR = s => { const t = s.replace(/\s/g, ''); if (!/^-?(R\$)?-?\d{1,3}(\.\d{3})*(,\d+)?%?$|^-?(R\$)?-?\d+(,\d+)?%?$/.test(t)) return null; const n = Number(t.replace(/R\$|%/g, '').replace(/\./g, '').replace(',', '.')); return isFinite(n) ? (t.endsWith('%') ? n / 100 : n) : null; };
@@ -2268,8 +2639,8 @@ function famDeNome(nome, generico = '') {
   const n = (nome || '').replace(/^[A-Z]{6}\+/, '');
   if (/calibri|carlito/i.test(n)) return 'carlito'; if (/cambria|caladea/i.test(n)) return 'caladea';
   if (/courier|cousine|mono|consol/i.test(n)) return 'cousine';
-  if (/times|tinos|liberationserif|georgia|garamond|book ?antiqua|palatino|serif/i.test(n) && !/sans/i.test(n)) return 'tinos';
-  if (/arial|helvetica|arimo|liberationsans|verdana|tahoma|segoe|roboto|open ?sans|sans/i.test(n)) return 'arimo';
+  if (/times|tinos|liberationserif|georgia|garamond|book ?antiqua|palatino|roman|nimbusrom|minion|cmr\d|lmroman|dejavuserif|cambria|serif/i.test(n) && !/sans/i.test(n)) return 'tinos';
+  if (/arial|helvetica|arimo|liberationsans|nimbussan|verdana|tahoma|segoe|roboto|open ?sans|calibri|sans/i.test(n)) return 'arimo';
   return generico === 'serif' ? 'tinos' : generico === 'monospace' ? 'cousine' : 'arimo';
 }
 function quebraLinhas(txt, larg, mede) { // quebra gulosa nas palavras, igual ao navegador com white-space: pre-wrap
