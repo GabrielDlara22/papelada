@@ -7,7 +7,7 @@
 <meta name="description" content="Junte, divida, comprima, assine, numere, tarje, recorte, converta e faça OCR de PDFs direto no navegador. Seus arquivos nunca saem do seu aparelho. Sem limite, sem cadastro, funciona offline.">
 <meta name="theme-color" content="#5b4fe9">
 <meta property="og:title" content="Papelada · todas as ferramentas de PDF no seu navegador">
-<meta property="og:description" content="32 ferramentas de PDF num lugar só: sem upload, sem limite, sem cadastro.">
+<meta property="og:description" content="34 ferramentas de PDF num lugar só: sem upload, sem limite, sem cadastro.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.3.2/index.css">
@@ -320,6 +320,16 @@ dialog::backdrop{background:#0a0a1288;backdrop-filter:blur(3px)}
 .sigs img{height:44px;display:block}
 .sigs button{position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;border:0;background:#14141c;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
 .sigs button svg{width:12px;height:12px}
+.abas{display:flex;gap:4px;background:var(--bg2);padding:4px;border-radius:12px;margin-bottom:12px}
+.abas button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;padding:8px;border-radius:9px;font-weight:650;cursor:pointer;color:var(--mu)}
+.abas button.on{background:var(--sf);color:var(--tx);box-shadow:var(--sh1)}
+.abas svg{width:16px;height:16px}
+.fontes{display:grid;gap:8px;margin-top:10px}
+.fontes button{border:1px solid var(--ln);border-radius:12px;background:#fff;color:#111827;font-size:34px;line-height:1.3;padding:6px 16px;text-align:left;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.fontes button.on{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+.carimbos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.carimbos button{border:1px solid var(--ln);background:var(--sf2);border-radius:12px;padding:12px 6px;cursor:pointer;font-weight:800;letter-spacing:1px;font-size:13px}
+.carimbos button.on{outline:2px solid var(--ac);outline-offset:1px}
 .lista{max-height:220px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-top:12px}
 .lista div{text-align:center;font-size:12px;color:var(--mu)}
 .lista img{width:100%;border-radius:4px;box-shadow:var(--sh1);background:#fff}
@@ -460,7 +470,7 @@ dialog::backdrop{background:#0a0a1288;backdrop-filter:blur(3px)}
       </div>
     </section>
   </div>
-  <footer>Feita com projetos de código aberto, todos rodando no seu navegador: <a href="https://github.com/Hopding/pdf-lib">pdf-lib</a>, <a href="https://github.com/mozilla/pdf.js">PDF.js</a>, <a href="https://github.com/naptha/tesseract.js">Tesseract.js</a>, <a href="https://github.com/jamsinclair/jSquash">jSquash (mozjpeg)</a>, <a href="https://github.com/dolanmiu/docx">docx</a>, <a href="https://github.com/SheetJS/sheetjs">SheetJS</a>, <a href="https://github.com/hoppergee/heic-to">heic-to</a>, <a href="https://github.com/kpdecker/jsdiff">jsdiff</a> e <a href="https://github.com/smither777/pdfsmaller-pdfencryptlite">pdf-encrypt-lite</a>.<br>Sem anúncios, sem rastreamento, sem cookies · <a href="https://github.com/GabrielDlara22/papelada">código aberto (MIT)</a></footer>
+  <footer>Feita com projetos de código aberto, todos rodando no seu navegador: <a href="https://github.com/Hopding/pdf-lib">pdf-lib</a>, <a href="https://github.com/mozilla/pdf.js">PDF.js</a>, <a href="https://github.com/naptha/tesseract.js">Tesseract.js</a>, <a href="https://github.com/jamsinclair/jSquash">jSquash (mozjpeg)</a>, <a href="https://github.com/dolanmiu/docx">docx</a>, <a href="https://github.com/SheetJS/sheetjs">SheetJS</a>, <a href="https://github.com/hoppergee/heic-to">heic-to</a>, <a href="https://github.com/kpdecker/jsdiff">jsdiff</a>, <a href="https://github.com/VolodymyrBaydalka/docxjs">docx-preview</a>, <a href="https://github.com/zumerlab/snapdom">snapdom</a> e<a href="https://github.com/smither777/pdfsmaller-pdfencryptlite">pdf-encrypt-lite</a>.<br>Sem anúncios, sem rastreamento, sem cookies · <a href="https://github.com/GabrielDlara22/papelada">código aberto (MIT)</a></footer>
 </div>
 
 <!-- ======================= ÁREA DE TRABALHO ======================= -->
@@ -473,6 +483,7 @@ dialog::backdrop{background:#0a0a1288;backdrop-filter:blur(3px)}
     <button class="btn ghost sm cmdk" id="bCmd" title="Todas as ferramentas e ações"><span id="icCmd"></span>Comandos <kbd>Ctrl</kbd><kbd>K</kbd></button>
     <button class="ic" id="bUndo" title="Desfazer (Ctrl+Z)" disabled></button><button class="ic" id="bRedo" title="Refazer (Ctrl+Y)" disabled></button>
     <button class="ic esconde" id="bTema2" title="Tema claro ou escuro"></button>
+    <button class="btn" id="bEnviar" hidden title="Mandar por WhatsApp, e-mail…"></button>
     <button class="btn pri" id="bBaixar"></button>
   </div>
   <div class="barra">
@@ -508,7 +519,7 @@ dialog::backdrop{background:#0a0a1288;backdrop-filter:blur(3px)}
 
 <dialog id="dlg"><div class="dlg" id="dlgC"></div><div class="dlgAc" id="dlgA"></div></dialog>
 <div id="pal" hidden><div><div class="q"><span id="icPal"></span><input id="palQ" placeholder="O que você quer fazer? (ex.: assinar, comprimir, girar)" autocomplete="off"></div><ul id="palL"></ul></div></div>
-<input type="file" id="file" accept="application/pdf,.pdf,image/*,.heic,.heif" multiple hidden>
+<input type="file" id="file" accept="application/pdf,.pdf,image/*,.heic,.heif,.docx,.xlsx,.xls,.ods,.csv" multiple hidden>
 <input type="file" id="fileImg" accept="image/*" hidden>
 <div id="solta"></div>
 <div id="busy"><div><b id="busyT">Trabalhando…</b><div class="bar" id="busyBar"><i id="busyP"></i></div><small id="busyS"></small></div></div>
@@ -582,6 +593,7 @@ const ICS = {
   extimg: '<path d="M18 22H4a2 2 0 0 1-2-2V6"/><rect x="6" y="2" width="16" height="16" rx="2"/><circle cx="12" cy="8" r="2"/><path d="m22 13-1.3-1.3a2.4 2.4 0 0 0-3.4 0L11 18"/>',
   arquivo: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>'
 };
+ICS.word2pdf = ICS.word; ICS.excel2pdf = ICS.excel;
 const ic = (n, extra = '') => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" ${extra}>${ICS[n] || ''}</svg>`;
 
 /* =====================================================================
@@ -610,7 +622,8 @@ const LIB = {
   docx: 'https://cdn.jsdelivr.net/npm/docx@9.19.0/dist/index.iife.js',
   xlsx: 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'
 };
-const MODS = { moz: 'https://cdn.jsdelivr.net/npm/@jsquash/jpeg@1.6.0/encode.js', heic: 'https://cdn.jsdelivr.net/npm/heic-to@1.6.7/dist/heic-to.js' };
+const MODS = { moz: 'https://cdn.jsdelivr.net/npm/@jsquash/jpeg@1.6.0/encode.js', heic: 'https://cdn.jsdelivr.net/npm/heic-to@1.6.7/dist/heic-to.js', docxprev: 'https://cdn.jsdelivr.net/npm/docx-preview@0.3.6/+esm', snap: 'https://cdn.jsdelivr.net/npm/@zumer/snapdom@3.11.0/+esm' };
+const EXT_OFFICE = /\.(docx|xlsx|xlsm|xls|ods|csv)$/i;
 const mods = {}; const modulo = k => mods[k] ||= import(MODS[k]).catch(e => { delete mods[k]; throw e; });
 /* JPEG com mozjpeg (o compressor do Squoosh): ~30% menor que o do navegador, mesma qualidade */
 async function jpegBytes(c, q, cinza = false) {
@@ -707,7 +720,9 @@ async function importa(files) {
     try {
       if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) await addPDF(await bytesDe(f), f.name);
       else if (f.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(f.name)) await addImagem(f);
-      else toast(`${f.name}: só dá para abrir PDF e imagens`, 4000);
+      else if (EXT_OFFICE.test(f.name)) await officeParaPDF(f);
+      else if (/\.(doc|ppt|pptx)$/i.test(f.name)) toast(`${f.name}: esse formato ainda não dá. Salve como .docx (Word) ou PDF e tente de novo.`, 6000);
+      else toast(`${f.name}: dá para abrir PDF, imagens, Word (.docx) e planilhas`, 5000);
     } catch (e) { console.error(e); toast(`Não consegui abrir ${f.name}: ${e.message}`, 6000); }
   }
   busyOff();
@@ -741,6 +756,77 @@ async function addPDF(bytes, nome) {
   for (let i = 0; i < s.pdf.numPages; i++) S.pages.push({ id: novoId(), src: id, i, rot: 0, ov: [] });
   DB.put('src:' + id, { nome, bytes, cor: s.cor }).catch(() => { });
   if (s.enc) toast(`${nome} é protegido: as páginas dele vão sair como imagem, já sem a proteção`, 6000, 'cadeado');
+}
+/* Word e Excel para PDF: desenha o documento (docx-preview / SheetJS), fotografa (snapdom),
+   divide em páginas cortando sempre num espaço em branco e põe uma camada de texto invisível para busca */
+function palavrasDe(el) {
+  const base = el.getBoundingClientRect(), out = [], rg = document.createRange(), it = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  for (let n; (n = it.nextNode());) {
+    const p = n.parentElement; if (!p || /^(STYLE|SCRIPT)$/.test(p.tagName)) continue;
+    for (const m of n.data.matchAll(/\S+/g)) {
+      rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length); const r = rg.getClientRects()[0]; if (!r || !r.width) continue;
+      const w = { t: m[0], x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height }, u = out[out.length - 1];
+      // mesma linha e perto: junta, para a busca achar frases inteiras
+      if (u && Math.abs(u.y - w.y) < 2 && w.x >= u.x + u.w - 1 && w.x - (u.x + u.w) < w.h * 1.2) { u.t += ' ' + w.t; u.w = w.x + w.w - u.x; } else out.push(w);
+    }
+  }
+  return out;
+}
+function linhaBranca(c, y, x0, x1) { const d = c.getContext('2d', { willReadFrequently: true }).getImageData(x0, y, Math.max(1, x1 - x0), 1).data; for (let i = 0; i < d.length; i += 4) if (d[i] < 238 || d[i + 1] < 238 || d[i + 2] < 238) return false; return true; }
+async function officeParaPDF(f) {
+  const box = document.createElement('div'); box.style.cssText = 'position:fixed;left:-30000px;top:0;background:#fff;color:#000'; document.body.appendChild(box);
+  try {
+    let secoes;
+    if (/\.docx$/i.test(f.name)) {
+      busy(`Abrindo ${f.name}`, null, 'desenhando o documento do Word');
+      const dp = await modulo('docxprev');
+      await dp.renderAsync(f, box, null, { inWrapper: false, breakPages: true, ignoreLastRenderedPageBreak: false, useBase64URL: true, renderHeaders: true, renderFooters: true, experimental: true });
+      secoes = [...box.querySelectorAll('section.docx')].map(s => { const cs = getComputedStyle(s); return { el: s, W: s.offsetWidth, H: parseFloat(cs.minHeight) || s.offsetWidth * 1.414, pt: parseFloat(cs.paddingTop) || 0, pb: parseFloat(cs.paddingBottom) || 0, pl: parseFloat(cs.paddingLeft) || 0 }; });
+    } else {
+      busy(`Abrindo ${f.name}`, null, 'lendo a planilha'); await script(LIB.xlsx);
+      const wb = XLSX.read(await f.arrayBuffer(), { cellDates: true, dense: false });
+      secoes = wb.SheetNames.map(nome => {
+        const ws = wb.Sheets[nome]; if (!ws['!ref']) return null;
+        const s = document.createElement('div'); s.className = 'planilha';
+        s.innerHTML = `<style>.planilha{width:1123px;padding:42px 40px;box-sizing:border-box;font:12px/1.35 Calibri,Arial,sans-serif;background:#fff}.planilha h1{font-size:15px;margin:0 0 12px;color:#217346}.planilha table{border-collapse:collapse}.planilha td{border:1px solid #c8ccd2;padding:3px 7px;white-space:nowrap;vertical-align:top}.planilha tr:first-child td{background:#eef4f0;font-weight:700}.planilha tr:nth-child(even) td{background:#fafbfc}</style><h1>${esc(nome)}</h1>` + XLSX.utils.sheet_to_html(ws, { header: '', footer: '' });
+        box.appendChild(s); const tb = s.querySelector('table');
+        const emPe = tb && tb.scrollWidth <= 794 - 80, W = emPe ? 794 : 1123, H = emPe ? 1123 : 794; // tabela estreita: folha em pé
+        if (emPe) s.style.width = W + 'px';
+        if (tb && tb.scrollWidth > W - 80) tb.style.zoom = (W - 80) / tb.scrollWidth; // tabela larga: encolhe para caber
+        return { el: s, W, H, pt: 42, pb: 42, pl: 40 };
+      }).filter(Boolean);
+    }
+    if (!secoes.length) throw new Error('o documento está vazio');
+    const { snapdom } = await modulo('snap'), { PDFDocument, StandardFonts } = PDFLib, doc = await PDFDocument.create(), fonte = await doc.embedFont(StandardFonts.Helvetica);
+    let npag = 0;
+    for (let si = 0; si < secoes.length; si++) {
+      const S0 = secoes[si], el = S0.el; busy(`Convertendo ${f.name}`, si / secoes.length, `parte ${si + 1} de ${secoes.length}`); await espera();
+      const cv = await snapdom.toCanvas(el, { scale: 2, backgroundColor: '#ffffff' }), k = cv.width / el.offsetWidth, total = el.offsetHeight, util = S0.H - S0.pt - S0.pb, pals = palavrasDe(el);
+      const cortes = []; // [origem, fim, destino] em px CSS
+      if (total <= S0.H + 2) cortes.push([0, total, 0]);
+      else {
+        let ini = 0, fim0 = S0.pt + util;
+        while (true) {
+          let fim = fim0;
+          if (fim >= total - S0.pb - 2) { cortes.push([ini, total, ini ? S0.pt : 0]); break; }
+          const x0 = Math.round(S0.pl * k), x1 = Math.round((S0.W - S0.pl) * k);
+          for (let y = fim; y > fim - util * .3; y -= .5) if (linhaBranca(cv, Math.round(y * k), x0, x1)) { fim = y; break; }
+          cortes.push([ini, fim, ini ? S0.pt : 0]); ini = fim; fim0 = fim + util;
+        }
+      }
+      for (const [o, fim, dst] of cortes) {
+        const pc = novoCv(S0.W * k, S0.H * k), g = pc.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, pc.width, pc.height);
+        const alt = Math.min(fim - o, S0.H - dst); g.drawImage(cv, 0, o * k, S0.W * k, alt * k, 0, dst * k, S0.W * k, alt * k);
+        const W = S0.W * .75, H = S0.H * .75, pg = doc.addPage([W, H]), img = await doc.embedJpg(await jpegBytes(pc, .86));
+        pg.drawImage(img, { x: 0, y: 0, width: W, height: H });
+        for (const p of pals) { if (p.y < o - 1 || p.y + p.h > o + alt + 1) continue; const t = limpa(p.t); if (/^\?+$/.test(t)) continue; const sz = Math.max(2, p.h * .75 * .8); try { pg.drawText(t, { x: p.x * .75, y: H - (dst + p.y - o + p.h * .78) * .75, size: sz, font: fonte, opacity: 0 }); } catch { } }
+        npag++;
+      }
+    }
+    aplicaMeta(doc);
+    await addPDF(await doc.save({ useObjectStreams: true }), f.name.replace(/\.[^.]+$/, '.pdf'));
+    return npag;
+  } finally { box.remove(); }
 }
 async function addImagem(f) {
   if (ehHeic(f)) { // foto de iPhone: converte com libheif (heic-to)
@@ -944,14 +1030,14 @@ addEventListener('keydown', e => {
 /* procurar texto nas páginas */
 async function textoDaPagina(p) {
   let t = p.ov.filter(o => o.t === 'texto').map(o => o.txt).join(' ');
-  if (p.src) { const s = SRC[p.src]; if (s.txt[p.i] == null) { const tc = await (await s.pdf.getPage(p.i + 1)).getTextContent(); s.txt[p.i] = semAcento(tc.items.map(x => x.str).join(' ')); } t = s.txt[p.i] + ' ' + semAcento(t); }
+  if (p.src) { const s = SRC[p.src]; if (s.txt[p.i] == null) { const tc = await (await s.pdf.getPage(p.i + 1)).getTextContent(); s.txt[p.i] = semAcento(tc.items.map(x => x.str).join(' ')).replace(/\s+/g, ' '); } t = s.txt[p.i] + ' ' + semAcento(t); }
   return t;
 }
 let buscaT = 0, buscaSeq = 0;
 $('#procura').addEventListener('input', () => { clearTimeout(buscaT); buscaT = setTimeout(procura, 250); });
 $('#procura').addEventListener('keydown', e => { if (e.key === 'Enter' && buscaIds.size) { sel = new Set(buscaIds); atualiza(); toast(`${sel.size} página(s) selecionada(s)`, 2500, 'todas'); } if (e.key === 'Escape') { e.target.value = ''; procura(); e.target.blur(); } });
 async function procura() {
-  const q = semAcento($('#procura').value.trim()), meu = ++buscaSeq;
+  const q = semAcento($('#procura').value.trim()).replace(/\s+/g, ' '), meu = ++buscaSeq;
   if (!q) { buscaIds = new Set(); $('#procN').textContent = ''; atualiza(); return; }
   const achou = new Set();
   for (const p of S.pages) { if ((await textoDaPagina(p)).includes(q)) achou.add(p.id); if (meu !== buscaSeq) return; }
@@ -1138,6 +1224,8 @@ const TOOLS = [
   { id: 'numerar', cat: 'edit', t: 'Numerar páginas', d: '"1", "1 de 10" ou "Página 1", na posição que você quiser.', c: '#2563eb' },
   { id: 'marca', cat: 'edit', t: "Marca d'água", d: 'CONFIDENCIAL, CÓPIA ou o que quiser, discreta ou em mosaico.', c: '#be185d' },
   { id: 'recortar', cat: 'edit', t: 'Recortar margens', d: 'Corta o branco em volta automaticamente, ou na medida exata.', c: '#7c3aed', novo: 1 },
+  { id: 'word2pdf', cat: 'conv', t: 'Word para PDF', d: 'Transforma .docx em PDF com o texto ainda pesquisável.', c: '#2b579a', novo: 1, abre: '.docx' },
+  { id: 'excel2pdf', cat: 'conv', t: 'Excel para PDF', d: 'Cada aba da planilha vira páginas prontas para imprimir.', c: '#217346', novo: 1, abre: '.xlsx,.xls,.ods,.csv' },
   { id: 'img2pdf', cat: 'conv', t: 'Fotos para PDF', d: 'Fotos e prints viram um PDF A4. Aceita até foto de iPhone (HEIC).', c: '#d97706' },
   { id: 'pdf2img', cat: 'conv', t: 'PDF para imagens', d: 'Cada página vira um JPG ou PNG, em até 300 dpi.', c: '#ea580c' },
   { id: 'ocr', cat: 'conv', t: 'OCR: PDF pesquisável', d: 'Lê o texto de documentos escaneados para buscar e copiar.', c: '#9333ea' },
@@ -1172,8 +1260,9 @@ let ferramentaPendente = null;
 $('#tools').onclick = e => {
   const b = e.target.closest('[data-tool]'); if (!b) return; const t = T(b.dataset.tool);
   if (t.link) { open(t.link, '_blank', 'noopener'); return; }
+  if (t.abre) { $('#file').accept = t.abre; $('#file').click(); return; }
   if (S.pages.length) { mostraWs(); ferramenta(t.id); return; }
-  ferramentaPendente = t.id; $('#file').accept = t.id === 'img2pdf' ? 'image/*,.heic,.heif' : 'application/pdf,.pdf,image/*,.heic,.heif'; $('#file').click();
+  ferramentaPendente = t.id; $('#file').accept = t.id === 'img2pdf' ? 'image/*,.heic,.heif' : 'application/pdf,.pdf,image/*,.heic,.heif,.docx,.xlsx,.xls,.ods,.csv'; $('#file').click();
 };
 function montaLateral() {
   const chips = [];
@@ -1219,6 +1308,7 @@ function ferramenta(id) {
     branco: () => acao('branco'),
     buscar: () => { $('#procura').focus(); toast('Digite uma palavra: as páginas que têm ela ficam marcadas', 4000, 'buscar'); },
     word: paraWord, excel: paraExcel, extimg: extraiImagens,
+    word2pdf: () => { $('#file').accept = T('word2pdf').abre; $('#file').click(); }, excel2pdf: () => { $('#file').accept = T('excel2pdf').abre; $('#file').click(); },
     proteger: dlgProteger, formulario: dlgFormulario, comparar: dlgComparar, rubricar: rubrica,
     dividir: dlgDividir, comprimir: dlgComprimir, pdf2img: dlgImagens, texto: extraiTexto, ocr: dlgOCR, numerar: dlgNumerar, marca: dlgMarca, meta: dlgMeta, recortar: dlgRecortar, nup: dlgNup, vazias: achaVazias,
     cinza: () => { marca(); S.saida.cinza = !S.saida.cinza; atualiza(); toast(S.saida.cinza ? 'O PDF vai sair em preto e branco quando você baixar' : 'Preto e branco desligado', 3500, 'cinza'); },
@@ -1638,20 +1728,45 @@ async function nup(n, borda) {
 /* =====================================================================
    Assinatura
    ===================================================================== */
+const FONTES_ASS = ['Great Vibes', 'Dancing Script', 'Caveat'];
+let fontesAssP = null;
+function carregaFontesAss() {
+  return fontesAssP ||= Promise.all(['great-vibes', 'dancing-script', 'caveat'].map(n => new Promise(r => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `https://cdn.jsdelivr.net/npm/@fontsource/${n}@5/index.css`; l.onload = l.onerror = r; document.head.appendChild(l); })))
+    .then(() => Promise.all(FONTES_ASS.map(f => document.fonts.load(`48px '${f}'`)))).catch(() => { });
+}
 const sigsSalvas = () => { try { return JSON.parse(localStorage.getItem('papelada.assinaturas') || '[]'); } catch { return []; } };
 function pedeAssinatura() {
   return new Promise(res => {
     const salvas = sigsSalvas();
-    abreDlg({ tool: 'assinar', titulo: 'Sua assinatura', sub: salvas.length ? 'Toque numa assinatura salva ou desenhe uma nova.' : 'Desenhe com o mouse, com a caneta ou com o dedo. Ela fica guardada só neste navegador.',
-      corpo: `${salvas.length ? `<div class="sigs" id="sigs">${salvas.map((s, i) => `<div data-i="${i}"><img src="${s}" alt="Assinatura salva"><button data-x="${i}" title="Esquecer esta">${ic('x')}</button></div>`).join('')}</div>` : ''}<canvas id="sigCv"></canvas><div style="display:flex;gap:8px;align-items:center;margin-top:10px"><button type="button" class="btn sm" data-cor="#111827"><span style="width:10px;height:10px;border-radius:50%;background:#111827"></span>Preta</button><button type="button" class="btn sm" data-cor="#1d4ed8"><span style="width:10px;height:10px;border-radius:50%;background:#1d4ed8"></span>Azul</button><span class="sp"></span><button type="button" class="btn sm ghost" id="sigLimpa">Limpar</button></div>` },
-      [{ t: 'Cancelar', fn: () => res(null) }, { t: 'Usar assinatura', pri: true, fn: () => { const d = sigRecorta(); if (!d) { toast('Desenhe a assinatura primeiro'); return false; } try { localStorage.setItem('papelada.assinaturas', JSON.stringify([d, ...sigsSalvas().filter(x => x !== d)].slice(0, 6))); } catch { } res(d); } }], () => res(null));
+    carregaFontesAss();
+    abreDlg({ tool: 'assinar', titulo: 'Sua assinatura', sub: salvas.length ? 'Toque numa assinatura salva, ou faça uma nova.' : 'Desenhe com o mouse, a caneta ou o dedo, ou digite seu nome. Ela fica guardada só neste navegador.',
+      corpo: `${salvas.length ? `<div class="sigs" id="sigs">${salvas.map((s, i) => `<div data-i="${i}"><img src="${s}" alt="Assinatura salva"><button data-x="${i}" title="Esquecer esta">${ic('x')}</button></div>`).join('')}</div>` : ''}
+      <div class="abas" id="sigAbas"><button type="button" data-aba="des" class="on">${ic('assinar')}Desenhar</button><button type="button" data-aba="dig">${ic('escrever')}Digitar</button></div>
+      <div id="abaDes"><canvas id="sigCv"></canvas></div>
+      <div id="abaDig" hidden><input type="text" id="sigNome" placeholder="Seu nome completo" autocomplete="name"><div class="fontes" id="sigFontes">${FONTES_ASS.map((f, i) => `<button type="button" data-f="${i}" class="${i ? '' : 'on'}" style="font-family:'${f}'">Seu nome</button>`).join('')}</div></div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:10px"><button type="button" class="btn sm" data-cor="#111827"><span style="width:10px;height:10px;border-radius:50%;background:#111827"></span>Preta</button><button type="button" class="btn sm" data-cor="#1d4ed8"><span style="width:10px;height:10px;border-radius:50%;background:#1d4ed8"></span>Azul</button><span class="sp"></span><button type="button" class="btn sm ghost" id="sigLimpa">Limpar</button></div>` },
+      [{ t: 'Cancelar', fn: () => res(null) }, { t: 'Usar assinatura', pri: true, fn: () => { const d = aba === 'dig' ? sigDigitada() : sigRecorta(); if (!d) { toast(aba === 'dig' ? 'Digite seu nome primeiro' : 'Desenhe a assinatura primeiro'); return false; } try { localStorage.setItem('papelada.assinaturas', JSON.stringify([d, ...sigsSalvas().filter(x => x !== d)].slice(0, 6))); } catch { } res(d); } }], () => res(null));
     const cv = $('#sigCv'), dpr = Math.min(2, devicePixelRatio || 1); cv.width = cv.clientWidth * dpr; cv.height = cv.clientHeight * dpr;
     const g = cv.getContext('2d'); g.scale(dpr, dpr); g.lineCap = g.lineJoin = 'round'; g.strokeStyle = '#111827'; let pts = null, usou = false;
     cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); pts = [[e.offsetX, e.offsetY]]; usou = true; g.beginPath(); g.arc(e.offsetX, e.offsetY, 1.2, 0, 7); g.fillStyle = g.strokeStyle; g.fill(); };
     cv.onpointermove = e => { if (!pts) return; const p = [e.offsetX, e.offsetY], a = pts[pts.length - 1], d = Math.hypot(p[0] - a[0], p[1] - a[1]); if (d < 1.5) return; g.lineWidth = Math.max(1.5, 3.4 - d * .07) * (e.pressure && e.pointerType === 'pen' ? .5 + e.pressure : 1); g.beginPath(); if (pts.length > 1) { const b = pts[pts.length - 2]; g.moveTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); g.quadraticCurveTo(a[0], a[1], (a[0] + p[0]) / 2, (a[1] + p[1]) / 2); } else { g.moveTo(a[0], a[1]); g.lineTo(p[0], p[1]); } g.stroke(); pts.push(p); };
     cv.onpointerup = () => pts = null;
-    $('#sigLimpa').onclick = () => { g.clearRect(0, 0, cv.width, cv.height); usou = false; };
-    $$('[data-cor]').forEach(b => b.onclick = () => g.strokeStyle = b.dataset.cor);
+    let aba = 'des', fonteI = 0, corDig = '#111827';
+    $('#sigLimpa').onclick = () => { g.clearRect(0, 0, cv.width, cv.height); usou = false; $('#sigNome').value = ''; pintaFontes(); };
+    $$('[data-cor]').forEach(b => b.onclick = () => { g.strokeStyle = b.dataset.cor; corDig = b.dataset.cor; pintaFontes(); });
+    const pintaFontes = () => $$('#sigFontes button').forEach((b, i) => { b.textContent = $('#sigNome').value.trim() || 'Seu nome'; b.style.color = corDig; b.classList.toggle('on', i === fonteI); });
+    $('#sigAbas').onclick = e => { const b = e.target.closest('[data-aba]'); if (!b) return; aba = b.dataset.aba; $$('#sigAbas button').forEach(x => x.classList.toggle('on', x === b)); $('#abaDes').hidden = aba !== 'des'; $('#abaDig').hidden = aba !== 'dig'; if (aba === 'dig') setTimeout(() => $('#sigNome').focus(), 30); };
+    $('#sigNome').oninput = pintaFontes;
+    $('#sigFontes').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { fonteI = +b.dataset.f; pintaFontes(); } };
+    const sigDigitada = () => {
+      const nome = $('#sigNome').value.trim(); if (!nome) return null;
+      const c = novoCv(1600, 300), gg = c.getContext('2d'); let tam = 150; gg.font = `${tam}px '${FONTES_ASS[fonteI]}'`;
+      while (gg.measureText(nome).width > 1500 && tam > 40) { tam -= 6; gg.font = `${tam}px '${FONTES_ASS[fonteI]}'`; }
+      gg.fillStyle = corDig; gg.textBaseline = 'middle'; gg.fillText(nome, 40, 150);
+      const d = gg.getImageData(0, 0, c.width, c.height).data; let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
+      for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 10) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      if (x1 < 0) return null; const m = 8, o = novoCv(x1 - x0 + 2 * m, y1 - y0 + 2 * m); o.getContext('2d').drawImage(c, x0 - m, y0 - m, o.width, o.height, 0, 0, o.width, o.height); return o.toDataURL('image/png');
+    };
     window.sigRecorta = () => { if (!usou) return null; const d = g.getImageData(0, 0, cv.width, cv.height).data; let x0 = cv.width, y0 = cv.height, x1 = -1, y1 = -1; for (let y = 0; y < cv.height; y++) for (let x = 0; x < cv.width; x++) if (d[(y * cv.width + x) * 4 + 3] > 10) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } if (x1 < 0) return null; const m = 6, o = novoCv(x1 - x0 + m * 2, y1 - y0 + m * 2); o.getContext('2d').drawImage(cv, x0 - m, y0 - m, o.width, o.height, 0, 0, o.width, o.height); return o.toDataURL('image/png'); };
     const box = $('#sigs');
     if (box) box.onclick = e => { const x = e.target.closest('[data-x]'); if (x) { e.stopPropagation(); const l = sigsSalvas(); l.splice(+x.dataset.x, 1); localStorage.setItem('papelada.assinaturas', JSON.stringify(l)); x.parentElement.remove(); return; } const d = e.target.closest('[data-i]'); if (d) { dlgFechar = null; $('#dlg').close(); res(sigsSalvas()[+d.dataset.i]); } };
@@ -1662,8 +1777,30 @@ function pedeAssinatura() {
    Editor de página
    ===================================================================== */
 const E = { idx: 0, p: null, R: 0, k: 1, zoom: 1, Wpx: 0, Hpx: 0, sel: null, drag: null };
-const ADDS = [['texto', 'escrever', 'Texto'], ['assin', 'assinar', 'Assinatura'], ['img', 'imagem', 'Imagem'], ['destaque', 'marcatexto', 'Marca-texto'], ['branco', 'corretivo', 'Corretivo'], ['tarja', 'tarjar', 'Tarja preta']];
-$('#edAdds').innerHTML = ADDS.map(([k, i, t]) => `<button class="btn sm" data-add="${k}" title="${t}">${ic(i)}<span class="esconde">${t}</span></button>`).join('');
+const ADDS = [['texto', 'escrever', 'Texto'], ['assin', 'assinar', 'Assinatura'], ['carimbo', 'marca', 'Carimbo'], ['check', 'check', 'Marcar ✓'], ['xis', 'x', 'Marcar ✗'], ['data', 'historico', 'Data de hoje'], ['img', 'imagem', 'Imagem'], ['destaque', 'marcatexto', 'Marca-texto'], ['branco', 'corretivo', 'Corretivo'], ['tarja', 'tarjar', 'Tarja preta']];
+const CARIMBOS = [['APROVADO', '#15803d'], ['PAGO', '#15803d'], ['RECEBIDO', '#1d4ed8'], ['CONFERIDO', '#1d4ed8'], ['CONFIDENCIAL', '#b91c1c'], ['CANCELADO', '#b91c1c'], ['CÓPIA', '#475569'], ['URGENTE', '#c2410c'], ['ORIGINAL', '#7c3aed']];
+function desenhaCarimbo(txt, cor, comData) {
+  const data = comData ? new Date().toLocaleDateString('pt-BR') : '', c = novoCv(10, 10); let g = c.getContext('2d');
+  g.font = '800 64px Arial, sans-serif'; const w1 = g.measureText(txt).width; g.font = '700 30px Arial, sans-serif'; const w2 = data ? g.measureText(data).width : 0;
+  const W = Math.max(w1, w2) + 70, H = data ? 150 : 110; c.width = W + 20; c.height = H + 20; g = c.getContext('2d');
+  g.strokeStyle = g.fillStyle = cor; g.globalAlpha = .88; g.lineWidth = 6; g.beginPath(); g.roundRect(10, 10, W, H, 16); g.stroke(); g.lineWidth = 2; g.beginPath(); g.roundRect(20, 20, W - 20, H - 20, 10); g.stroke();
+  g.textAlign = 'center'; g.font = '800 64px Arial, sans-serif'; g.fillText(txt, 10 + W / 2, data ? 88 : 88); if (data) { g.font = '700 30px Arial, sans-serif'; g.fillText(data, 10 + W / 2, 133); }
+  return c.toDataURL('image/png');
+}
+function pedeCarimbo() {
+  return new Promise(res => {
+    let esc_ = 0;
+    abreDlg({ tool: 'marca', titulo: 'Carimbo', sub: 'Escolha um carimbo pronto ou escreva o seu.', corpo: `<div class="carimbos" id="carL">${CARIMBOS.map(([t, c], i) => `<button type="button" data-i="${i}" class="${i ? '' : 'on'}" style="color:${c};border-color:${c}55">${t}</button>`).join('')}</div><label class="f">Ou escreva o texto</label><input type="text" id="carT" maxlength="24" placeholder="Ex.: VISTO, ENTREGUE, ASSINADO"><label class="ck"><input type="checkbox" id="carD" checked> Incluir a data de hoje</label>` },
+      [{ t: 'Cancelar', fn: () => res(null) }, { t: 'Colocar carimbo', pri: true, fn: () => { const livre = val('carT').trim().toUpperCase(); const [t, c] = livre ? [livre, '#b91c1c'] : CARIMBOS[esc_]; res(desenhaCarimbo(t, c, $('#carD').checked)); } }], () => res(null));
+    $('#carL').onclick = e => { const b = e.target.closest('[data-i]'); if (b) { esc_ = +b.dataset.i; $('#carT').value = ''; $$('#carL button').forEach(x => x.classList.toggle('on', x === b)); } };
+  });
+}
+function desenhaMarcaX(tipo) {
+  const c = novoCv(120, 120), g = c.getContext('2d'); g.strokeStyle = '#111827'; g.lineWidth = 13; g.lineCap = g.lineJoin = 'round'; g.beginPath();
+  if (tipo === 'check') { g.moveTo(18, 64); g.lineTo(48, 96); g.lineTo(104, 26); } else { g.moveTo(24, 24); g.lineTo(96, 96); g.moveTo(96, 24); g.lineTo(24, 96); }
+  g.stroke(); return c.toDataURL('image/png');
+}
+$('#edAdds').innerHTML = ADDS.map(([k, i, t]) => `<button class="btn sm" data-add="${k}" title="${t}">${ic(i)}${['check', 'xis', 'data', 'img', 'branco'].includes(k) ? '' : `<span class="esconde">${t}</span>`}</button>`).join('');
 async function edAbre(idx) {
   if (idx < 0 || idx >= S.pages.length) return;
   $('#ed').hidden = false; document.body.style.overflow = 'hidden'; montaSelbar();
@@ -1731,12 +1868,16 @@ function edProps() {
 }
 async function edAdd(t) {
   let extra = {};
+  let largura = null;
   if (t === 'assin') { const d = await pedeAssinatura(); if (!d) return; extra = { src: d, assin: true }; t = 'img'; }
+  else if (t === 'carimbo') { const d = await pedeCarimbo(); if (!d) return; extra = { src: d }; t = 'img'; largura = .3; }
+  else if (t === 'check' || t === 'xis') { extra = { src: desenhaMarcaX(t) }; t = 'img'; largura = Math.min(.05, 18 / (E.Wpx / E.k)); }
+  else if (t === 'data') { marca(); const ov = { t: 'texto', ang: E.R, box: { x: .1, y: .8, w: .3, h: .03 }, txt: new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }), size: 12, cor: '#111111', bold: false }; edMedeTexto(ov); E.p.ov.push(ov); E.sel = ov; edMonta(); edProps(); return; }
   else if (t === 'img') { const f = await new Promise(r => { const i = $('#fileImg'); i.value = ''; i.onchange = () => r(i.files[0]); i.click(); }); if (!f) return; const bmp = await createImageBitmap(f).catch(() => null); if (!bmp) return toast('Não consegui abrir essa imagem'); const k = Math.min(1, 1400 / Math.max(bmp.width, bmp.height)), c = novoCv(bmp.width * k, bmp.height * k); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); extra = { src: /png|webp|gif/.test(f.type) ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', .9) }; }
   marca();
   const ov = { t, ang: E.R, box: { x: .3, y: .42, w: .4, h: .04 }, ...extra };
   if (t === 'texto') { Object.assign(ov, { txt: 'Escreva aqui', size: 14, cor: '#111111', bold: false }); edMedeTexto(ov); ov.box.x = .5 - ov.box.w / 2; }
-  if (t === 'img') { const im = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = ov.src; }); const w = ov.assin ? .32 : .4, h = w * E.Wpx * im.naturalHeight / im.naturalWidth / E.Hpx; ov.box = { x: .5 - w / 2, y: ov.assin ? .72 : .5 - h / 2, w, h }; }
+  if (t === 'img') { const im = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = ov.src; }); const w = largura || (ov.assin ? .32 : .4), h = w * E.Wpx * im.naturalHeight / im.naturalWidth / E.Hpx; ov.box = { x: .5 - w / 2, y: ov.assin ? .72 : .5 - h / 2, w, h }; }
   if (t === 'destaque') ov.box = { x: .25, y: .45, w: .5, h: .025 };
   if (t === 'branco') ov.box = { x: .3, y: .45, w: .4, h: .05 };
   E.p.ov.push(ov); E.sel = ov; edMonta(); edProps();
@@ -1849,7 +1990,7 @@ function trocaTema(t) { const n = t || (document.documentElement.dataset.tema ==
 function pintaTema() { const e = document.documentElement.dataset.tema === 'escuro'; ['#bTema1', '#bTema2'].forEach(s => $(s).innerHTML = ic(e ? 'sol' : 'lua')); }
 $('#bTema1').onclick = () => trocaTema(); $('#bTema2').onclick = () => trocaTema();
 $('#file').onchange = async e => {
-  const fs = [...e.target.files]; e.target.value = ''; $('#file').accept = 'application/pdf,.pdf,image/*,.heic,.heif';
+  const fs = [...e.target.files]; e.target.value = ''; $('#file').accept = 'application/pdf,.pdf,image/*,.heic,.heif,.docx,.xlsx,.xls,.ods,.csv';
   const ok = await importa(fs);
   if (ok && ferramentaPendente) { const t = ferramentaPendente; ferramentaPendente = null; setTimeout(() => ferramenta(t), 150); } else ferramentaPendente = null;
 };
@@ -1867,6 +2008,15 @@ $('#bFechar').onclick = fechaDoc;
 $('#zoom').oninput = e => document.documentElement.style.setProperty('--tw', e.target.value + 'px');
 $('#bUndo').onclick = desfaz; $('#bRedo').onclick = refazer;
 $('#bBaixar').onclick = baixaPrincipal;
+/* Enviar direto para WhatsApp, e-mail etc. (menu de compartilhar do aparelho) */
+try { if (navigator.canShare && navigator.canShare({ files: [new File([new Uint8Array(1)], 'a.pdf', { type: 'application/pdf' })] })) $('#bEnviar').hidden = false; } catch { }
+$('#bEnviar').onclick = async () => {
+  if (!S.pages.length) return;
+  try {
+    busy('Preparando para enviar…'); const bytes = await geraFinal(S.pages); busyOff();
+    await navigator.share({ files: [new File([bytes], nomeBase() + '.pdf', { type: 'application/pdf' })], title: nomeBase() + '.pdf' });
+  } catch (e) { busyOff(); if (e.name !== 'AbortError') toast('Não deu para enviar: ' + e.message, 5000); }
+};
 $('#voltaHome').onclick = mostraHome;
 const medidor = document.createElement('canvas').getContext('2d');
 const ajustaNome = () => { const i = $('#nome'), cs = getComputedStyle(i); medidor.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; i.style.width = Math.max(40, Math.ceil(medidor.measureText(i.value || ' ').width) + 4) + 'px'; };
@@ -1883,7 +2033,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
 /* textos com ícones */
 const comIc = (sel, i, t) => { $(sel).innerHTML = ic(i) + (t ? `<span>${t}</span>` : ''); };
 comIc('#ctaAbrir', 'mais', 'Escolher PDFs ou fotos'); comIc('#bInstalar', 'instalar', 'Instalar');
-comIc('#bBaixar', 'baixar', 'Baixar PDF'); comIc('#bAdd', 'mais', 'Adicionar'); comIc('#bTodas', 'todas', 'Selecionar todas');
+comIc('#bBaixar', 'baixar', 'Baixar PDF'); comIc('#bEnviar', 'enviar', 'Enviar'); comIc('#bAdd', 'mais', 'Adicionar'); comIc('#bTodas', 'todas', 'Selecionar todas');
 comIc('.barra [data-acao=branco]', 'branco', 'Página em branco'); comIc('.barra [data-acao=inverter]', 'inverter', 'Inverter ordem'); comIc('#bFechar', 'sair', 'Fechar documento');
 comIc('#bUndo', 'undo'); comIc('#bRedo', 'redo'); comIc('#icBusca', 'buscar'); comIc('#icCmd', 'cmd'); comIc('#icZoom', 'zmais'); comIc('#icPal', 'buscar');
 comIc('#edFecha', 'check', 'Pronto'); comIc('#edAnt', 'esq'); comIc('#edProx', 'dir'); comIc('#edMais', 'zmais'); comIc('#edMenos', 'zmenos');

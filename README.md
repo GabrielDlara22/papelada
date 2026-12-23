@@ -10,7 +10,7 @@ A maioria dos sites de PDF funciona assim: você envia o seu documento para o se
 
 A Papelada faz o contrário: **leva as ferramentas até o arquivo**. Tudo acontece no seu computador ou celular. Dá para abrir a página, desligar a internet e continuar usando.
 
-## O que dá para fazer (32 ferramentas)
+## O que dá para fazer (34 ferramentas)
 
 | Organizar | Editar | Converter | Otimizar | Privacidade |
 |---|---|---|---|---|
@@ -21,6 +21,10 @@ A Papelada faz o contrário: **leva as ferramentas até o arquivo**. Tudo aconte
 | **Achar e tirar páginas em branco** | Marca d'água (inclusive em mosaico) | **OCR: PDF escaneado vira pesquisável** | | |
 | **Procurar texto entre as páginas** | **Preencher formulários** | Tirar as imagens do PDF (qualidade original) | | |
 | **Comparar duas versões** (palavra por palavra) | Recortar margens (automático) | PDF para texto | | |
+| | **Assinatura digitada** em letra cursiva | **Word para PDF** (texto continua pesquisável) | | |
+| | **Carimbos** (PAGO, APROVADO, RECEBIDO + data), ✓ / ✗, data de hoje | **Excel para PDF** (uma aba vira páginas) | | |
+
+No celular, o botão **Enviar** manda o PDF pronto direto para o WhatsApp, e-mail etc.
 
 E o principal: **você combina tudo de uma vez**. Junta três arquivos, gira, apaga uma página, assina, numera, comprime, e baixa uma vez só.
 
@@ -51,6 +55,8 @@ E o principal: **você combina tudo de uma vez**. Junta três arquivos, gira, ap
 | [SheetJS](https://github.com/SheetJS/sheetjs) | gerar a planilha do Excel |
 | [heic-to](https://github.com/hoppergee/heic-to) (libheif) | abrir fotos HEIC do iPhone |
 | [jsdiff](https://github.com/kpdecker/jsdiff) | comparar versões |
+| [docx-preview](https://github.com/VolodymyrBaydalka/docxjs) | desenhar documentos do Word |
+| [snapdom](https://github.com/zumerlab/snapdom) | transformar o documento desenhado em imagem de alta resolução |
 | [pdf-encrypt-lite](https://github.com/smither777/pdfsmaller-pdfencryptlite) | proteger com senha |
 
 Algumas partes feitas à mão:
