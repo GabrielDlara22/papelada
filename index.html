@@ -7,7 +7,7 @@
 <meta name="description" content="Junte, divida, comprima, assine, numere, tarje, recorte, converta e faça OCR de PDFs direto no navegador. Seus arquivos nunca saem do seu aparelho. Sem limite, sem cadastro, funciona offline.">
 <meta name="theme-color" content="#5b4fe9">
 <meta property="og:title" content="Papelada · todas as ferramentas de PDF no seu navegador">
-<meta property="og:description" content="37 ferramentas de PDF num lugar só: sem upload, sem limite, sem cadastro.">
+<meta property="og:description" content="38 ferramentas de PDF num lugar só: sem upload, sem limite, sem cadastro.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.3.2/index.css">
@@ -266,11 +266,13 @@ footer{color:var(--mu);font-size:13.5px;text-align:center;padding:50px 20px 50px
 .ov .inn{position:absolute;left:50%;top:50%;white-space:pre;line-height:1.2;font-family:Helvetica,Arial,sans-serif;pointer-events:none}
 .ov.t-tarja{background:#000}
 .ov.t-branco{background:#fff;outline:1px dashed #9997}
+.ov.t-campo{background:#dbe7ffcc;outline:1px solid #5b7fe0;overflow:hidden}
+.ov.t-campo .cnome{position:absolute;left:4px;top:50%;transform:translateY(-50%);font:600 10px/1 Inter,system-ui,sans-serif;color:#3557b7;white-space:nowrap;pointer-events:none}
 .ov.t-destaque{background:#ffe60066;mix-blend-mode:multiply}
 .ov:hover{outline:1px solid #8b80ff99}
 .ov.sel{outline:2px solid #8b80ff;outline-offset:1px}
 .ltx{position:absolute;cursor:text;border-radius:2px;background:#5b4fe912;outline:1px dashed #5b4fe980;transition:background .12s}
-.ltx:hover{background:#5b4fe933;outline:2px solid #5b4fe9}
+.ltx:hover,.ltx.hov{background:#5b4fe933;outline:2px solid #5b4fe9}
 #edAdds .btn.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .ov .hd{position:absolute;right:-9px;bottom:-9px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #8b80ff;cursor:nwse-resize;display:none;box-shadow:0 2px 6px #0005}
 .ov.sel .hd{display:block}
@@ -475,7 +477,7 @@ dialog::backdrop{background:#0a0a1288;backdrop-filter:blur(3px)}
       </div>
     </section>
   </div>
-  <footer>Feita com projetos de código aberto, todos rodando no seu navegador: <a href="https://github.com/Hopding/pdf-lib">pdf-lib</a>, <a href="https://github.com/mozilla/pdf.js">PDF.js</a>, <a href="https://github.com/naptha/tesseract.js">Tesseract.js</a>, <a href="https://github.com/jamsinclair/jSquash">jSquash (mozjpeg)</a>, <a href="https://github.com/dolanmiu/docx">docx</a>, <a href="https://github.com/SheetJS/sheetjs">SheetJS</a>, <a href="https://github.com/hoppergee/heic-to">heic-to</a>, <a href="https://github.com/kpdecker/jsdiff">jsdiff</a>, <a href="https://github.com/VolodymyrBaydalka/docxjs">docx-preview</a>, <a href="https://github.com/zumerlab/snapdom">snapdom</a>, <a href="https://github.com/aiden0z/pptx-renderer">pptx-renderer</a>, <a href="https://github.com/digitalbazaar/forge">node-forge</a>, <a href="https://github.com/foliojs/fontkit">fontkit</a>, fontes <a href="https://fontsource.org">Fontsource</a> e<a href="https://github.com/smither777/pdfsmaller-pdfencryptlite">pdf-encrypt-lite</a>.<br>Sem anúncios, sem rastreamento, sem cookies · <a href="https://github.com/GabrielDlara22/papelada">código aberto (MIT)</a></footer>
+  <footer>Feita com projetos de código aberto, todos rodando no seu navegador: <a href="https://github.com/Hopding/pdf-lib">pdf-lib</a>, <a href="https://github.com/mozilla/pdf.js">PDF.js</a>, <a href="https://github.com/naptha/tesseract.js">Tesseract.js</a>, <a href="https://github.com/jamsinclair/jSquash">jSquash (mozjpeg)</a>, <a href="https://github.com/dolanmiu/docx">docx</a>, <a href="https://github.com/SheetJS/sheetjs">SheetJS</a>, <a href="https://github.com/hoppergee/heic-to">heic-to</a>, <a href="https://github.com/kpdecker/jsdiff">jsdiff</a>, <a href="https://github.com/VolodymyrBaydalka/docxjs">docx-preview</a>, <a href="https://github.com/zumerlab/snapdom">snapdom</a>, <a href="https://github.com/aiden0z/pptx-renderer">pptx-renderer</a>, <a href="https://github.com/digitalbazaar/forge">node-forge</a>, <a href="https://github.com/foliojs/fontkit">fontkit</a>, fontes <a href="https://fontsource.org">Fontsource</a>, LibreOffice via <a href="https://zetaoffice.net">ZetaOffice</a> e <a href="https://github.com/smither777/pdfsmaller-pdfencryptlite">pdf-encrypt-lite</a>.<br>Sem anúncios, sem rastreamento, sem cookies · <a href="https://github.com/GabrielDlara22/papelada">código aberto (MIT)</a></footer>
 </div>
 
 <!-- ======================= ÁREA DE TRABALHO ======================= -->
@@ -524,7 +526,7 @@ dialog::backdrop{background:#0a0a1288;backdrop-filter:blur(3px)}
 
 <dialog id="dlg"><div class="dlg" id="dlgC"></div><div class="dlgAc" id="dlgA"></div></dialog>
 <div id="pal" hidden><div><div class="q"><span id="icPal"></span><input id="palQ" placeholder="O que você quer fazer? (ex.: assinar, comprimir, girar)" autocomplete="off"></div><ul id="palL"></ul></div></div>
-<input type="file" id="file" accept="application/pdf,.pdf,image/*,.heic,.heif,.docx,.pptx,.xlsx,.xls,.ods,.csv" multiple hidden>
+<input type="file" id="file" accept="application/pdf,.pdf,image/*,.heic,.heif,.docx,.doc,.odt,.rtf,.txt,.pptx,.ppt,.odp,.xlsx,.xls,.ods,.csv" multiple hidden>
 <input type="file" id="fileImg" accept="image/*" hidden>
 <div id="solta"></div>
 <div id="busy"><div><b id="busyT">Trabalhando…</b><div class="bar" id="busyBar"><i id="busyP"></i></div><small id="busyS"></small></div></div>
@@ -601,7 +603,8 @@ const ICS = {
 ICS.word2pdf = ICS.word; ICS.excel2pdf = ICS.excel;
 ICS.editar = '<path d="M4 7V5h12v2M10 5v13M8 18h4"/><path d="M15 13h5M17.5 11v9M15.5 20h4"/>';
 ICS.lote = '<rect x="7" y="7" width="13" height="15" rx="2"/><path d="M4 17V5a2 2 0 0 1 2-2h10"/><path d="m10.5 14.5 2 2 4-4"/>';
-ICS.ppt2pdf = '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M8 21h8"/><path d="M8 13V9h2.5a1.5 1.5 0 0 1 0 3H8"/><path d="M14 13l2-4 2 4"/>';
+ICS.pdfa = '<path d="M21 8v13H3V8"/><path d="M1 3h22v5H1zM10 12h4"/>';
+ICS.ppt2pdf ='<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M8 21h8"/><path d="M8 13V9h2.5a1.5 1.5 0 0 1 0 3H8"/><path d="M14 13l2-4 2 4"/>';
 ICS.certificado = '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9h6M7 12h4"/><circle cx="16.5" cy="15.5" r="3"/><path d="m15 18-1 4 2.5-1.2L19 22l-1-4"/>';
 const ic = (n, extra = '') => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" ${extra}>${ICS[n] || ''}</svg>`;
 
@@ -731,9 +734,8 @@ async function importa(files) {
     try {
       if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) await addPDF(await bytesDe(f), f.name);
       else if (f.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(f.name)) await addImagem(f);
-      else if (EXT_OFFICE.test(f.name)) await officeParaPDF(f);
-      else if (/\.(doc|ppt|rtf|odt|odp)$/i.test(f.name)) toast(`${f.name}: esse formato antigo ainda não dá. No Word ou PowerPoint, use "Salvar como" .docx / .pptx (ou PDF) e tente de novo.`, 7000);
-      else toast(`${f.name}: dá para abrir PDF, imagens, Word (.docx), PowerPoint (.pptx) e planilhas`, 5000);
+      else if (EXT_OFFICE.test(f.name) || EXT_ANTIGO.test(f.name) || /\.(txt|docm|dotx|pptm|ppsx|potx|ots|xltx)$/i.test(f.name)) await officeParaPDF(f);
+      else toast(`${f.name}: dá para abrir PDF, imagens, Word, PowerPoint, Excel e LibreOffice (.odt, .odp, .ods)`, 5000);
     } catch (e) { console.error(e); toast(`Não consegui abrir ${f.name}: ${e.message}`, 6000); }
   }
   busyOff();
@@ -783,6 +785,44 @@ function palavrasDe(el) {
   }
   return out;
 }
+/* ---- LibreOffice de verdade rodando no navegador (ZetaOffice + zetajs, WebAssembly) ----
+   Abre .doc, .ppt, .odt, .rtf… e converte com a fidelidade do próprio LibreOffice. Precisa de isolamento de origem
+   (ligado pelo service worker); onde não houver, fica o conversor rápido. */
+const LO_URL = 'https://cdn.zetaoffice.net/zetaoffice_latest/', EXT_ANTIGO = /\.(doc|dot|ppt|pps|pot|rtf|odt|ott|odp|otp|odg|wpd|pub|vsd|xlsb)$/i;
+let loP = null, loSeq = 0;
+const loCacheado = async () => 'caches' in self && !!(await caches.match(LO_URL + 'soffice.wasm').catch(() => null));
+function libreOffice() {
+  if (!self.crossOriginIsolated) return Promise.reject(new Error('este navegador não liberou o modo necessário (use Chrome, Edge ou Firefox atualizados e recarregue a página)'));
+  return loP ||= (async () => {
+    if (!document.getElementById('qtcanvas')) { const c = document.createElement('canvas'); c.id = 'qtcanvas'; c.style.cssText = 'position:fixed;left:-9999px;width:1px;height:1px'; document.body.appendChild(c); }
+    const { ZetaHelperMain } = await import('https://cdn.jsdelivr.net/npm/zetajs@1.2.0/source/zetaHelper.js');
+    return await new Promise((res, rej) => {
+      const t = setTimeout(() => rej(new Error('o LibreOffice demorou demais para carregar')), 300000);
+      const falha = () => { clearTimeout(t); rej(new Error('o LibreOffice não carregou (sem internet?)')); };
+      const h = new ZetaHelperMain(new URL('office-thread.js', location.href).href, { threadJsType: 'module', blockPageScroll: false });
+      h.Module.onAbort = falha;
+      h.start(() => {
+        h.thrPort.onmessage = ({ data }) => {
+          if (!data.ready) return; clearTimeout(t); h.jobs = new Map();
+          h.thrPort.onmessage = ({ data: d }) => { const j = h.jobs.get(d.id); h.jobs.delete(d.id); if (!j) return; d.error ? j.rej(new Error(d.error)) : j.res(d); };
+          res(h);
+        };
+      });
+    });
+  })().catch(e => { loP = null; throw e; });
+}
+function tipoLO(nome) { return /\.(xls|xlsx|xlsm|xlsb|ods|ots|csv)$/i.test(nome) ? 'calc' : /\.(ppt|pptx|pps|ppsx|pot|odp|otp)$/i.test(nome) ? 'impress' : /\.odg|\.vsd|\.pub$/i.test(nome) ? 'draw' : 'writer'; }
+async function loConverte(f, { pdfa = false } = {}) {
+  const h = await libreOffice(), id = ++loSeq, ext = ((f.name.match(/\.[^.]+$/) || ['.docx'])[0]).toLowerCase(), de = `/tmp/in-${id}${ext}`, para = `/tmp/out-${id}.pdf`;
+  h.FS.writeFile(de, new Uint8Array(await f.arrayBuffer()));
+  try {
+    const r = await new Promise((res, rej) => { h.jobs.set(id, { res, rej }); h.thrPort.postMessage({ id, from: de, to: para, kind: tipoLO(f.name), pdfa }); });
+    return { bytes: new Uint8Array(h.FS.readFile(para)), pdfa: !!r.pdfa };
+  } finally { for (const p of [de, para]) try { h.FS.unlink(p); } catch { } }
+}
+// usa o LibreOffice quando: formato antigo (só ele abre), ou já está baixado, ou é computador (o download de ~50 MB pesa no celular)
+async function querLO(f) { if (!self.crossOriginIsolated) return false; if (EXT_ANTIGO.test(f.name)) return true; return (await loCacheado()) || !matchMedia('(pointer:coarse)').matches; }
+
 /* fontes livres com as mesmas medidas das do Office: o documento fica igual mesmo em quem não tem Office instalado */
 let fontesOfficeP = null;
 function fontesOffice() {
@@ -842,7 +882,28 @@ async function prepVetor(el) {
 }
 function corRGB(c) { const m = c.match(/[\d.]+/g) || [0, 0, 0]; return PDFLib.rgb(m[0] / 255, m[1] / 255, m[2] / 255); }
 function linhaBranca(c, y, x0, x1) { const d = c.getContext('2d', { willReadFrequently: true }).getImageData(x0, y, Math.max(1, x1 - x0), 1).data; for (let i = 0; i < d.length; i += 4) if (d[i] < 238 || d[i + 1] < 238 || d[i + 2] < 238) return false; return true; }
+// PDF/A-2b (arquivamento: tribunais, órgãos públicos) feito pelo LibreOffice a partir do documento original
+async function paraPDFA() {
+  if (!self.crossOriginIsolated) return toast('O PDF/A usa o LibreOffice, que só roda no Chrome, Edge ou Firefox atualizados no computador.', 6500, 'info');
+  const f = await new Promise(r => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.docx,.doc,.odt,.rtf,.txt,.xlsx,.xls,.ods,.csv,.pptx,.ppt,.odp'; i.onchange = () => r(i.files[0]); i.click(); });
+  if (!f) return;
+  try {
+    busy(`Gerando PDF/A de ${f.name}`, null, (await loCacheado()) ? 'ligando o LibreOffice…' : 'na primeira vez baixa o LibreOffice (~50 MB), depois fica guardado');
+    const { bytes, pdfa } = await loConverte(f, { pdfa: true }); busyOff();
+    const nome = f.name.replace(/\.[^.]+$/, '') + (pdfa ? '-PDFA.pdf' : '.pdf');
+    baixa(new Blob([bytes], { type: 'application/pdf' }), nome);
+    toast(pdfa ? 'Pronto: PDF/A-2b baixado (fontes embutidas, cores e metadados no padrão de arquivamento)' : 'Este navegador não conseguiu gerar no padrão PDF/A; baixei um PDF comum.', 7000, pdfa ? 'check' : 'info');
+  } catch (e) { busyOff(); console.error(e); toast('Não consegui converter: ' + e.message, 7000); }
+}
 async function officeParaPDF(f) {
+  if (await querLO(f)) {
+    try {
+      busy(`Abrindo ${f.name} no LibreOffice`, null, (await loCacheado()) ? 'ligando o LibreOffice…' : 'na primeira vez baixa o LibreOffice (~50 MB), depois fica guardado');
+      const { bytes } = await loConverte(f);
+      await addPDF(bytes, f.name.replace(/\.[^.]+$/, '.pdf')); return 1;
+    } catch (e) { console.warn('LibreOffice', e); if (EXT_ANTIGO.test(f.name)) throw e; toast('O LibreOffice não rodou neste navegador; usei o conversor rápido.', 4500, 'info'); }
+  }
+  if (EXT_ANTIGO.test(f.name)) throw new Error(self.crossOriginIsolated ? 'formato não suportado' : 'esse formato antigo precisa do LibreOffice, que só roda no Chrome, Edge ou Firefox atualizados. Ou salve como .docx / .pptx / .xlsx');
   const box = document.createElement('div'); box.style.cssText = 'position:fixed;left:-30000px;top:0;background:#fff;color:#000'; document.body.appendChild(box);
   const css = document.createElement('style'); css.textContent = '.pap-off *{hyphens:manual!important;-webkit-hyphens:manual!important}.pap-off *::before,.pap-off *::after,.pap-off *::marker{-webkit-text-fill-color:currentColor!important}';
   box.classList.add('pap-off'); document.head.appendChild(css);
@@ -968,10 +1029,11 @@ function desenhaOv(g, ov, R, Wpx, Hpx, k) {
   if (ov.t === 'tarja') { g.fillStyle = '#000'; g.fillRect(x, y, w, h); return; }
   if (ov.t === 'branco') { g.fillStyle = '#fff'; g.fillRect(x, y, w, h); return; }
   if (ov.t === 'destaque') { g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgba(255,230,0,.45)'; g.fillRect(x, y, w, h); g.restore(); return; }
+  if (ov.t === 'campo') { g.fillStyle = 'rgba(219,231,255,.85)'; g.fillRect(x, y, w, h); g.strokeStyle = '#5b7fe0'; g.lineWidth = 1; g.strokeRect(x, y, w, h); return; }
   const d = R - ov.ang, odd = Math.abs(d / 90) % 2 === 1, iw = odd ? h : w, ih = odd ? w : h;
   g.save(); g.translate(x + w / 2, y + h / 2); g.rotate(d * Math.PI / 180);
   if (ov.t === 'img') { const im = imgDe(ov.src); if (im.complete && im.naturalWidth) g.drawImage(im, -iw / 2, -ih / 2, iw, ih); }
-  else { const s = ov.size * k; g.font = `${ov.bold ? 'bold ' : ''}${s}px Helvetica, Arial, sans-serif`; g.fillStyle = ov.cor; ov.txt.split('\n').forEach((l, i) => g.fillText(l, -iw / 2, -ih / 2 + s * (.88 + 1.2 * i))); }
+  else { const s = ov.size * k, lh = ov.lh || 1.2; g.font = `${ov.ital ? 'italic ' : ''}${ov.bold ? 'bold ' : ''}${s}px ${cssFonte(ov)}`; g.fillStyle = ov.cor; g.textBaseline = 'middle'; (ov.quebra && ov.brk ? ov.brk : ov.txt.split('\n')).forEach((l, i) => g.fillText(l, -iw / 2, -ih / 2 + s * lh * (i + .5))); }
   g.restore();
 }
 function desenhaExtras(g, p, idx, total, Wpx, comOv = true) {
@@ -1208,6 +1270,15 @@ function apagaTextoEm(doc, pg, caixas) {
   pg.node.set(PDFName.of('Contents'), ctx.register(ctx.flateStream(novo)));
   return cortes.length;
 }
+// fonte embutida (subconjunto) para o texto do editor: uma por documento, família, negrito e itálico
+async function fonteDoTexto(doc, ov) {
+  try {
+    if (!doc._fk) { await script(LIB.fontkit); doc.registerFontkit(fontkit); doc._fk = {}; }
+    const F = await fonteFK(ov.fam, !!ov.bold, !!ov.ital);
+    if (!doc._fk[F.k]) doc._fk[F.k] = doc.embedFont(F.bytes, { subset: true });
+    return { font: await doc._fk[F.k], fk: F.fk, asc: F.fk.ascent / F.fk.unitsPerEm, desc: -F.fk.descent / F.fk.unitsPerEm };
+  } catch (e) { console.warn('fonte', e); return null; } // sem internet: cai na Helvetica
+}
 async function montaVetor(lista, { comMeta = true } = {}) {
   const { PDFDocument, StandardFonts, degrees, rgb } = PDFLib;
   const out = await PDFDocument.create();
@@ -1229,13 +1300,30 @@ async function montaVetor(lista, { comMeta = true } = {}) {
     else {
       pg = out.addPage(copiadas[k]); if (p.crop) { pg.setMediaBox(inf.ox, inf.oy, inf.w, inf.h); pg.setCropBox(inf.ox, inf.oy, inf.w, inf.h); }
       const eds = p.ov.filter(o => o.edita); // linhas editadas: o texto antigo sai do arquivo
-      if (eds.length) try { apagaTextoEm(out, pg, eds.map(o => { const b = boxConv(o.box, o.ang, 0); return { x0: inf.ox + b.x * inf.w, x1: inf.ox + (b.x + b.w) * inf.w, y1: inf.oy + (1 - b.y) * inf.h, y0: inf.oy + (1 - b.y - b.h) * inf.h }; })); } catch (e) { console.warn('apagaTexto', e); }
+      if (eds.length) try { apagaTextoEm(out, pg, eds.flatMap(o => (o.zonas || [o.box]).map(z => ({ z, o }))).map(({ z, o }) => { const b = boxConv(z, o.ang, 0); return { x0: inf.ox + b.x * inf.w, x1: inf.ox + (b.x + b.w) * inf.w, y1: inf.oy + (1 - b.y) * inf.h, y0: inf.oy + (1 - b.y - b.h) * inf.h }; })); } catch (e) { console.warn('apagaTexto', e); }
     }
     pg.setRotation(degrees(R));
     const P = (x, y, A) => ptUser(x, y, A, inf, semOff);
     for (const ov of p.ov) {
       const [aw, ah] = dimsView(inf, ov.ang), bx = ov.box.x * aw, by = ov.box.y * ah, bw = ov.box.w * aw, bh = ov.box.h * ah;
-      if (ov.t === 'texto') { const f = ov.bold ? fonteN : fonte, [r, g, b] = hexRgb(ov.cor); limpa(ov.txt).split('\n').forEach((l, i) => { if (!l) return; const o = P(bx, by + ov.size * (.88 + 1.2 * i), ov.ang); pg.drawText(l, { x: o.x, y: o.y, size: ov.size, font: f, color: rgb(r, g, b), rotate: degrees(ov.ang) }); }); }
+      if (ov.t === 'campo') { // campo de formulário (AcroForm) que qualquer leitor deixa preencher
+        const b = boxConv(ov.box, ov.ang, 0), ox = semOff ? 0 : inf.ox, oy = semOff ? 0 : inf.oy, form = out.getForm();
+        out._nomes ||= new Set(); let nome = (ov.nome || 'campo').trim() || 'campo', n = 2; while (out._nomes.has(nome)) nome = (ov.nome || 'campo') + '_' + n++; out._nomes.add(nome);
+        const r = { x: ox + b.x * inf.w, y: oy + (1 - b.y - b.h) * inf.h, width: b.w * inf.w, height: b.h * inf.h, borderWidth: 1, borderColor: rgb(.55, .6, .7), backgroundColor: rgb(.94, .96, 1), rotate: degrees(R) };
+        const f = ov.tipo === 'caixa' ? form.createCheckBox(nome) : form.createTextField(nome);
+        if (ov.tipo === 'longo') f.enableMultiline();
+        if (ov.obr) f.enableRequired();
+        f.addToPage(pg, ov.tipo === 'caixa' ? r : { ...r, font: fonte });
+        if (ov.tipo !== 'caixa') f.setFontSize(ov.tipo === 'longo' ? 11 : Math.max(8, Math.min(12, r.height * .6)));
+        continue;
+      }
+      if (ov.t === 'texto') {
+        const [r, g, b] = hexRgb(ov.cor), lh = ov.lh || 1.2, F = ov.fam ? await fonteDoTexto(out, ov) : null, f = F ? F.font : (ov.bold ? fonteN : fonte);
+        const ok = s => F ? [...s].filter(ch => ch === '\n' || F.fk.hasGlyphForCodePoint(ch.codePointAt(0))).join('') : limpa(s);
+        const linhas = ov.quebra ? (ov.brk || quebraLinhas(ov.txt, bw, t => f.widthOfTextAtSize(ok(t), ov.size))).map(ok) : ok(ov.txt).split('\n');
+        const base0 = F ? (lh * ov.size - (F.asc + F.desc) * ov.size) / 2 + F.asc * ov.size : ov.size * (.88 + (lh - 1.2) / 2);
+        linhas.forEach((l, i) => { if (!l.trim()) return; const o = P(bx, by + base0 + lh * ov.size * i, ov.ang); pg.drawText(l, { x: o.x, y: o.y, size: ov.size, font: f, color: rgb(r, g, b), rotate: degrees(ov.ang) }); });
+      }
       else {
         const o = P(bx, by + bh, ov.ang), opc = { x: o.x, y: o.y, width: bw, height: bh, rotate: degrees(ov.ang) };
         if (ov.t === 'img') pg.drawImage(await embutir(ov.src), opc);
@@ -1388,9 +1476,10 @@ const TOOLS = [
   { id: 'numerar', cat: 'edit', t: 'Numerar páginas', d: '"1", "1 de 10" ou "Página 1", na posição que você quiser.', c: '#2563eb' },
   { id: 'marca', cat: 'edit', t: "Marca d'água", d: 'CONFIDENCIAL, CÓPIA ou o que quiser, discreta ou em mosaico.', c: '#be185d' },
   { id: 'recortar', cat: 'edit', t: 'Recortar margens', d: 'Corta o branco em volta automaticamente, ou na medida exata.', c: '#7c3aed', novo: 1 },
-  { id: 'ppt2pdf', cat: 'conv', t: 'PowerPoint para PDF', d: 'Cada slide vira uma página, com gráficos e formas.', c: '#c43e1c', novo: 1, abre: '.pptx' },
-  { id: 'word2pdf', cat: 'conv', t: 'Word para PDF', d: 'Transforma .docx em PDF com o texto ainda pesquisável.', c: '#2b579a', novo: 1, abre: '.docx' },
-  { id: 'excel2pdf', cat: 'conv', t: 'Excel para PDF', d: 'Cada aba da planilha vira páginas prontas para imprimir.', c: '#217346', novo: 1, abre: '.xlsx,.xls,.ods,.csv' },
+  { id: 'pdfa', cat: 'conv', t: 'PDF/A para arquivar', d: 'Word, Excel ou PowerPoint no padrão PDF/A-2b, o que tribunais e órgãos públicos pedem.', c: '#0f766e', novo: 1, livre: 1 },
+  { id: 'ppt2pdf', cat: 'conv', t: 'PowerPoint para PDF', d: '.pptx, .ppt antigo e .odp: cada slide vira uma página.', c: '#c43e1c', novo: 1, abre: '.pptx,.ppt,.odp,.pps,.ppsx' },
+  { id: 'word2pdf', cat: 'conv', t: 'Word para PDF', d: '.docx, .doc antigo, .odt e .rtf viram PDF, com o texto pesquisável.', c: '#2b579a', novo: 1, abre: '.docx,.doc,.odt,.rtf,.txt' },
+  { id: 'excel2pdf', cat: 'conv', t: 'Excel para PDF', d: 'Cada aba da planilha vira páginas prontas para imprimir.', c: '#217346', novo: 1, abre: '.xlsx,.xls,.xlsm,.ods,.csv' },
   { id: 'img2pdf', cat: 'conv', t: 'Fotos para PDF', d: 'Fotos e prints viram um PDF A4. Aceita até foto de iPhone (HEIC).', c: '#d97706' },
   { id: 'pdf2img', cat: 'conv', t: 'PDF para imagens', d: 'Cada página vira um JPG ou PNG, em até 300 dpi.', c: '#ea580c' },
   { id: 'ocr', cat: 'conv', t: 'OCR: PDF pesquisável', d: 'Lê o texto de documentos escaneados para buscar e copiar.', c: '#9333ea' },
@@ -1430,7 +1519,7 @@ $('#tools').onclick = e => {
   if (t.abre) { $('#file').accept = t.abre; $('#file').click(); return; }
   if (t.livre) { ferramenta(t.id); return; } // não precisa de documento aberto
   if (S.pages.length) { mostraWs(); ferramenta(t.id); return; }
-  ferramentaPendente = t.id; $('#file').accept = t.id === 'img2pdf' ? 'image/*,.heic,.heif' : 'application/pdf,.pdf,image/*,.heic,.heif,.docx,.pptx,.xlsx,.xls,.ods,.csv'; $('#file').click();
+  ferramentaPendente = t.id; $('#file').accept = t.id === 'img2pdf' ? 'image/*,.heic,.heif' : 'application/pdf,.pdf,image/*,.heic,.heif,.docx,.doc,.odt,.rtf,.txt,.pptx,.ppt,.odp,.xlsx,.xls,.ods,.csv'; $('#file').click();
 };
 function montaLateral() {
   const chips = [];
@@ -1464,6 +1553,7 @@ const alvoTxt = () => sel.size ? `as ${sel.size} páginas selecionadas` : `todas
 
 function ferramenta(id) {
   if (id === 'lote') return dlgLote();
+  if (id === 'pdfa') return paraPDFA();
   if (!S.pages.length) return toast('Abra um arquivo primeiro');
   const pagIni = () => sel.size ? S.pages.indexOf(alvos()[0]) : 0;
   const F = {
@@ -1569,6 +1659,30 @@ async function melhorGiro(worker, c) {
   let melhor = 0, nm = n0; for (const A of [90, 270, 180]) { const n = await nota(A); if (n > nm + 10) { nm = n; melhor = A; } }
   return melhor;
 }
+/* prepara a imagem para o leitor: tons de cinza, tira sombra/iluminação desigual (foto de celular) e estica o contraste */
+function preparaOCR(c0) {
+  const w = c0.width, h = c0.height, c = novoCv(w, h), g = c.getContext('2d', { willReadFrequently: true });
+  if ('filter' in g) g.filter = `blur(${(w / 2480 * .9).toFixed(2)}px)`; // suaviza o ruído/granulado antes de realçar
+  g.drawImage(c0, 0, 0); g.filter = 'none';
+  const im = g.getImageData(0, 0, w, h), d = im.data;
+  // fundo: a página em miniatura, com as letras apagadas por um filtro de "máximo" (o papel é o mais claro)
+  const k = Math.min(1, 140 / Math.max(w, h)), sw = Math.max(2, Math.round(w * k)), sh = Math.max(2, Math.round(h * k)), s = novoCv(sw, sh), sg = s.getContext('2d', { willReadFrequently: true });
+  sg.drawImage(c, 0, 0, sw, sh); const sd = sg.getImageData(0, 0, sw, sh);
+  let L = new Float32Array(sw * sh); for (let i = 0; i < L.length; i++) L[i] = .299 * sd.data[i * 4] + .587 * sd.data[i * 4 + 1] + .114 * sd.data[i * 4 + 2];
+  const filtro = (A, r, max) => { const B = new Float32Array(A.length); for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) { let v = max ? 0 : 0, n = 0; for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const X = x + i, Y = y + j; if (X < 0 || Y < 0 || X >= sw || Y >= sh) continue; const a = A[Y * sw + X]; if (max) { if (a > v) v = a; } else { v += a; n++; } } B[y * sw + x] = max ? v : v / n; } return B; };
+  L = filtro(filtro(L, 2, true), 2, false);
+  for (let i = 0; i < L.length; i++) { const v = Math.max(40, L[i]); sd.data[i * 4] = sd.data[i * 4 + 1] = sd.data[i * 4 + 2] = v; sd.data[i * 4 + 3] = 255; }
+  sg.putImageData(sd, 0, 0); const bg = novoCv(w, h), bgg = bg.getContext('2d', { willReadFrequently: true }); bgg.imageSmoothingQuality = 'high'; bgg.drawImage(s, 0, 0, w, h);
+  const bd = bgg.getImageData(0, 0, w, h).data, hist = new Uint32Array(256);
+  for (let i = 0; i < d.length; i += 4) { const v = Math.min(255, (.299 * d[i] + .587 * d[i + 1] + .114 * d[i + 2]) / bd[i] * 255) | 0; d[i] = v; hist[v]++; }
+  // contraste: o 0,5% mais escuro vira preto e o papel vira branco
+  const tot = w * h; let a = 0, lo = 0; while (lo < 255 && (a += hist[lo]) < tot * .005) lo++;
+  // branco: o papel é a maior parte da página; o que for tão claro quanto 65% dela vira branco puro (some o granulado)
+  let b = 0, pap = 255; for (let v = 255; v >= 0; v--) { b += hist[v]; if (b >= tot * .65) { pap = v; break; } }
+  const hi = Math.max(lo + 40, Math.min(240, pap - 4)), esc = 255 / (hi - lo);
+  for (let i = 0; i < d.length; i += 4) { const v = Math.max(0, Math.min(255, (d[i] - lo) * esc)); d[i] = d[i + 1] = d[i + 2] = v; }
+  const o = novoCv(w, h); o.getContext('2d').putImageData(im, 0, 0); return o;
+}
 async function ocr(lang) {
   const lista = sel.size ? alvos() : S.pages; let worker = null;
   try {
@@ -1577,12 +1691,18 @@ async function ocr(lang) {
     worker = await Tesseract.createWorker(lang, 1, { logger: m => { if (m.status === 'recognizing text') busy('Lendo o texto…', (atual + m.progress) / total, `página ${atual + 1} de ${total}`); else if (/load|initializ/.test(m.status)) busy('Preparando o leitor…', null, 'só na primeira vez demora mais'); } });
     const { PDFDocument, degrees } = PDFLib;
     const bytes = await geraFinal(lista), out = await PDFDocument.load(bytes), doc = await pdfjsLib.getDocument({ data: bytes.slice(), isEvalSupported: false }).promise;
-    let texto = ''; girosOCR = 0;
+    await worker.setParameters({ preserve_interword_spaces: '1' });
+    let texto = '', jaTinham = 0; girosOCR = 0; const dpi = matchMedia('(pointer:coarse)').matches ? 220 : 300;
     for (let i = 0; i < doc.numPages; i++) {
-      atual = i; const pg = await doc.getPage(i + 1), R = pg.rotate || 0, vp = pg.getViewport({ scale: 220 / 72 }), c = novoCv(vp.width, vp.height), g = c.getContext('2d');
+      atual = i; const pg = await doc.getPage(i + 1), R = pg.rotate || 0;
+      // página que já tem texto de verdade (não é escaneada): não lê de novo, senão a busca acha tudo duplicado
+      const tc = await pg.getTextContent(), jaTem = tc.items.reduce((s, t) => s + (t.str || '').trim().length, 0);
+      if (jaTem > 40) { jaTinham++; texto += (doc.numPages > 1 ? `\n\n——— Página ${i + 1} ———\n\n` : '') + tc.items.map(t => t.str + (t.hasEOL ? '\n' : '')).join('').trim(); continue; }
+      const v1 = pg.getViewport({ scale: 1 }), escala = Math.min(dpi / 72, 4200 / Math.max(v1.width, v1.height)), vp = pg.getViewport({ scale: escala }), c = novoCv(vp.width, vp.height), g = c.getContext('2d');
       g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); await pg.render({ annotationMode: 1 /* ENABLE: desenha campos de formulário */, canvasContext: g, viewport: vp }).promise;
       // página escaneada de lado ou de ponta-cabeça: testa as 4 posições numa cópia pequena e lê na que der mais confiança
-      const A = await melhorGiro(worker, c), cr = giraCanvas(c, A);
+      const pre = preparaOCR(c); c.width = 1;
+      const A = await melhorGiro(worker, pre), cr = giraCanvas(pre, A);
       const { data } = await worker.recognize(cr, { pdfTitle: nomeBase(), pdfTextOnly: true }, { text: true, pdf: true });
       texto += (doc.numPages > 1 ? `\n\n——— Página ${i + 1} ———\n\n` : '') + (data.text || '').trim();
       if (A) girosOCR++;
@@ -1593,7 +1713,7 @@ async function ocr(lang) {
     busy('Salvando…'); const fim = await out.save({ useObjectStreams: true }); busyOff();
     baixa(new Blob([fim], { type: 'application/pdf' }), nomeBase() + '-pesquisavel.pdf');
     texto = texto.trim();
-    abreDlg({ tool: 'ocr', titulo: 'Pronto: PDF pesquisável baixado', sub: `A leitura encontrou ${texto.length.toLocaleString('pt-BR')} caracteres${girosOCR ? ` (${girosOCR} página${girosOCR > 1 ? 's estavam' : ' estava'} de lado e ${girosOCR > 1 ? 'foram lidas' : 'foi lida'} na posição certa)` : ''}:`, corpo: `<textarea readonly>${esc(texto)}</textarea>` },
+    abreDlg({ tool: 'ocr', titulo: 'Pronto: PDF pesquisável baixado', sub: `A leitura encontrou ${texto.length.toLocaleString('pt-BR')} caracteres${jaTinham ? ` (${jaTinham} página${jaTinham > 1 ? 's já tinham' : ' já tinha'} texto e ${jaTinham > 1 ? 'ficaram' : 'ficou'} como estava${jaTinham > 1 ? 'm' : ''})` : ''}${girosOCR ? ` (${girosOCR} página${girosOCR > 1 ? 's estavam' : ' estava'} de lado e ${girosOCR > 1 ? 'foram lidas' : 'foi lida'} na posição certa)` : ''}:`, corpo: `<textarea readonly>${esc(texto)}</textarea>` },
       [{ t: 'Baixar .txt', ic: 'baixar', fn: () => { baixa(new Blob([texto], { type: 'text/plain;charset=utf-8' }), nomeBase() + '.txt'); return false; } }, { t: 'Copiar', ic: 'copiar', fn: async () => { await navigator.clipboard.writeText(texto).catch(() => { }); toast('Texto copiado', 2000, 'check'); return false; } }, { t: 'Fechar', pri: true, fn: () => { } }]);
   } catch (e) { busyOff(); console.error(e); toast('Erro no OCR: ' + (e.message || e), 7000); if (worker) worker.terminate(); }
 }
@@ -2094,7 +2214,7 @@ function pedeAssinatura() {
    Editor de página
    ===================================================================== */
 const E = { idx: 0, p: null, R: 0, k: 1, zoom: 1, Wpx: 0, Hpx: 0, sel: null, drag: null };
-const ADDS = [['edtxt', 'editar', 'Editar texto'], ['texto', 'escrever', 'Texto'], ['assin', 'assinar', 'Assinatura'], ['carimbo', 'marca', 'Carimbo'], ['check', 'check', 'Marcar ✓'], ['xis', 'x', 'Marcar ✗'], ['data', 'historico', 'Data de hoje'], ['img', 'imagem', 'Imagem'], ['destaque', 'marcatexto', 'Marca-texto'], ['branco', 'corretivo', 'Corretivo'], ['tarja', 'tarjar', 'Tarja preta']];
+const ADDS = [['edtxt', 'editar', 'Editar texto'], ['texto', 'escrever', 'Texto'], ['assin', 'assinar', 'Assinatura'], ['carimbo', 'marca', 'Carimbo'], ['check', 'check', 'Marcar ✓'], ['xis', 'x', 'Marcar ✗'], ['data', 'historico', 'Data de hoje'], ['img', 'imagem', 'Imagem'], ['campo', 'formulario', 'Campo'], ['caixa', 'check', 'Caixinha'], ['destaque', 'marcatexto', 'Marca-texto'], ['branco', 'corretivo', 'Corretivo'], ['tarja', 'tarjar', 'Tarja preta']];
 const CARIMBOS = [['APROVADO', '#15803d'], ['PAGO', '#15803d'], ['RECEBIDO', '#1d4ed8'], ['CONFERIDO', '#1d4ed8'], ['CONFIDENCIAL', '#b91c1c'], ['CANCELADO', '#b91c1c'], ['CÓPIA', '#475569'], ['URGENTE', '#c2410c'], ['ORIGINAL', '#7c3aed']];
 function desenhaCarimbo(txt, cor, comData) {
   const data = comData ? new Date().toLocaleDateString('pt-BR') : '', c = novoCv(10, 10); let g = c.getContext('2d');
@@ -2140,10 +2260,52 @@ async function edDesenhaBase() {
   const cv = $('#edCv'); cv.width = c.width; cv.height = c.height; const g = cv.getContext('2d'); g.drawImage(c, 0, 0);
   desenhaExtras(g, p, E.idx, S.pages.length, c.width, false);
 }
+/* fontes do texto do editor: as mesmas famílias de medida igual às do Office, embutidas no PDF */
+const FAM_CSS = { arimo: "'Arial'", tinos: "'Times New Roman'", cousine: "'Courier New'", carlito: "'Calibri'", caladea: "'Cambria'" };
+const FAM_NOME = { '': 'Helvetica (padrão)', arimo: 'Arial', tinos: 'Times New Roman', calibri: 'Calibri', carlito: 'Calibri', caladea: 'Cambria', cousine: 'Courier New' };
+const cssFonte = ov => (ov.fam ? FAM_CSS[ov.fam] + ',' : '') + 'Helvetica,Arial,sans-serif';
+function famDeNome(nome, generico = '') {
+  const n = (nome || '').replace(/^[A-Z]{6}\+/, '');
+  if (/calibri|carlito/i.test(n)) return 'carlito'; if (/cambria|caladea/i.test(n)) return 'caladea';
+  if (/courier|cousine|mono|consol/i.test(n)) return 'cousine';
+  if (/times|tinos|liberationserif|georgia|garamond|book ?antiqua|palatino|serif/i.test(n) && !/sans/i.test(n)) return 'tinos';
+  if (/arial|helvetica|arimo|liberationsans|verdana|tahoma|segoe|roboto|open ?sans|sans/i.test(n)) return 'arimo';
+  return generico === 'serif' ? 'tinos' : generico === 'monospace' ? 'cousine' : 'arimo';
+}
+function quebraLinhas(txt, larg, mede) { // quebra gulosa nas palavras, igual ao navegador com white-space: pre-wrap
+  const out = [];
+  for (const par of txt.split('\n')) {
+    let atual = '';
+    for (const w of par.split(/ +/)) { const t = atual ? atual + ' ' + w : w; if (atual && mede(t) > larg) { out.push(atual); atual = w; } else atual = t; }
+    out.push(atual);
+  }
+  return out;
+}
+const ctxMede = document.createElement('canvas').getContext('2d');
+const fonteCanvas = ov => `${ov.ital ? 'italic ' : ''}${ov.bold ? 700 : 400} 100px ${cssFonte(ov)}`;
 function edMedeTexto(ov) {
-  const m = document.createElement('div'); m.style.cssText = `position:absolute;visibility:hidden;white-space:pre;line-height:1.2;font-family:Helvetica,Arial,sans-serif;font-size:${ov.size * E.k}px;font-weight:${ov.bold ? 700 : 400}`;
+  const [aw, ah] = dimsView(infoDe(E.p), ov.ang);
+  if (ov.quebra) { // parágrafo: as quebras calculadas aqui são as mesmas usadas no PDF final
+    ctxMede.font = fonteCanvas(ov); const k = ov.size / 100;
+    ov.brk = quebraLinhas(ov.txt || '', ov.box.w * aw, t => ctxMede.measureText(t).width * k);
+    ov.box.h = ov.brk.length * (ov.lh || 1.2) * ov.size / ah; edCabe(ov); return;
+  }
+  const m = document.createElement('div'); m.style.cssText = `position:absolute;visibility:hidden;white-space:pre;line-height:${ov.lh || 1.2};font-family:${cssFonte(ov)};font-size:${ov.size * E.k}px;font-weight:${ov.bold ? 700 : 400};font-style:${ov.ital ? 'italic' : 'normal'}`;
   m.textContent = ov.txt || ' '; document.body.appendChild(m); const w = m.offsetWidth + 2, h = m.offsetHeight; m.remove();
-  const [aw, ah] = dimsView(infoDe(E.p), ov.ang); ov.box.w = w / E.k / aw; ov.box.h = h / E.k / ah;
+  ov.box.w = w / E.k / aw; ov.box.h = h / E.k / ah;
+}
+// avisa quando o parágrafo novo passou do espaço do original (e cobriria o que vem embaixo)
+function edCabe(ov) {
+  const el = $('#epCabe'); if (!el || E.sel !== ov || !ov.hMax) return;
+  const passa = ov.box.h > ov.hMax * 1.01;
+  el.innerHTML = passa ? `<div class="dica" style="border-color:#f59e0b88"><span>O texto novo ficou <b>maior que o espaço</b> do original e pode cobrir o que vem embaixo.</span></div><button class="btn sm pri" id="epEncaixa">Encaixar no espaço</button>` : '';
+  const b = $('#epEncaixa'); if (b) b.onclick = () => {
+    marca(); const s0 = ov.size; // primeiro aproxima as linhas, depois diminui a letra aos poucos
+    while (ov.box.h > ov.hMax * 1.01 && ov.size > s0 * .7) { // diminui letra e espaçamento juntos, para não ficar apertado
+      if (ov.lh > 1.12) ov.lh = Math.round((ov.lh - .02) * 100) / 100; ov.size = Math.round((ov.size - .25) * 4) / 4; edMedeTexto(ov);
+    }
+    edMonta(); edProps(); toast(ov.box.h > ov.hMax * 1.01 ? 'Ainda não coube: encurte o texto ou aumente a largura' : `Encaixado (letra ${ov.size} pt)`, 3000, 'ok');
+  };
 }
 function edMonta() {
   const lay = $('#edOv'); lay.innerHTML = '';
@@ -2154,14 +2316,17 @@ function edMonta() {
     if (ov.t === 'texto' || ov.t === 'img') {
       const d = E.R - ov.ang, odd = Math.abs(d / 90) % 2 === 1, w = b.w * E.Wpx, h = b.h * E.Hpx, inn = document.createElement(ov.t === 'img' ? 'img' : 'div');
       inn.className = 'inn'; inn.style.width = (odd ? h : w) + 'px'; inn.style.height = (odd ? w : h) + 'px'; inn.style.transform = `translate(-50%,-50%) rotate(${d}deg)`;
-      if (ov.t === 'img') { inn.src = ov.src; inn.draggable = false; } else { inn.textContent = ov.txt; inn.style.fontSize = ov.size * E.k + 'px'; inn.style.color = ov.cor; inn.style.fontWeight = ov.bold ? 700 : 400; }
+      if (ov.t === 'img') { inn.src = ov.src; inn.draggable = false; } else { inn.textContent = ov.quebra && ov.brk ? ov.brk.join('\n') : ov.txt; Object.assign(inn.style, { fontSize: ov.size * E.k + 'px', color: ov.cor, fontWeight: ov.bold ? 700 : 400, fontStyle: ov.ital ? 'italic' : 'normal', fontFamily: cssFonte(ov), lineHeight: ov.lh || 1.2, whiteSpace: 'pre' }); }
       el.appendChild(inn);
     }
+    if (ov.t === 'campo') { const s = document.createElement('span'); s.className = 'cnome'; s.textContent = ov.tipo === 'caixa' ? '' : ov.nome; el.appendChild(s); }
     const hd = document.createElement('i'); hd.className = 'hd'; el.appendChild(hd); lay.appendChild(el);
   });
   if (E.linhas && E.linhas.p === E.p) E.linhas.l.forEach((ln, n) => {
-    const b = boxConv(ln.box, 0, E.R), el = document.createElement('div'); el.className = 'ltx'; el.title = 'Clique para editar: ' + ln.txt;
+    const b = boxConv(ln.box, 0, E.R), el = document.createElement('div'); el.className = 'ltx'; el.dataset.par = ln.par; el.title = 'Clique para editar o parágrafo';
     el.style.cssText = `left:${b.x * 100}%;top:${b.y * 100}%;width:${b.w * 100}%;height:${b.h * 100}%`;
+    el.onpointerenter = () => $$(`.ltx[data-par="${ln.par}"]`).forEach(x => x.classList.add('hov'));
+    el.onpointerleave = () => $$('.ltx.hov').forEach(x => x.classList.remove('hov'));
     el.onpointerdown = e => { e.stopPropagation(); e.preventDefault(); edTrocaLinha(n); }; lay.appendChild(el);
   });
 }
@@ -2169,11 +2334,15 @@ function edMonta() {
 async function edLinhas() {
   if (E.linhas && E.linhas.p === E.p) { E.linhas = null; edMonta(); $('[data-add=edtxt]')?.classList.remove('on'); return; }
   const p = E.p; if (!p.src) return toast('Esta página está em branco: não há texto para editar');
+  fontesOffice(); // para mostrar Calibri/Cambria iguais na tela
   const s = SRC[p.src], pg = await s.pdf.getPage(p.i + 1), tc = await pg.getTextContent(), inf = infoDe(p), it = [];
+  await pg.getOperatorList().catch(() => { }); // carrega as fontes para saber o nome real (Arial, Times…)
+  const nomeF = id => { try { return pg.commonObjs.has(id) ? (pg.commonObjs.get(id).name || '') : ''; } catch { return ''; } };
   for (const t of tc.items) {
     if (!t.str || !t.str.trim()) { if (t.str === ' ' && it.length) it[it.length - 1].espaco = true; continue; }
     const [a, b, c, d, x, y] = t.transform; if (Math.abs(b) > .01 || Math.abs(c) > .01 || a <= 0) continue; // só texto na horizontal
-    const sz = Math.abs(d) || Math.hypot(c, d); it.push({ s: t.str, x, y, w: t.width, sz, bold: /bold|black|heavy|semibold/i.test((tc.styles[t.fontName] || {}).fontFamily + ' ' + t.fontName) });
+    const sz = Math.abs(d) || Math.hypot(c, d), nf = nomeF(t.fontName), gen = (tc.styles[t.fontName] || {}).fontFamily || '';
+    it.push({ s: t.str, x, y, w: t.width, sz, fam: famDeNome(nf, gen), ital: /italic|oblique/i.test(nf), bold: /bold|black|heavy|semibold|demi/i.test(nf + ' ' + gen) });
   }
   // junta pedaços da mesma linha que estão perto
   it.sort((m, n) => Math.abs(n.y - m.y) > Math.min(m.sz, n.sz) * .3 ? n.y - m.y : m.x - n.x);
@@ -2185,17 +2354,47 @@ async function edLinhas() {
   }
   const linhas = ls.map(l => {
     const topo = l.y + l.sz * .82, base = l.y - l.sz * .24, X0 = (l.x - inf.ox) / inf.w, X1 = (l.x + l.w - inf.ox) / inf.w, Yt = (topo - inf.oy) / inf.h, Yb = (base - inf.oy) / inf.h;
-    return { txt: l.s.replace(/\s+/g, ' ').trim(), sz: l.sz, bold: l.bold, box: { x: X0, y: 1 - Yt, w: X1 - X0, h: Yt - Yb } };
+    return { txt: l.s.replace(/\s+/g, ' ').trim(), sz: l.sz, bold: l.bold, fam: l.fam, ital: l.ital, bx: l.x, by: l.y, bw: l.w, box: { x: X0, y: 1 - Yt, w: X1 - X0, h: Yt - Yb } };
   }).filter(l => l.txt && l.box.x < 1 && l.box.y < 1 && l.box.x + l.box.w > 0 && l.box.y + l.box.h > 0);
   if (!linhas.length) return toast('Não achei texto nesta página. Se for um escaneamento, rode o OCR primeiro (Converter → Reconhecer texto).', 6500, 'ocr');
+  // parágrafos: linha logo abaixo da outra, mesmo tamanho e fonte, e na mesma coluna
+  const pars = [];
+  for (const l of [...linhas].sort((a, b) => b.by - a.by)) {
+    const alvo = pars.find(P => { const u = P[P.length - 1], gap = u.by - l.by; return gap > u.sz * .6 && gap <= u.sz * 1.8 && Math.abs(u.sz - l.sz) < u.sz * .15 && u.fam === l.fam && l.bx < u.bx + u.bw && l.bx + l.bw > u.bx && Math.abs(l.bx - Math.min(...P.map(q => q.bx))) < u.sz * 4; });
+    if (alvo) alvo.push(l); else pars.push([l]);
+  }
+  pars.forEach((P, i) => P.forEach(l => { l.par = i; l.grupo = P; }));
   E.linhas = { p, l: linhas }; E.sel = null; edMonta(); edProps(); $('[data-add=edtxt]')?.classList.add('on');
-  toast(`${linhas.length} linhas encontradas. Clique na que quer mudar.`, 3500, 'escrever');
+  toast(`${pars.length} parágrafo${pars.length > 1 ? 's' : ''} encontrado${pars.length > 1 ? 's' : ''}. Clique no que quer mudar.`, 3500, 'escrever');
+}
+// lê a cor de verdade do texto na página desenhada (o PDF.js não informa a cor no texto)
+function corDaLinha(box) {
+  const cv = $('#edCv'), b = boxConv(box, 0, E.R), x = Math.max(0, Math.floor(b.x * cv.width)), y = Math.max(0, Math.floor(b.y * cv.height)), w = Math.min(cv.width - x, Math.ceil(b.w * cv.width)), h = Math.min(cv.height - y, Math.ceil(b.h * cv.height));
+  if (w < 2 || h < 2) return '#111111';
+  const d = cv.getContext('2d', { willReadFrequently: true }).getImageData(x, y, w, h).data, px = [];
+  for (let i = 0; i < d.length; i += 4) { const l = .299 * d[i] + .587 * d[i + 1] + .114 * d[i + 2]; if (l < 170) px.push([l, d[i], d[i + 1], d[i + 2]]); }
+  if (!px.length) return '#111111';
+  px.sort((a, b) => a[0] - b[0]); const esc = px.slice(0, Math.max(1, Math.ceil(px.length * .3))); // os pixels mais "cheios" da letra
+  const m = [1, 2, 3].map(k => Math.round(esc.reduce((s, p) => s + p[k], 0) / esc.length));
+  if (Math.max(...m) < 45 && Math.max(...m) - Math.min(...m) < 12) return '#000000';
+  return '#' + m.map(v => v.toString(16).padStart(2, '0')).join('');
 }
 function edTrocaLinha(n) {
-  const ln = E.linhas.l[n], [aw, ah] = dimsView(infoDe(E.p), 0), pad = 1.2; marca();
-  const cobre = { t: 'branco', ang: 0, box: { x: ln.box.x - pad / aw, y: ln.box.y - pad / ah, w: ln.box.w + 2 * pad / aw, h: ln.box.h + 2 * pad / ah }, edita: 1 };
-  const tx = { t: 'texto', ang: 0, box: { x: ln.box.x, y: ln.box.y - ln.sz * .1 / ah, w: ln.box.w, h: ln.box.h }, txt: ln.txt, size: Math.round(ln.sz * 2) / 2, cor: '#111111', bold: ln.bold };
-  edMedeTexto(tx); E.p.ov.push(cobre, tx); E.linhas.l.splice(n, 1); E.sel = tx; edMonta(); edProps();
+  const ln = E.linhas.l[n], P = ln.grupo || [ln], [aw, ah] = dimsView(infoDe(E.p), 0), pad = 1.2; marca();
+  const x0 = Math.min(...P.map(l => l.box.x)), y0 = Math.min(...P.map(l => l.box.y)), x1 = Math.max(...P.map(l => l.box.x + l.box.w)), y1 = Math.max(...P.map(l => l.box.y + l.box.h));
+  // texto do parágrafo: junta as linhas e desfaz hifenização de fim de linha
+  let txt = ''; P.forEach((l, i) => { if (!i) txt = l.txt; else if (/[a-zà-ú]-$/i.test(txt) && /^[a-zà-ú]/.test(l.txt)) txt = txt.slice(0, -1) + l.txt; else txt += ' ' + l.txt; });
+  const lh = P.length > 1 ? Math.round((P[0].by - P[P.length - 1].by) / (P.length - 1) / ln.sz * 100) / 100 : 1.2;
+  const cobre = { t: 'branco', ang: 0, box: { x: x0 - pad / aw, y: y0 - pad / ah, w: x1 - x0 + 2 * pad / aw, h: y1 - y0 + 2 * pad / ah }, edita: 1, zonas: P.map(l => ({ x: l.box.x - pad / aw, y: l.box.y - pad / ah, w: l.box.w + 2 * pad / aw, h: l.box.h + 2 * pad / ah })) };
+  const tx = { t: 'texto', ang: 0, box: { x: x0, y: 0, w: x1 - x0 + ln.sz * .12 / aw, h: y1 - y0 }, txt, size: Math.round(ln.sz * 2) / 2, cor: corDaLinha(ln.box), bold: ln.bold, ital: ln.ital, fam: ln.fam, lh, quebra: P.length > 1 };
+  // põe a primeira linha de base no mesmo lugar da original (CSS centraliza o texto na altura da linha)
+  const asc = { arimo: .905, tinos: .891, cousine: .833, carlito: .952, caladea: .95 }[ln.fam] || .9, desc = { arimo: .212, tinos: .216, cousine: .3, carlito: .269, caladea: .222 }[ln.fam] || .21;
+  const baseTopo = (lh * ln.sz - (asc + desc) * ln.sz) / 2 + asc * ln.sz, inf = infoDe(E.p);
+  tx.box.y = 1 - (P[0].by - inf.oy + baseTopo) / inf.h;
+  tx.hMax = P.length * lh * ln.sz / ah + .5 / ah;
+  edMedeTexto(tx); E.p.ov.push(cobre, tx);
+  document.fonts.load(fonteCanvas(tx)).then(() => { edMedeTexto(tx); edMonta(); }).catch(() => { }); // remede quando a fonte chegar
+  E.linhas.l = E.linhas.l.filter(l => !P.includes(l)); E.sel = tx; edMonta(); edProps();
   setTimeout(() => { const t = $('#epTxt'); if (t) { t.focus(); t.select(); } }, 30);
 }
 function edProps() {
@@ -2204,10 +2403,11 @@ function edProps() {
     P.innerHTML = `<h4>Editar a página</h4><div class="dica">${ic('mais')}<span>Use os botões lá em cima para pôr <b>texto</b>, sua <b>assinatura</b>, uma <b>imagem</b> (logotipo, carimbo), <b>marca-texto</b>, <b>corretivo</b> ou <b>tarja preta</b>.</span></div><div class="dica">${ic('organizar')}<span>Arraste para mover. Puxe a bolinha do canto para mudar o tamanho. <b>Delete</b> apaga.</span></div><div class="dica">${ic('tarjar')}<span>A tarja preta é de verdade: ao baixar, a página tarjada é refeita e o texto embaixo deixa de existir.</span></div>${E.p.ov.length ? `<button class="btn sm" id="edLimpaTudo">${ic('apagar')}Tirar tudo desta página</button>` : ''}`;
     const l = $('#edLimpaTudo'); if (l) l.onclick = () => { marca(); E.p.ov = []; E.sel = null; edMonta(); edProps(); }; return;
   }
-  const nomes = { texto: 'Texto', img: ov.assin ? 'Assinatura' : 'Imagem', tarja: 'Tarja preta', branco: 'Corretivo', destaque: 'Marca-texto' };
+  const nomes = { texto: 'Texto', img: ov.assin ? 'Assinatura' : 'Imagem', tarja: 'Tarja preta', branco: 'Corretivo', destaque: 'Marca-texto', campo: 'Campo para preencher' };
   let h = `<h4>${nomes[ov.t]}</h4>`;
-  if (ov.t === 'texto') h += `<textarea id="epTxt">${esc(ov.txt)}</textarea><label>Tamanho <input type="range" id="epTam" min="6" max="72" step=".5" value="${ov.size}"><b id="epTamV" style="width:34px;text-align:right">${ov.size}</b></label><div class="cores">${['#111111', '#1d4ed8', '#dc2626', '#047857', '#ffffff'].map(c => `<button data-c="${c}" style="background:${c}" class="${ov.cor === c ? 'on' : ''}" title="${c}"></button>`).join('')}</div><label><input type="checkbox" id="epB" ${ov.bold ? 'checked' : ''}> Negrito</label>`;
+  if (ov.t === 'texto') h += `<textarea id="epTxt">${esc(ov.txt)}</textarea><label>Tamanho <input type="range" id="epTam" min="6" max="72" step=".5" value="${ov.size}"><b id="epTamV" style="width:34px;text-align:right">${ov.size}</b></label><div class="cores">${['#111111', '#1d4ed8', '#dc2626', '#047857', '#ffffff'].map(c => `<button data-c="${c}" style="background:${c}" class="${ov.cor === c ? 'on' : ''}" title="${c}"></button>`).join('')}</div><label>Fonte <select id="epF">${['', 'arimo', 'tinos', 'carlito', 'caladea', 'cousine'].map(k => `<option value="${k}" ${(ov.fam || '') === k ? 'selected' : ''} style="font-family:${k ? FAM_CSS[k] : 'Helvetica'}">${FAM_NOME[k]}</option>`).join('')}</select></label><label><input type="checkbox" id="epB" ${ov.bold ? 'checked' : ''}> Negrito</label><label><input type="checkbox" id="epI" ${ov.ital ? 'checked' : ''}> Itálico</label><label>Cor exata <input type="color" id="epCor" value="${/^#[0-9a-f]{6}$/i.test(ov.cor) ? ov.cor : '#111111'}"></label>${ov.quebra ? `<p>Parágrafo: o texto se reorganiza sozinho. Puxe a bolinha do canto para mudar a largura.</p><div id="epCabe"></div>` : ''}`;
   if (ov.t === 'img') h += `<p>Puxe a bolinha do canto para aumentar ou diminuir. A proporção é mantida.</p>`;
+  if (ov.t === 'campo') h += `<label>Nome do campo <input id="epNome" value="${esc(ov.nome)}" maxlength="60"></label><label>Tipo <select id="epTipo"><option value="texto" ${ov.tipo === 'texto' ? 'selected' : ''}>Texto de uma linha</option><option value="longo" ${ov.tipo === 'longo' ? 'selected' : ''}>Texto longo (várias linhas)</option><option value="caixa" ${ov.tipo === 'caixa' ? 'selected' : ''}>Caixinha de marcar</option></select></label><label><input type="checkbox" id="epObr" ${ov.obr ? 'checked' : ''}> Obrigatório</label><p>Vira um campo de verdade no PDF: quem abrir no Acrobat, no navegador ou no celular consegue preencher e salvar.</p>`;
   if (ov.t === 'tarja') h += `<p>Cubra todo o texto que quer esconder. Ao baixar, esta página é refeita como imagem e o texto embaixo some de verdade, sem dar para copiar.</p>`;
   if (ov.t === 'branco') h += ov.edita ? `<p>Esconde a linha original que você editou. Ao baixar, o texto antigo desta linha é <b>removido do arquivo</b>: ninguém consegue copiar nem achar na busca.</p>` : `<p>Cobre algo com branco, como um corretivo. Diferente da tarja, o texto embaixo continua no arquivo.</p>`;
   h += `<div style="display:flex;gap:8px;margin-top:16px"><button class="btn sm" id="epDup">${ic('copiar')}Duplicar</button><button class="btn sm" id="epDel" style="color:#ff8a8d">${ic('apagar')}Apagar</button></div>`;
@@ -2217,7 +2417,18 @@ function edProps() {
     tx.onfocus = () => marca(); tx.oninput = () => { ov.txt = tx.value; edMedeTexto(ov); edMonta(); };
     $('#epTam').oninput = e => { if (!E.tamM) { marca(); E.tamM = 1; } ov.size = +e.target.value; $('#epTamV').textContent = ov.size; edMedeTexto(ov); edMonta(); }; $('#epTam').onchange = () => E.tamM = 0;
     $('#epB').onchange = e => { marca(); ov.bold = e.target.checked; edMedeTexto(ov); edMonta(); };
+    $('#epI').onchange = e => { marca(); ov.ital = e.target.checked; edMedeTexto(ov); edMonta(); };
+    $('#epF').onchange = e => { marca(); ov.fam = e.target.value || undefined; if (ov.fam) fontesOffice(); edMedeTexto(ov); edMonta(); setTimeout(() => { edMedeTexto(ov); edMonta(); }, 400); };
+    $('#epCor').oninput = e => { if (!E.corM) { marca(); E.corM = 1; } ov.cor = e.target.value; edMonta(); }; $('#epCor').onchange = () => E.corM = 0;
     P.querySelector('.cores').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; marca(); ov.cor = b.dataset.c; edMonta(); edProps(); };
+    edCabe(ov);
+  }
+  if (ov.t === 'campo') {
+    $('#epNome').onfocus = () => marca(); $('#epNome').oninput = e => { ov.nome = e.target.value.replace(/\./g, '_'); edMonta(); };
+    $('#epTipo').onchange = e => { marca(); const era = ov.tipo; ov.tipo = e.target.value; const [aw, ah] = dimsView(infoDe(E.p), ov.ang);
+      if (ov.tipo === 'caixa') { ov.box.w = 13 / aw; ov.box.h = 13 / ah; } else if (era === 'caixa') { ov.box.w = 200 / aw; ov.box.h = (ov.tipo === 'longo' ? 60 : 20) / ah; } else if (ov.tipo === 'longo' && ov.box.h * ah < 40) ov.box.h = 60 / ah;
+      edMonta(); };
+    $('#epObr').onchange = e => { marca(); ov.obr = e.target.checked; };
   }
   $('#epDel').onclick = () => { marca(); E.p.ov.splice(E.p.ov.indexOf(ov), 1); E.sel = null; edMonta(); edProps(); };
   $('#epDup').onclick = () => { marca(); const c = JSON.parse(JSON.stringify(ov)); c.box.x += .03; c.box.y += .03; E.p.ov.push(c); E.sel = c; edMonta(); edProps(); };
@@ -2234,6 +2445,11 @@ async function edAdd(t) {
   const ov = { t, ang: E.R, box: { x: .3, y: .42, w: .4, h: .04 }, ...extra };
   if (t === 'texto') { Object.assign(ov, { txt: 'Escreva aqui', size: 14, cor: '#111111', bold: false }); edMedeTexto(ov); ov.box.x = .5 - ov.box.w / 2; }
   if (t === 'img') { const im = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = ov.src; }); const w = largura || (ov.assin ? .32 : .4), h = w * E.Wpx * im.naturalHeight / im.naturalWidth / E.Hpx; ov.box = { x: .5 - w / 2, y: ov.assin ? .72 : .5 - h / 2, w, h }; }
+  if (t === 'campo' || t === 'caixa') { // campo de formulário de verdade: quem abrir o PDF consegue preencher
+    const [aw, ah] = dimsView(infoDe(E.p), E.R), n = S.pages.reduce((s, p) => s + p.ov.filter(o => o.t === 'campo').length, 0) + 1;
+    Object.assign(ov, { t: 'campo', tipo: t === 'caixa' ? 'caixa' : 'texto', nome: (t === 'caixa' ? 'opcao' : 'campo') + n });
+    ov.box = t === 'caixa' ? { x: .3, y: .42, w: 13 / aw, h: 13 / ah } : { x: .3, y: .42, w: 200 / aw, h: 20 / ah };
+  }
   if (t === 'destaque') ov.box = { x: .25, y: .45, w: .5, h: .025 };
   if (t === 'branco') ov.box = { x: .3, y: .45, w: .4, h: .05 };
   E.p.ov.push(ov); E.sel = ov; edMonta(); edProps();
@@ -2254,6 +2470,7 @@ lay.addEventListener('pointermove', e => {
   if (!D.marcou) { marca(); D.marcou = true; }
   const dx = (e.clientX - D.x0) / E.Wpx, dy = (e.clientY - D.y0) / E.Hpx, b = { ...D.b0 }, ov = D.ov;
   if (!D.res) { b.x = Math.min(1 - b.w * .2, Math.max(-b.w * .8, D.b0.x + dx)); b.y = Math.min(1 - b.h * .2, Math.max(-b.h * .8, D.b0.y + dy)); }
+  else if (ov.t === 'texto' && ov.quebra) { b.w = Math.max(.05, D.b0.w + dx); } // parágrafo: muda a largura e o texto se reorganiza
   else if (ov.t === 'texto' || ov.t === 'img') { const f = Math.max(.15, Math.max((D.b0.w + dx) / D.b0.w, (D.b0.h + dy) / D.b0.h)); b.w = D.b0.w * f; b.h = D.b0.h * f; if (ov.t === 'texto') ov.size = Math.round(D.s0 * f * 2) / 2; }
   else { b.w = Math.max(.01, D.b0.w + dx); b.h = Math.max(.006, D.b0.h + dy); }
   ov.box = boxConv(b, E.R, ov.ang); if (ov.t === 'texto') { const x = ov.box.x, y = ov.box.y; edMedeTexto(ov); if (ov.ang === E.R) { ov.box.x = x; ov.box.y = y; } }
@@ -2346,7 +2563,7 @@ function trocaTema(t) { const n = t || (document.documentElement.dataset.tema ==
 function pintaTema() { const e = document.documentElement.dataset.tema === 'escuro'; ['#bTema1', '#bTema2'].forEach(s => $(s).innerHTML = ic(e ? 'sol' : 'lua')); }
 $('#bTema1').onclick = () => trocaTema(); $('#bTema2').onclick = () => trocaTema();
 $('#file').onchange = async e => {
-  const fs = [...e.target.files]; e.target.value = ''; $('#file').accept = 'application/pdf,.pdf,image/*,.heic,.heif,.docx,.pptx,.xlsx,.xls,.ods,.csv';
+  const fs = [...e.target.files]; e.target.value = ''; $('#file').accept = 'application/pdf,.pdf,image/*,.heic,.heif,.docx,.doc,.odt,.rtf,.txt,.pptx,.ppt,.odp,.xlsx,.xls,.ods,.csv';
   const ok = await importa(fs);
   if (ok && ferramentaPendente) { const t = ferramentaPendente; ferramentaPendente = null; setTimeout(() => ferramenta(t), 150); } else ferramentaPendente = null;
 };
@@ -2384,7 +2601,12 @@ $('#fab').onclick = () => $('#side').classList.toggle('aberta');
 let pedidoInstalar = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedidoInstalar = e; $('#bInstalar').hidden = false; });
 $('#bInstalar').onclick = async () => { if (!pedidoInstalar) return; pedidoInstalar.prompt(); await pedidoInstalar.userChoice; pedidoInstalar = null; $('#bInstalar').hidden = true; };
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
+  navigator.serviceWorker.register('sw.js').catch(() => { });
+  // na primeira visita o service worker assume depois da página carregar: recarrega uma vez (só se nada estiver aberto) para ligar o isolamento
+  const tentaIsolar = () => { if (!self.crossOriginIsolated && !S.pages.length && !sessionStorage.getItem('papelada.coi')) { sessionStorage.setItem('papelada.coi', '1'); location.reload(); } };
+  navigator.serviceWorker.addEventListener('controllerchange', tentaIsolar);
+}
 
 /* textos com ícones */
 const comIc = (sel, i, t) => { $(sel).innerHTML = ic(i) + (t ? `<span>${t}</span>` : ''); };
