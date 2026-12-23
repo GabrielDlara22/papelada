@@ -1,0 +1,13 @@
+{
+  "name": "Papelada · ferramentas de PDF",
+  "short_name": "Papelada",
+  "description": "Junte, divida, comprima, assine e converta PDFs sem enviar seus arquivos para ninguém.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f4f0",
+  "theme_color": "#4338ca",
+  "lang": "pt-BR",
+  "icons": [{ "src": "icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }],
+  "file_handlers": [{ "action": "./", "accept": { "application/pdf": [".pdf"] } }]
+}

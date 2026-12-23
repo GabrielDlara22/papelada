@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Papelada · todas as ferramentas de PDF, sem enviar seu arquivo</title>
+<meta name="description" content="Junte, divida, comprima, assine, numere, tarje, recorte, converta e faça OCR de PDFs direto no navegador. Seus arquivos nunca saem do seu aparelho. Sem limite, sem cadastro, funciona offline.">
+<meta name="theme-color" content="#5b4fe9">
+<meta property="og:title" content="Papelada · todas as ferramentas de PDF no seu navegador">
+<meta property="og:description" content="32 ferramentas de PDF num lugar só: sem upload, sem limite, sem cadastro.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.3.2/index.css">
+<script>document.documentElement.dataset.tema = localStorage.getItem('papelada.tema') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro');</script>
+<style>
+:root{
+  --bg:#f6f6f9;--bg2:#eeeef4;--sf:#ffffff;--sf2:#fafafc;--ln:#e5e5ee;--ln2:#d6d6e2;--tx:#0e0e18;--tx2:#3b3b4f;--mu:#71718a;
+  --ac:#5b4fe9;--ac2:#4a3fd6;--acl:#efedff;--acg:linear-gradient(135deg,#6d5ef6 0%,#8b5cf6 50%,#c04df0 100%);
+  --ok:#0e9f6e;--bad:#e5484d;--warn:#b7791f;--sh1:0 1px 2px #10102a0d,0 1px 1px #10102a08;--sh2:0 12px 32px -12px #2a1f8a33,0 2px 6px #10102a0f;--sh3:0 30px 80px -20px #1b146a55;
+  --r:14px;--tw:190px;--pag:#fff;color-scheme:light
+}
+[data-tema=escuro]{
+  --bg:#121219;--bg2:#1c1c26;--sf:#191922;--sf2:#1f1f2a;--ln:#2a2a37;--ln2:#3a3a4c;--tx:#f1f1f7;--tx2:#cfcfe0;--mu:#9393ad;
+  --ac:#8b80ff;--ac2:#a49bff;--acl:#221f45;--sh1:0 1px 2px #0006;--sh2:0 12px 32px -12px #000a,0 2px 6px #0005;--sh3:0 30px 80px -20px #000c;color-scheme:dark
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 "Inter Variable",ui-sans-serif,system-ui,-apple-system,"Segoe UI Variable Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+::selection{background:#8b5cf655}
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:11px;padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,transform .1s,box-shadow .15s;box-shadow:var(--sh1)}
+.btn:hover{border-color:var(--ln2);background:var(--sf2)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.ic:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.btn.pri{background:var(--ac);border-color:transparent;color:#fff;box-shadow:0 6px 18px -6px #5b4fe9aa}
+.btn.pri:hover{background:var(--ac2)}
+[data-tema=escuro] .btn.pri{color:#0c0c13}
+.btn.grad{background:var(--acg);border:0;color:#fff;box-shadow:0 10px 30px -10px #7c3aedaa}
+.btn.grad:hover{filter:brightness(1.07)}
+.btn.big{font-size:17px;padding:15px 28px;border-radius:15px}
+.btn.sm{padding:6px 11px;font-size:13.5px;border-radius:9px}
+.btn.ghost{background:transparent;border-color:transparent;box-shadow:none}
+.btn.ghost:hover{background:var(--bg2)}
+.btn.perigo{color:var(--bad)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.ic{width:36px;height:36px;padding:0;border-radius:10px;display:inline-grid;place-items:center;border:1px solid transparent;background:transparent;cursor:pointer;color:var(--tx2);transition:.15s}
+.ic:hover{background:var(--bg2);color:var(--tx)}
+.ic:disabled{opacity:.35;cursor:not-allowed}
+kbd{font:600 11px/1 ui-monospace,Consolas,monospace;border:1px solid var(--ln2);border-bottom-width:2px;border-radius:5px;padding:2px 5px;color:var(--mu);background:var(--sf2)}
+/* ---------- topo da home ---------- */
+.top{display:flex;align-items:center;gap:10px;padding:16px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.5px;cursor:pointer;user-select:none;color:var(--tx)}
+.logo img{width:32px;height:32px;border-radius:9px}
+.sp{flex:1}
+/* ---------- hero ---------- */
+.hero{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:36px 0 30px}
+.hero:before{content:"";position:absolute;inset:-40px -200px auto;height:520px;background:radial-gradient(600px 300px at 20% 30%,#8b5cf622,transparent 70%),radial-gradient(500px 280px at 85% 20%,#ec489918,transparent 70%);z-index:-1;pointer-events:none}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ln);background:var(--sf);border-radius:99px;padding:5px 12px 5px 6px;font-size:13px;font-weight:600;color:var(--tx2);box-shadow:var(--sh1)}
+.pill b{background:#0e9f6e1f;color:var(--ok);border-radius:99px;padding:2px 9px;font-size:12px}
+.hero h1{font-size:clamp(36px,5.4vw,64px);line-height:1;letter-spacing:-2.2px;margin:18px 0 18px;font-weight:850}
+.hero h1 span{background:var(--acg);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--mu);font-size:18px;line-height:1.55;max-width:560px;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.cta small{color:var(--mu)}
+.selos{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:26px;color:var(--mu);font-size:13.5px}
+.selos span{display:inline-flex;align-items:center;gap:7px}
+.selos svg{width:16px;height:16px;color:var(--ok)}
+/* ilustração animada */
+.palco{position:relative;height:430px;display:grid;place-items:center}
+.glow{position:absolute;width:420px;height:300px;border-radius:50%;background:var(--acg);filter:blur(80px);opacity:.28}
+.mock{position:relative;width:min(470px,100%);background:var(--sf);border:1px solid var(--ln);border-radius:18px;box-shadow:var(--sh3);overflow:hidden;transform:perspective(1600px) rotateY(-9deg) rotateX(5deg);animation:respira 10s ease-in-out infinite}
+@keyframes respira{0%,100%{transform:perspective(1600px) rotateY(-9deg) rotateX(5deg)}50%{transform:perspective(1600px) rotateY(-5deg) rotateX(3deg) translateY(-6px)}}
+.mbar{display:flex;align-items:center;gap:6px;padding:11px 14px;border-bottom:1px solid var(--ln);font-size:12.5px;font-weight:700}
+.mbar i{width:10px;height:10px;border-radius:50%;background:var(--ln2)}
+.mbar i:nth-child(1){background:#ff5f57}.mbar i:nth-child(2){background:#febc2e}.mbar i:nth-child(3){background:#28c840}
+.mbar span{margin-left:10px}
+.mbar b{margin-left:auto;background:var(--ac);color:#fff;border-radius:8px;padding:5px 10px;font-size:11.5px;animation:pulsa 10s infinite}
+[data-tema=escuro] .mbar b{color:#0c0c13}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:22px 20px 26px;background:var(--bg)}
+.mp{position:relative;aspect-ratio:1/1.32;background:#fff;border-radius:4px;box-shadow:0 1px 2px #0000001a,0 8px 18px -6px #10102a40;padding:10px 9px;overflow:hidden}
+.mp i{display:block;height:4px;border-radius:2px;background:#e3e3ec;margin:5px 0}
+.mp i.t{height:6px;width:55%;background:#6d5ef6;margin-bottom:9px}
+.mp i.c{width:80%}.mp i.d{width:60%}
+.mp .n{position:absolute;bottom:5px;left:0;right:0;text-align:center;font-size:7px;font-weight:600;color:#555;opacity:0;animation:num 10s infinite}
+.mp .ass{position:absolute;right:6px;bottom:14px;width:62px;height:24px}
+.mp .ass path{fill:none;stroke:#1d4ed8;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:130;stroke-dashoffset:130;animation:assina 10s infinite}
+.mp .tj{position:absolute;left:9px;top:43px;height:7px;width:0;background:#111;border-radius:1px;animation:tarja 10s infinite}
+.mp4{animation:entra 10s cubic-bezier(.2,.9,.3,1.2) infinite}
+.mp4 .ph{height:58%;border-radius:3px;background:linear-gradient(135deg,#fbbf24,#ec4899 55%,#8b5cf6);margin-bottom:8px}
+.mcur{position:absolute;width:18px;height:18px;border-radius:50%;background:#8b5cf6aa;border:2px solid #fff;box-shadow:0 2px 8px #0004;animation:cursor 10s ease-in-out infinite;left:0;top:0}
+.mtoast{position:absolute;bottom:30px;left:50%;display:flex;align-items:center;gap:8px;background:#14141c;color:#fff;border-radius:12px;padding:9px 14px;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 14px 40px #0005;animation:mtoast 10s infinite;transform:translateX(-50%)}
+.mtoast svg{width:16px;height:16px;color:#4ade80}
+.mtoast b{color:#4ade80}
+@keyframes entra{0%,6%{opacity:0;transform:translate(70px,-20px) rotate(12deg)}16%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes assina{0%,22%{stroke-dashoffset:130}38%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:130}}
+@keyframes tarja{0%,42%{width:0}52%,92%{width:62%}100%{width:0}}
+@keyframes num{0%,56%{opacity:0}62%,92%{opacity:1}100%{opacity:0}}
+@keyframes pulsa{0%,68%{transform:none;box-shadow:none}71%{transform:scale(.92)}74%{transform:scale(1.08);box-shadow:0 0 0 7px #8b5cf640}78%,100%{transform:none;box-shadow:none}}
+@keyframes mtoast{0%,74%{opacity:0;transform:translate(-50%,12px)}78%,93%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
+@keyframes cursor{0%{transform:translate(470px,170px);opacity:0}6%{opacity:1;transform:translate(430px,110px)}16%{transform:translate(400px,120px)}24%{transform:translate(200px,150px)}38%{transform:translate(268px,160px)}44%{transform:translate(255px,130px)}52%{transform:translate(318px,130px)}66%{transform:translate(420px,30px)}72%{transform:translate(420px,22px)}88%{transform:translate(430px,60px);opacity:1}100%{transform:translate(470px,170px);opacity:0}}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px 12px;font-weight:650;font-size:13.5px;box-shadow:var(--sh2);animation:boia 6s ease-in-out infinite}
+.chip svg{width:16px;height:16px}
+.chip.c1{left:0;top:30px;color:#6d5ef6}.chip.c2{right:0;top:20px;color:#db2777;animation-delay:-2s}.chip.c3{left:-10px;bottom:90px;color:#0e9f6e;animation-delay:-4s}
+@keyframes boia{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+/* banner de recuperação */
+.recup{display:flex;align-items:center;gap:14px;background:var(--sf);border:1px solid var(--ln);border-left:4px solid var(--ac);border-radius:14px;padding:12px 16px;margin:4px 0 8px;box-shadow:var(--sh1)}
+.recup svg{color:var(--ac);width:22px;height:22px}
+.recup div{flex:1}
+.recup small{color:var(--mu);display:block}
+/* ---------- ferramentas na home ---------- */
+.sec{margin:60px 0 0}
+.sec h2{font-size:clamp(24px,3vw,34px);letter-spacing:-1px;margin:0 0 6px;font-weight:800}
+.sec p.s{color:var(--mu);margin:0 0 20px;font-size:16px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.filtros button{border:1px solid var(--ln);background:var(--sf);border-radius:99px;padding:7px 14px;font-weight:600;font-size:13.5px;cursor:pointer;color:var(--tx2)}
+.filtros button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.busca{display:flex;align-items:center;gap:8px;border:1px solid var(--ln);background:var(--sf);border-radius:12px;padding:0 12px;min-width:240px;margin-left:auto}
+.busca input{border:0;outline:0;background:transparent;padding:9px 0;flex:1;min-width:0}
+.busca svg{color:var(--mu)}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.tool{position:relative;display:flex;gap:14px;align-items:flex-start;text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px;cursor:pointer;transition:border-color .15s,box-shadow .2s,transform .2s;color:var(--tx)}
+.tool:hover{border-color:transparent;box-shadow:var(--sh2),0 0 0 1.5px var(--ac);transform:translateY(-2px)}
+.tool .ti{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;color:var(--c)!important;background:color-mix(in srgb,var(--c) 13%,transparent)!important;transition:.2s}
+.tool:hover .ti{background:var(--c)!important;color:#fff!important;transform:rotate(-6deg) scale(1.06)}
+[data-tema=escuro] .tool .ti{color:color-mix(in srgb,var(--c) 60%,#fff)!important;background:color-mix(in srgb,var(--c) 24%,transparent)!important}
+.tool{background:linear-gradient(var(--sf),var(--sf)) padding-box}
+.diff{font:14px/1.7 "Inter Variable",system-ui,sans-serif;white-space:pre-wrap;max-height:50vh;overflow:auto;border:1px solid var(--ln);border-radius:12px;padding:14px;background:var(--sf2)}
+.diff ins{background:#0e9f6e2e;color:var(--ok);text-decoration:none;border-radius:3px;padding:0 1px}
+.diff del{background:#e5484d26;color:var(--bad);border-radius:3px;padding:0 1px}
+.diff .pag{display:block;color:var(--mu);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin:12px 0 4px}
+.diff .pag:first-child{margin-top:0}
+.diff .cx{color:var(--mu)}
+.resumo{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.resumo span{border-radius:99px;padding:4px 12px;font-weight:700;font-size:13px}
+.campos{display:grid;gap:4px;max-height:52vh;overflow:auto;padding-right:4px}
+.campos label.f{margin-top:10px}
+.forca{height:5px;border-radius:9px;background:var(--bg2);margin-top:8px;overflow:hidden}.forca i{display:block;height:100%;width:0;transition:.25s}
+.tool .ti svg{width:21px;height:21px}
+.tool b{display:block;font-size:15px;margin:1px 0 3px;letter-spacing:-.2px}
+.tool span{display:block;color:var(--mu);font-size:13.5px;line-height:1.45}
+.tool em{display:inline-block;vertical-align:2px;margin-left:7px;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--ac);background:var(--acl);border-radius:6px;padding:1px 6px}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.faq details{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:4px 18px;transition:.15s}
+.faq details[open]{box-shadow:var(--sh2);border-color:transparent}
+.faq summary{cursor:pointer;font-weight:650;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--ac);font-weight:800;font-size:18px;line-height:1;transition:.2s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq p{margin:0 0 14px;color:var(--mu);font-size:14.5px}
+@media(max-width:980px){.faq{grid-template-columns:1fr}}
+/* passos e comparação */
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.passo{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:22px}
+.passo .n{width:34px;height:34px;border-radius:10px;background:var(--acl);color:var(--ac);display:grid;place-items:center;font-weight:800;margin-bottom:12px}
+.passo b{font-size:16.5px;display:block;margin-bottom:4px}
+.passo span{color:var(--mu);font-size:14.5px}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;background:var(--sf);border:1px solid var(--ln);border-radius:18px;overflow:hidden;font-size:14.5px}
+.cmp th,.cmp td{padding:13px 18px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+.cmp tr:last-child td{border-bottom:0}
+.cmp th{background:var(--sf2);font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--mu)}
+.cmp td:first-child{font-weight:650}
+.cmp td:nth-child(2){color:var(--mu)}
+.cmp td:nth-child(3){color:var(--tx)}
+.cmp .s{color:var(--ok);font-weight:800;margin-right:6px}.cmp .n{color:var(--bad);font-weight:800;margin-right:6px}
+footer{color:var(--mu);font-size:13.5px;text-align:center;padding:50px 20px 50px;line-height:1.8}
+/* ---------- área de trabalho ---------- */
+#ws{min-height:100vh;display:flex;flex-direction:column}
+.wsTop{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:6px;padding:9px 14px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--ln)}
+.nome{display:flex;align-items:center;gap:2px;border:1px solid transparent;border-radius:10px;padding:0 10px;margin-left:6px;transition:.15s}
+.nome:hover,.nome:focus-within{border-color:var(--ln);background:var(--sf)}
+.nome input{border:0;outline:0;background:transparent;font-weight:700;padding:7px 0;width:auto;field-sizing:content;max-width:260px;min-width:40px}
+.nome span{color:var(--mu);font-weight:600}
+.procura{display:flex;align-items:center;gap:7px;border:1px solid var(--ln);background:var(--sf);border-radius:11px;padding:0 10px;width:250px;transition:.15s}
+.procura:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px #5b4fe922}
+.procura input{border:0;outline:0;background:transparent;flex:1;padding:8px 0;min-width:0}
+.procura svg{color:var(--mu)}
+.procura small{color:var(--mu);font-weight:600;white-space:nowrap}
+.cmdk{display:inline-flex;align-items:center;gap:8px;color:var(--mu)}
+.barra{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 18px}
+.barra .info{color:var(--mu);font-size:13.5px;margin-left:auto;display:flex;align-items:center;gap:12px;white-space:nowrap}
+#info{display:flex;align-items:center;gap:10px}
+.barra .zoom{display:flex;align-items:center;gap:6px;color:var(--mu)}
+.barra input[type=range]{width:90px;accent-color:var(--ac)}
+.wsBody{display:grid;grid-template-columns:1fr 300px;flex:1;min-height:0}
+.grid{background-image:radial-gradient(color-mix(in srgb,var(--ln2) 70%,transparent) 1px,transparent 1.2px);background-size:22px 22px;padding:14px 18px 120px;display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--tw),1fr));gap:18px 16px;align-content:start}
+.pg{position:relative;border-radius:14px;padding:10px 10px 8px;cursor:pointer;user-select:none;touch-action:pan-y;-webkit-touch-callout:none;transition:background .12s,box-shadow .12s}
+.pg:hover{background:var(--sf)}
+.pg.sel{background:var(--acl);box-shadow:0 0 0 2px var(--ac)}
+.pg.achou .th:after{content:"";position:absolute;inset:-3px;border-radius:6px;box-shadow:0 0 0 3px #f59e0b}
+.pg.ins-antes:before,.pg.ins-depois:after{content:"";position:absolute;top:8px;bottom:8px;width:4px;border-radius:4px;background:var(--ac);box-shadow:0 0 12px var(--ac)}
+.pg.ins-antes:before{left:-10px}.pg.ins-depois:after{right:-10px}
+.pg .th{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1/1.32}
+.pg canvas{max-width:100%;max-height:100%;border-radius:3px;background:#fff;box-shadow:0 1px 2px #0000001a,0 6px 18px -6px #10102a40;transition:transform .2s}
+.pg:hover canvas{transform:translateY(-2px)}
+.pg .pb{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:12.5px;padding:0 2px}
+.pg .pb .n{font-weight:800;font-variant-numeric:tabular-nums;color:var(--tx)}
+.pg .pb .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.pg .pb .nm{color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.pg .acts{position:absolute;top:16px;right:16px;display:flex;flex-direction:column;gap:5px;opacity:0;transform:translateX(4px);transition:.15s}
+.pg:hover .acts{opacity:1;transform:none}
+.pg .acts button{width:30px;height:30px;border-radius:9px;border:0;background:#111118e6;color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 10px #0004}
+.pg .acts button svg{width:15px;height:15px}
+.pg .acts button:hover{background:var(--ac)}
+.pg .chk{position:absolute;top:16px;left:16px;width:22px;height:22px;border-radius:7px;border:2px solid #fff;background:#0000002e;display:grid;place-items:center;opacity:0;transition:.12s;box-shadow:0 1px 4px #0003}
+.pg:hover .chk,.pg.sel .chk{opacity:1}
+.pg.sel .chk{background:var(--ac);border-color:var(--ac)}
+.pg .chk svg{width:13px;height:13px;color:#fff;stroke-width:3;opacity:0}.pg.sel .chk svg{opacity:1}
+.pg .bdg{position:absolute;bottom:40px;left:16px;display:flex;gap:4px}
+.pg .bdg span{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--sf);border:1px solid var(--ln);color:var(--tx2);box-shadow:var(--sh1)}
+.pg .bdg svg{width:12px;height:12px}
+.add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:2px dashed var(--ln2);border-radius:14px;color:var(--mu);cursor:pointer;aspect-ratio:1/1.32;margin:10px 10px 32px;font-weight:600;font-size:13.5px;transition:.15s}
+.add:hover{border-color:var(--ac);color:var(--ac);background:var(--acl)}
+.add svg{width:26px;height:26px}
+/* barra lateral */
+.side{border-left:1px solid var(--ln);background:var(--sf);padding:16px 14px 30px;overflow:auto;position:sticky;top:55px;height:calc(100vh - 55px)}
+.side h3{font-size:11.5px;text-transform:uppercase;letter-spacing:1px;color:var(--mu);margin:18px 6px 6px;font-weight:700}
+.side h3:first-child{margin-top:2px}
+.tl{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:6px 8px;border-radius:10px;cursor:pointer;text-align:left;font-size:14px;color:var(--tx);transition:background .12s}
+.tl:hover{background:var(--bg2)}
+.tl .ti{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;color:var(--c)!important;background:color-mix(in srgb,var(--c) 13%,transparent)!important;transition:.15s}
+[data-tema=escuro] .tl .ti{color:color-mix(in srgb,var(--c) 60%,#fff)!important;background:color-mix(in srgb,var(--c) 22%,transparent)!important}
+.tl:hover .ti{background:var(--c)!important;color:#fff!important}
+.arqs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.arqs span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ln);background:var(--sf);border-radius:99px;padding:3px 10px 3px 8px;font-size:12.5px;color:var(--tx2);max-width:220px}
+.arqs span i{width:8px;height:8px;border-radius:50%;flex:none}
+.arqs span em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arqs span b{color:var(--mu);font-weight:600}
+.tl .ti svg{width:15px;height:15px}
+.saida{background:var(--sf2);border:1px solid var(--ln);border-radius:12px;padding:10px;font-size:13px;color:var(--mu)}
+.saida .ch{display:flex;flex-wrap:wrap;gap:6px}
+.saida .ch span{display:inline-flex;align-items:center;gap:6px;background:var(--acl);color:var(--ac);border-radius:99px;padding:3px 5px 3px 10px;font-size:12.5px;font-weight:700}
+.saida .ch button{border:0;background:#5b4fe926;border-radius:50%;width:18px;height:18px;cursor:pointer;color:inherit;display:grid;place-items:center;padding:0}
+.saida .ch button svg{width:11px;height:11px}
+.aviso{margin-top:8px;color:var(--warn);font-size:12.5px;display:flex;gap:6px}
+.atalhos{color:var(--mu);font-size:12.5px;line-height:2;padding:0 6px}
+/* barra flutuante de seleção */
+.selbar{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,0);z-index:35;display:flex;align-items:center;gap:4px;background:#14141c;color:#fff;border-radius:16px;padding:6px 6px 6px 14px;box-shadow:0 20px 50px -10px #000a;transition:transform .25s cubic-bezier(.2,.9,.3,1.2),opacity .2s}
+.selbar.fora{transform:translate(-50%,140%);opacity:0;pointer-events:none}
+.selbar b{font-size:14px;margin-right:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.selbar button{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:#e7e7f3;border-radius:10px;padding:8px 10px;cursor:pointer;font-weight:600;font-size:13.5px;white-space:nowrap}
+.selbar button:hover{background:#ffffff1a;color:#fff}
+.selbar button.del{color:#ff8a8d}
+.selbar .sep{width:1px;height:22px;background:#ffffff22;margin:0 2px}
+.fab{display:none}
+/* ---------- editor ---------- */
+.full{position:fixed;inset:0;z-index:45;background:#1a1a22;display:flex;flex-direction:column;color:#eee}
+.edTop{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#121218;border-bottom:1px solid #26262f;flex-wrap:wrap}
+.edTop .btn{background:#22222b;border-color:#30303b;color:#f1f1f7;box-shadow:none}
+.edTop .btn:hover{background:#2c2c37}
+.edTop .btn.pri{background:#8b80ff;color:#0c0c13;border-color:transparent}
+.edTop .ic{color:#c9c9d6}.edTop .ic:hover{background:#2c2c37;color:#fff}
+.edTop .tit{font-weight:700;margin:0 6px;font-variant-numeric:tabular-nums}
+.edTop .grp{display:flex;gap:4px;background:#1c1c24;border:1px solid #2a2a35;border-radius:12px;padding:3px}
+.edTop .grp .btn{border:0;background:transparent}
+.edTop .grp .btn:hover{background:#2c2c37}
+.edMain{flex:1;display:grid;grid-template-columns:1fr 290px;min-height:0}
+.edStage{position:relative;overflow:auto;display:flex;padding:30px;background:radial-gradient(circle at 50% 30%,#24242e,#16161c)}
+.edPage{position:relative;box-shadow:0 20px 60px #000a;background:#fff;flex:none;margin:auto}
+.edPage canvas{display:block;width:100%;height:100%}
+#edOv{position:absolute;inset:0;touch-action:none}
+.ov{position:absolute;cursor:move}
+.ov .inn{position:absolute;left:50%;top:50%;white-space:pre;line-height:1.2;font-family:Helvetica,Arial,sans-serif;pointer-events:none}
+.ov.t-tarja{background:#000}
+.ov.t-branco{background:#fff;outline:1px dashed #9997}
+.ov.t-destaque{background:#ffe60066;mix-blend-mode:multiply}
+.ov:hover{outline:1px solid #8b80ff99}
+.ov.sel{outline:2px solid #8b80ff;outline-offset:1px}
+.ov .hd{position:absolute;right:-9px;bottom:-9px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #8b80ff;cursor:nwse-resize;display:none;box-shadow:0 2px 6px #0005}
+.ov.sel .hd{display:block}
+.edProps{background:#121218;border-left:1px solid #26262f;color:#e8e8f0;padding:18px;overflow:auto;font-size:14px}
+.edProps h4{margin:0 0 12px;font-size:11.5px;text-transform:uppercase;letter-spacing:1px;color:#8d8da6}
+.edProps textarea{width:100%;min-height:96px;border-radius:12px;border:1px solid #30303b;background:#1c1c24;color:#fff;padding:10px;resize:vertical;outline:0}
+.edProps textarea:focus{border-color:#8b80ff}
+.edProps label{display:flex;align-items:center;gap:10px;margin:12px 0}
+.edProps input[type=range]{flex:1;accent-color:#8b80ff}
+.edProps .cores{display:flex;gap:8px;margin:10px 0}
+.edProps .cores button{width:28px;height:28px;border-radius:50%;border:2px solid #3a3a46;cursor:pointer}
+.edProps .cores button.on{outline:2px solid #8b80ff;outline-offset:2px}
+.edProps .btn{background:#22222b;border-color:#30303b;color:#fff;box-shadow:none}
+.edProps p{color:#a3a3b8;line-height:1.6;margin:0 0 10px}
+.edProps .dica{display:flex;gap:10px;align-items:flex-start;background:#1c1c24;border:1px solid #2a2a35;border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.edProps .dica svg{color:#8b80ff;margin-top:2px}
+/* ---------- diálogos ---------- */
+dialog{border:0;border-radius:20px;padding:0;width:min(580px,94vw);max-height:90vh;box-shadow:var(--sh3);color:var(--tx);background:var(--sf)}
+dialog[open]{animation:sobe .22s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes sobe{from{opacity:0;transform:translateY(12px) scale(.98)}}
+dialog::backdrop{background:#0a0a1288;backdrop-filter:blur(3px)}
+.dlg{padding:24px 24px 6px;overflow:auto;max-height:calc(90vh - 80px)}
+.dlg .hd{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
+.dlg .hd .ti{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#fff;flex:none}
+.dlg .hd .ti svg{width:22px;height:22px}
+.dlg h3{margin:0 0 3px;font-size:20px;letter-spacing:-.4px}
+.dlg .sub{color:var(--mu);margin:0;font-size:14px;line-height:1.55}
+.dlg label.f{display:block;margin:14px 0 6px;font-weight:650;font-size:13.5px}
+.dlg input[type=text],.dlg input[type=number],.dlg input[type=password],.dlg select,.dlg textarea{width:100%;border:1px solid var(--ln);border-radius:11px;padding:10px 12px;background:var(--sf2);outline:0;transition:.15s}
+.dlg input:focus,.dlg select:focus,.dlg textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px #5b4fe922}
+.dlg textarea{min-height:230px;font:13px/1.5 ui-monospace,Consolas,monospace}
+.ops{display:grid;gap:8px}
+.ops label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--ln);border-radius:13px;padding:11px 13px;cursor:pointer;transition:.12s}
+.ops label:hover{border-color:var(--ln2)}
+.ops label:has(input:checked){border-color:var(--ac);background:var(--acl)}
+.ops input[type=radio],.ops input[type=checkbox]{margin-top:4px;accent-color:var(--ac)}
+.ops small{display:block;color:var(--mu);font-size:13px}
+.dlgAc{display:flex;gap:8px;justify-content:flex-end;padding:16px 24px 20px}
+.pos{display:grid;grid-template-columns:repeat(3,46px);gap:6px}
+.pos button{height:36px;border:1px solid var(--ln);border-radius:9px;background:var(--sf2);cursor:pointer;display:grid;place-items:center}
+.pos button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.pos button i{width:16px;height:4px;border-radius:2px;background:currentColor;opacity:.75}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ck{display:flex;gap:10px;align-items:center;margin-top:14px;cursor:pointer}
+.ck input{accent-color:var(--ac);width:17px;height:17px}
+#sigCv{width:100%;height:210px;border:1.5px dashed var(--ln2);border-radius:14px;touch-action:none;background:#fff;cursor:crosshair;display:block}
+.sigs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.sigs div{position:relative;border:1px solid var(--ln);border-radius:12px;padding:6px 10px;cursor:pointer;background:#fff}
+.sigs div:hover{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.sigs img{height:44px;display:block}
+.sigs button{position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;border:0;background:#14141c;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.sigs button svg{width:12px;height:12px}
+.lista{max-height:220px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-top:12px}
+.lista div{text-align:center;font-size:12px;color:var(--mu)}
+.lista img{width:100%;border-radius:4px;box-shadow:var(--sh1);background:#fff}
+/* paleta de comandos */
+#pal{position:fixed;inset:0;z-index:70;background:#0a0a1266;backdrop-filter:blur(3px);display:flex;justify-content:center;align-items:flex-start;padding-top:12vh}
+#pal>div{width:min(600px,94vw);background:var(--sf);border:1px solid var(--ln);border-radius:18px;box-shadow:var(--sh3);overflow:hidden;animation:sobe .18s}
+#pal .q{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--ln)}
+#pal .q input{flex:1;border:0;outline:0;background:transparent;font-size:17px}
+#pal .q svg{color:var(--mu);width:20px;height:20px}
+#pal ul{list-style:none;margin:0;padding:6px;max-height:52vh;overflow:auto}
+#pal li{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:11px;cursor:pointer}
+#pal li.on{background:var(--acl)}
+#pal li .ti{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;flex:none}
+#pal li .ti svg{width:15px;height:15px}
+#pal li small{color:var(--mu);margin-left:auto;font-size:12.5px}
+#pal .vz{padding:22px;text-align:center;color:var(--mu)}
+/* ---------- avisos e soltar arquivos ---------- */
+#solta{position:fixed;inset:12px;z-index:80;border:3px dashed var(--ac);border-radius:24px;background:color-mix(in srgb,var(--acl) 88%,transparent);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:var(--ac);font-size:22px;font-weight:800;pointer-events:none}
+#solta.on{display:flex}
+#solta svg{width:56px;height:56px}
+#busy{position:fixed;inset:0;z-index:90;background:#0a0a1266;backdrop-filter:blur(2px);display:none;align-items:center;justify-content:center}
+#busy.on{display:flex}
+#busy>div{background:var(--sf);border-radius:18px;padding:22px 26px;width:min(360px,90vw);text-align:center;box-shadow:var(--sh3)}
+#busy b{display:block;margin-bottom:12px;font-size:16px}
+#busy .bar{height:6px;background:var(--acl);border-radius:9px;overflow:hidden}
+#busy .bar i{display:block;height:100%;width:30%;background:var(--acg);border-radius:9px;animation:vai 1.1s ease-in-out infinite}
+#busy .bar.det i{animation:none;transition:width .2s}
+#busy small{color:var(--mu);display:block;margin-top:10px;font-variant-numeric:tabular-nums}
+@keyframes vai{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
+#toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translate(-50%,-20px);background:#14141c;color:#fff;padding:11px 16px;border-radius:13px;opacity:0;transition:.25s;pointer-events:none;z-index:95;font-weight:600;font-size:14px;max-width:min(560px,92vw);display:flex;gap:10px;align-items:center;box-shadow:0 14px 40px #0005}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast svg{color:#8b80ff}
+/* ---------- telas pequenas ---------- */
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr}.palco{height:340px;transform:scale(.82);transform-origin:center top;margin-bottom:-60px}
+  .passos{grid-template-columns:1fr}
+  #home{overflow-x:clip}
+  .recup{flex-wrap:wrap}.recup div{flex:1 1 70%}.recup .btn{flex:1}
+  .pill b{white-space:nowrap}
+  .cmp th,.cmp td{padding:10px 10px;font-size:13.5px}
+  .wrap{padding:0 16px}
+  .wsBody{grid-template-columns:1fr}
+  .side{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;max-height:72vh;z-index:38;border:0;border-radius:20px 20px 0 0;box-shadow:0 -20px 60px #0005;transform:translateY(105%);transition:transform .25s}
+  .side.aberta{transform:none}
+  .fab{display:inline-flex;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:36}
+  .wsTop{flex-wrap:wrap;row-gap:8px}.procura{order:10;flex:1 1 100%;width:auto}.nome{min-width:0;flex:1}.nome input{max-width:42vw}.cmdk,.esconde{display:none!important}
+  .barra{padding:8px 12px}.barra .info{margin-left:0;flex:1 1 100%;overflow-x:auto}
+  .grid{padding:10px 8px 120px;gap:10px 6px}
+  .dlg{padding:20px 18px 4px}.dlgAc{padding:14px 18px 18px;flex-wrap:wrap}.row2{grid-template-columns:1fr}
+  .edMain{grid-template-columns:1fr}.edProps{max-height:34vh;border-left:0;border-top:1px solid #26262f}
+  :root{--tw:136px}
+  .selbar{left:12px;right:12px;transform:none;overflow-x:auto;bottom:calc(76px + env(safe-area-inset-bottom))}
+  .selbar.fora{transform:translateY(200%)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ======================= INÍCIO ======================= -->
+<div id="home">
+  <div class="wrap">
+    <header class="top">
+      <div class="logo"><img src="icone.svg" alt="">Papelada</div><span class="sp"></span>
+      <button class="btn sm ghost" id="bInstalar" hidden></button>
+      <button class="ic" id="bTema1" title="Tema claro ou escuro"></button>
+      <a class="btn sm ghost" href="https://github.com/GabrielDlara22/papelada" target="_blank" rel="noopener">Código aberto</a>
+    </header>
+    <div id="recup"></div>
+    <section class="hero">
+      <div>
+        <span class="pill"><b>100% local</b>Seus arquivos não saem do seu aparelho</span>
+        <h1>Todas as ferramentas de PDF.<br><span>Nenhum upload.</span></h1>
+        <p class="lead">Junte, divida, comprima, assine, tarje, recorte, numere, converta e faça OCR, tudo no mesmo lugar. Combine quantas ferramentas quiser e baixe uma vez só.</p>
+        <div class="cta"><label class="btn grad big" for="file" id="ctaAbrir"></label><small>ou arraste PDFs e imagens para qualquer lugar da página</small></div>
+        <div class="selos" id="selos"></div>
+      </div>
+      <div class="palco" aria-hidden="true">
+        <div class="glow"></div>
+        <div class="mock">
+          <div class="mbar"><i></i><i></i><i></i><span>contrato.pdf</span><b>Baixar PDF</b></div>
+          <div class="mgrid">
+            <div class="mp"><i class="t"></i><i></i><i class="c"></i><i></i><i class="d"></i><i></i><i class="c"></i><i></i><span class="n">1 de 4</span></div>
+            <div class="mp"><i class="t"></i><i class="c"></i><i></i><i class="d"></i><i></i><i class="c"></i><svg class="ass" viewBox="0 0 90 34"><path d="M4 26C14 4 22 34 32 18S46 8 52 20s14-4 18-10 10 8 16 4"/></svg><span class="n">2 de 4</span></div>
+            <div class="mp mp3"><i class="t"></i><i></i><i class="d"></i><i></i><i class="c"></i><i></i><i class="d"></i><b class="tj"></b><span class="n">3 de 4</span></div>
+            <div class="mp mp4"><div class="ph"></div><i class="c"></i><i class="d"></i><span class="n">4 de 4</span></div>
+          </div>
+          <div class="mcur"></div>
+        </div>
+        <div class="mtoast" id="mtoast"></div>
+        <div class="chip c1" id="chip1"></div><div class="chip c2" id="chip2"></div><div class="chip c3" id="chip3"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="secTools">
+      <h2>O que você precisa fazer?</h2>
+      <p class="s"><span class="ntools"></span> ferramentas. Escolha uma, ou abra os arquivos e use várias de uma vez.</p>
+      <div class="filtros" id="filtros"></div>
+      <div class="tools" id="tools"></div>
+    </section>
+
+    <section class="sec">
+      <h2>Como funciona</h2>
+      <p class="s">Em vez de mandar o arquivo até as ferramentas, a Papelada traz as ferramentas até o arquivo.</p>
+      <div class="passos">
+        <div class="passo"><div class="n">1</div><b>Abra seus arquivos</b><span>PDFs e fotos, quantos quiser e do tamanho que for. Eles são lidos pelo próprio navegador.</span></div>
+        <div class="passo"><div class="n">2</div><b>Monte do seu jeito</b><span>Arraste para ordenar, gire, apague, assine, numere, tarje. Errou? <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</span></div>
+        <div class="passo"><div class="n">3</div><b>Baixe uma vez só</b><span>Tudo é aplicado de uma vez no PDF final, já limpo de dados escondidos.</span></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2>Por que é diferente</h2>
+      <p class="s">A maioria dos sites de PDF funciona enviando o seu documento para um servidor.</p>
+      <table class="cmp">
+        <tr><th></th><th>Sites comuns de PDF</th><th>Papelada</th></tr>
+        <tr><td>Seu arquivo</td><td><span class="n">✕</span>É enviado para o servidor da empresa</td><td><span class="s">✓</span>Nunca sai do seu aparelho</td></tr>
+        <tr><td>Limites</td><td><span class="n">✕</span>Tamanho máximo, tarefas por dia, fila</td><td><span class="s">✓</span>Nenhum. Só depende do seu computador</td></tr>
+        <tr><td>Várias ferramentas</td><td><span class="n">✕</span>Uma por vez: baixa, envia de novo, baixa de novo</td><td><span class="s">✓</span>Junta, gira, assina, numera e comprime de uma vez</td></tr>
+        <tr><td>Errou</td><td><span class="n">✕</span>Começa tudo de novo</td><td><span class="s">✓</span>Desfaz qualquer passo com Ctrl+Z</td></tr>
+        <tr><td>Fechou sem querer</td><td><span class="n">✕</span>Perdeu o trabalho</td><td><span class="s">✓</span>Continua de onde parou (salvo só no seu navegador)</td></tr>
+        <tr><td>Tarja preta</td><td><span class="n">✕</span>Às vezes só desenha um retângulo, e o texto continua embaixo</td><td><span class="s">✓</span>A página é refeita e o texto escondido deixa de existir</td></tr>
+        <tr><td>Comprimir</td><td><span class="n">✕</span>Muitas vezes vira imagem e o texto para de ser selecionável</td><td><span class="s">✓</span>Só as fotos são comprimidas: o texto continua texto</td></tr>
+        <tr><td>Sem internet</td><td><span class="n">✕</span>Não funciona</td><td><span class="s">✓</span>Instale e use offline</td></tr>
+        <tr><td>Dados escondidos</td><td><span class="n">✕</span>Autor, programa e datas do original continuam lá</td><td><span class="s">✓</span>O PDF final sai limpo, só com o que você escrever</td></tr>
+      </table>
+    </section>
+    <section class="sec">
+      <h2>Perguntas frequentes</h2>
+      <p class="s">O que todo mundo pergunta antes de usar.</p>
+      <div class="faq">
+        <details><summary>Meus arquivos são enviados para algum lugar?</summary><p>Não. Tudo roda dentro do seu navegador, no seu computador ou celular. Dá para conferir: abra a Papelada, desligue a internet e continue usando.</p></details>
+        <details><summary>A compressão estraga o PDF?</summary><p>Nos níveis leve, média e forte, só as fotos e escaneamentos de dentro do PDF são recomprimidos, com o mesmo compressor do Squoosh do Google. O texto continua texto: dá para selecionar, copiar e buscar. Só a opção "máxima" transforma as páginas em imagem.</p></details>
+        <details><summary>A tarja preta esconde mesmo?</summary><p>Sim. Muitos programas só desenham um retângulo por cima, e o texto continua lá embaixo, dá para copiar. Aqui, a página tarjada é refeita do zero e o que estava embaixo deixa de existir no arquivo.</p></details>
+        <details><summary>Abre foto de iPhone?</summary><p>Abre. Fotos HEIC são convertidas aqui mesmo e viram páginas normais do PDF.</p></details>
+        <details><summary>Posso fechar a aba sem querer?</summary><p>Pode. O trabalho fica guardado só neste navegador e, quando você voltar, aparece "Continuar de onde parou".</p></details>
+        <details><summary>É de graça? Tem limite?</summary><p>É de graça, sem cadastro, sem anúncio e sem limite de tamanho ou de quantidade. O código é aberto.</p></details>
+      </div>
+    </section>
+  </div>
+  <footer>Feita com projetos de código aberto, todos rodando no seu navegador: <a href="https://github.com/Hopding/pdf-lib">pdf-lib</a>, <a href="https://github.com/mozilla/pdf.js">PDF.js</a>, <a href="https://github.com/naptha/tesseract.js">Tesseract.js</a>, <a href="https://github.com/jamsinclair/jSquash">jSquash (mozjpeg)</a>, <a href="https://github.com/dolanmiu/docx">docx</a>, <a href="https://github.com/SheetJS/sheetjs">SheetJS</a>, <a href="https://github.com/hoppergee/heic-to">heic-to</a>, <a href="https://github.com/kpdecker/jsdiff">jsdiff</a> e <a href="https://github.com/smither777/pdfsmaller-pdfencryptlite">pdf-encrypt-lite</a>.<br>Sem anúncios, sem rastreamento, sem cookies · <a href="https://github.com/GabrielDlara22/papelada">código aberto (MIT)</a></footer>
+</div>
+
+<!-- ======================= ÁREA DE TRABALHO ======================= -->
+<div id="ws" hidden>
+  <div class="wsTop">
+    <div class="logo" id="voltaHome" title="Voltar ao início"><img src="icone.svg" alt=""></div>
+    <div class="nome"><input id="nome" value="documento" aria-label="Nome do arquivo" autocomplete="off" spellcheck="false"><span>.pdf</span></div>
+    <span class="sp"></span>
+    <label class="procura" title="Procurar texto nas páginas"><span id="icBusca"></span><input id="procura" placeholder="Procurar nas páginas…" autocomplete="off"><small id="procN"></small></label>
+    <button class="btn ghost sm cmdk" id="bCmd" title="Todas as ferramentas e ações"><span id="icCmd"></span>Comandos <kbd>Ctrl</kbd><kbd>K</kbd></button>
+    <button class="ic" id="bUndo" title="Desfazer (Ctrl+Z)" disabled></button><button class="ic" id="bRedo" title="Refazer (Ctrl+Y)" disabled></button>
+    <button class="ic esconde" id="bTema2" title="Tema claro ou escuro"></button>
+    <button class="btn pri" id="bBaixar"></button>
+  </div>
+  <div class="barra">
+    <button class="btn sm" id="bAdd"></button>
+    <button class="btn sm ghost" id="bTodas"></button>
+    <button class="btn sm ghost" data-acao="branco"></button>
+    <button class="btn sm ghost" data-acao="inverter"></button>
+    <button class="btn sm ghost esconde" id="bFechar"></button>
+    <span class="info"><span id="info"></span><label class="zoom esconde" title="Tamanho das miniaturas"><span id="icZoom"></span><input type="range" id="zoom" min="110" max="340" value="190"></label></span>
+  </div>
+  <div class="wsBody">
+    <div class="grid" id="grid"></div>
+    <aside class="side" id="side"></aside>
+  </div>
+  <button class="btn pri fab" id="fab"></button>
+  <div class="selbar fora" id="selbar"></div>
+</div>
+
+<!-- ======================= EDITOR ======================= -->
+<div class="full" id="ed" hidden>
+  <div class="edTop">
+    <button class="btn" id="edFecha"></button>
+    <button class="ic" id="edAnt" title="Página anterior (←)"></button><span class="tit" id="edTit"></span><button class="ic" id="edProx" title="Próxima página (→)"></button>
+    <span class="sp"></span>
+    <div class="grp" id="edAdds"></div>
+    <div class="grp"><button class="ic" id="edMenos" title="Diminuir zoom"></button><button class="ic" id="edMais" title="Aumentar zoom"></button></div>
+  </div>
+  <div class="edMain">
+    <div class="edStage" id="edStage"><div class="edPage" id="edPage"><canvas id="edCv"></canvas><div id="edOv"></div></div></div>
+    <div class="edProps" id="edProps"></div>
+  </div>
+</div>
+
+<dialog id="dlg"><div class="dlg" id="dlgC"></div><div class="dlgAc" id="dlgA"></div></dialog>
+<div id="pal" hidden><div><div class="q"><span id="icPal"></span><input id="palQ" placeholder="O que você quer fazer? (ex.: assinar, comprimir, girar)" autocomplete="off"></div><ul id="palL"></ul></div></div>
+<input type="file" id="file" accept="application/pdf,.pdf,image/*,.heic,.heif" multiple hidden>
+<input type="file" id="fileImg" accept="image/*" hidden>
+<div id="solta"></div>
+<div id="busy"><div><b id="busyT">Trabalhando…</b><div class="bar" id="busyBar"><i id="busyP"></i></div><small id="busyS"></small></div></div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   Ícones (traço único, 24×24)
+   ===================================================================== */
+const ICS = {
+  juntar: '<rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><path d="M11 8h3a2 2 0 0 1 2 2v1"/>',
+  dividir: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/>',
+  organizar: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  comprimir: '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>',
+  assinar: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  escrever: '<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
+  tarjar: '<path d="M4 6h16M4 18h11"/><rect x="4" y="9.5" width="16" height="5" rx="1" fill="currentColor"/>',
+  img2pdf: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
+  pdf2img: '<path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.3-1.3a2.4 2.4 0 0 0-3.4 0L11 18"/><circle cx="12" cy="8" r="2"/><rect x="6" y="2" width="16" height="16" rx="2"/>',
+  ocr: '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8h8M7 12h10M7 16h6"/>',
+  texto: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
+  numerar: '<path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/>',
+  marca: '<path d="M5 22h14M19.27 13.73A2.5 2.5 0 0 0 17.5 13h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-1.5c0-.66-.26-1.3-.73-1.77Z"/><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13"/>',
+  girar: '<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>',
+  girarE: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+  apagar: '<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/>',
+  extrair: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3-3 3 3"/>',
+  senha: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
+  cinza: '<circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z" fill="currentColor"/>',
+  meta: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+  branco: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/>',
+  scanner: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',
+  recortar: '<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>',
+  nup: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/>',
+  vazias: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9.5 12.5l5 5M14.5 12.5l-5 5"/>',
+  buscar: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+  lua: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  undo: '<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>',
+  redo: '<path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/>',
+  baixar: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+  mais: '<path d="M12 5v14M5 12h14"/>', x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  copiar: '<rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  lapis: '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+  marcatexto: '<path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/>',
+  corretivo: '<path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7M5 11l9 9"/>',
+  inverter: '<path d="m21 16-4 4-4-4M17 20V4M3 8l4-4 4 4M7 4v16"/>',
+  todas: '<path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  esq: '<path d="m15 18-6-6 6-6"/>', dir: '<path d="m9 18 6-6-6-6"/>',
+  zmais: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/>', zmenos: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M8 11h6"/>',
+  cmd: '<path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/>',
+  historico: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/>',
+  cadeado: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  infinito: '<path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/>',
+  wifi: '<path d="M12 20h.01M8.5 16.43a5 5 0 0 1 7 0M2 8.82a15 15 0 0 1 20 0M5 12.86a10 10 0 0 1 14 0"/>',
+  usuario: '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+  ferramentas: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  sair: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+  instalar: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M12 7v6M9 10l3 3 3-3"/>',
+  enviar: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+  imagem: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+  proteger: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9.5a2 2 0 0 1 4 0V11"/>',
+  formulario: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"/>',
+  comparar: '<circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7M11 18H8a2 2 0 0 1-2-2V9"/><path d="m15 9-3-3 3-3M9 15l3 3-3 3"/>',
+  rubricar: '<path d="M3 17c3-3 4-8 6-8s-1 8 2 8 3-5 5-5 1 4 3 4 2-2 2-2"/><path d="M3 21h18"/>',
+  word: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m8 12 1.5 6 2.5-5 2.5 5L16 12"/>',
+  excel: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',
+  extimg: '<path d="M18 22H4a2 2 0 0 1-2-2V6"/><rect x="6" y="2" width="16" height="16" rx="2"/><circle cx="12" cy="8" r="2"/><path d="m22 13-1.3-1.3a2.4 2.4 0 0 0-3.4 0L11 18"/>',
+  arquivo: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>'
+};
+const ic = (n, extra = '') => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" ${extra}>${ICS[n] || ''}</svg>`;
+
+/* =====================================================================
+   Utilidades
+   ===================================================================== */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const novoCv = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const kb = n => n >= 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+const espera = () => new Promise(r => setTimeout(r, 0));
+const semAcento = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+let tt = 0; function toast(m, ms = 3200, icone = 'info') { const t = $('#toast'); t.innerHTML = ic(icone) + '<span></span>'; t.lastChild.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), ms); }
+function busy(t, frac, sub) { $('#busy').classList.add('on'); $('#busyT').textContent = t; $('#busyS').textContent = sub || ''; $('#busyBar').classList.toggle('det', frac != null); $('#busyP').style.width = frac != null ? Math.max(3, frac * 100).toFixed(0) + '%' : '30%'; }
+const busyOff = () => $('#busy').classList.remove('on');
+function baixa(blob, nome) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 15000); }
+const blobDe = (c, tipo, q) => new Promise(r => c.toBlob(r, tipo, q));
+const bytesDe = async b => new Uint8Array(await b.arrayBuffer());
+
+const LIB = {
+  pdfjs: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
+  worker: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js',
+  pdflib: 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',
+  tess: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',
+  cripto: 'https://cdn.jsdelivr.net/npm/@pdfsmaller/pdf-encrypt-lite@1.2.0/dist/pdf-encrypt-lite.umd.js',
+  diff: 'https://cdn.jsdelivr.net/npm/diff@5.2.0/dist/diff.min.js',
+  docx: 'https://cdn.jsdelivr.net/npm/docx@9.19.0/dist/index.iife.js',
+  xlsx: 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'
+};
+const MODS = { moz: 'https://cdn.jsdelivr.net/npm/@jsquash/jpeg@1.6.0/encode.js', heic: 'https://cdn.jsdelivr.net/npm/heic-to@1.6.7/dist/heic-to.js' };
+const mods = {}; const modulo = k => mods[k] ||= import(MODS[k]).catch(e => { delete mods[k]; throw e; });
+/* JPEG com mozjpeg (o compressor do Squoosh): ~30% menor que o do navegador, mesma qualidade */
+async function jpegBytes(c, q, cinza = false) {
+  try { const m = await modulo('moz'); return new Uint8Array(await m.default(c.getContext('2d').getImageData(0, 0, c.width, c.height), { quality: Math.round(q * 100), ...(cinza ? { color_space: 1 } : {}) })); }
+  catch (e) { console.warn('mozjpeg indisponível, usando o do navegador', e); return bytesDe(await blobDe(c, 'image/jpeg', q)); }
+}
+const ehHeic = f => /\.(heic|heif)$/i.test(f.name) || /image\/hei[cf]/.test(f.type);
+const scripts = {};
+function script(src) { return scripts[src] ||= new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => { delete scripts[src]; s.remove(); rej(new Error('não consegui baixar uma biblioteca (está sem internet?)')); }; document.head.appendChild(s); }); }
+let libsP = null;
+function libs() { return libsP ||= Promise.all([script(LIB.pdfjs), script(LIB.pdflib)]).then(() => { pdfjsLib.GlobalWorkerOptions.workerSrc = LIB.worker; }).catch(e => { libsP = null; throw e; }); }
+
+/* ZIP sem compressão (PDF e JPG já vêm comprimidos) */
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(d) { let c = 0xFFFFFFFF; for (let i = 0; i < d.length; i++) c = CRC[(c ^ d[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zip(arqs) {
+  const enc = new TextEncoder(), partes = [], central = []; let off = 0;
+  for (const a of arqs) {
+    const nome = enc.encode(a.nome), d = a.dados, crc = crc32(d), h = new DataView(new ArrayBuffer(30)), c = new DataView(new ArrayBuffer(46));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(12, 0x21, true); h.setUint32(14, crc, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, nome.length, true);
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(14, 0x21, true); c.setUint32(16, crc, true); c.setUint32(20, d.length, true); c.setUint32(24, d.length, true); c.setUint16(28, nome.length, true); c.setUint32(42, off, true);
+    partes.push(h.buffer, nome, d); central.push(c.buffer, nome); off += 30 + nome.length + d.length;
+  }
+  const tamC = central.reduce((s, x) => s + x.byteLength, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, arqs.length, true); e.setUint16(10, arqs.length, true); e.setUint32(12, tamC, true); e.setUint32(16, off, true);
+  return new Blob([...partes, ...central, e.buffer], { type: 'application/zip' });
+}
+
+/* armazenamento local (IndexedDB) para continuar de onde parou */
+const DB = {
+  p: null,
+  abre() { return this.p ||= new Promise((res, rej) => { const r = indexedDB.open('papelada', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); },
+  async op(modo, fn) { const db = await this.abre(); return new Promise((res, rej) => { const t = db.transaction('kv', modo), s = t.objectStore('kv'), r = fn(s); t.oncomplete = () => res(r && r.result); t.onerror = () => rej(t.error); }); },
+  get(k) { return this.op('readonly', s => s.get(k)); }, put(k, v) { return this.op('readwrite', s => s.put(v, k)); }, del(k) { return this.op('readwrite', s => s.delete(k)); },
+  limpa() { return this.op('readwrite', s => s.clear()); }
+};
+
+/* =====================================================================
+   Estado
+   ===================================================================== */
+const SRC = {};
+const S = { pages: [], num: null, wm: null, meta: null, saida: { compr: 'nao', cinza: false } };
+let sel = new Set(), seq = 0, ultimoClique = null;
+const CORES = ['#5b4fe9', '#db2777', '#0e9f6e', '#d97706', '#0891b2', '#9333ea', '#e5484d', '#65a30d'];
+const A4 = { w: 595.28, h: 841.89 };
+const novoId = () => 'p' + (++seq);
+
+function infoDe(p) {
+  const b = p.src ? SRC[p.src].info[p.i] : { w: p.w, h: p.h, ox: 0, oy: 0, rot0: 0 };
+  if (!p.crop) return b; const c = p.crop;
+  return { w: b.w * c.w, h: b.h * c.h, ox: b.ox + b.w * c.x, oy: b.oy + b.h * c.y, rot0: b.rot0 };
+}
+const rotTotal = p => ((infoDe(p).rot0 + p.rot) % 360 + 360) % 360;
+const dimsView = (inf, R) => R % 180 ? [inf.h, inf.w] : [inf.w, inf.h];
+
+/* histórico */
+const hist = [], refaz = [];
+const foto = () => JSON.stringify({ pages: S.pages, num: S.num, wm: S.wm, meta: S.meta, saida: S.saida });
+function marca() { hist.push(foto()); if (hist.length > 100) hist.shift(); refaz.length = 0; botoesHist(); }
+function volta(de, para) { if (!de.length) return; para.push(foto()); Object.assign(S, JSON.parse(de.pop())); sel = new Set([...sel].filter(id => S.pages.some(p => p.id === id))); botoesHist(); atualiza(); if (!$('#ed').hidden) { if (!S.pages.length) edFecha(); else edAbre(Math.min(E.idx, S.pages.length - 1)); } }
+const desfaz = () => volta(hist, refaz), refazer = () => volta(refaz, hist);
+function botoesHist() { $('#bUndo').disabled = !hist.length; $('#bRedo').disabled = !refaz.length; }
+
+/* =====================================================================
+   Geometria: "vista" (como a página aparece, y para baixo) ↔ espaço do PDF (y para cima)
+   ===================================================================== */
+function v2u(u, v, R) { switch (R) { case 0: return [u, 1 - v]; case 90: return [v, u]; case 180: return [1 - u, v]; default: return [1 - v, 1 - u]; } }
+function u2v(X, Y, R) { switch (R) { case 0: return [X, 1 - Y]; case 90: return [Y, X]; case 180: return [1 - X, Y]; default: return [1 - Y, 1 - X]; } }
+function boxConv(b, de, para) {
+  if (de === para) return { ...b };
+  const a = u2v(...v2u(b.x, b.y, de), para), c = u2v(...v2u(b.x + b.w, b.y + b.h, de), para);
+  return { x: Math.min(a[0], c[0]), y: Math.min(a[1], c[1]), w: Math.abs(c[0] - a[0]), h: Math.abs(c[1] - a[1]) };
+}
+function ptUser(px, py, R, inf, semOffset) { const [vw, vh] = dimsView(inf, R), [X, Y] = v2u(px / vw, py / vh, R); return { x: (semOffset ? 0 : inf.ox) + X * inf.w, y: (semOffset ? 0 : inf.oy) + Y * inf.h }; }
+
+function textoNum(idx, total) { const n = S.num; if (!n || (n.pular1 && idx === 0)) return ''; const ini = n.inicio || 1, k = idx + ini - (n.pular1 ? 1 : 0), N = total + ini - 1 - (n.pular1 ? 1 : 0); return n.fmt === 'nN' ? `${k} de ${N}` : n.fmt === 'pag' ? `Página ${k}` : n.fmt === 'pagN' ? `Página ${k} de ${N}` : String(k); }
+function posNum(tw, vw, vh) { const n = S.num, m = n.margem || 28, s = n.tam || 11, [vert, hor] = n.pos; return { x: hor === 'l' ? m : hor === 'r' ? vw - m - tw : (vw - tw) / 2, y: vert === 't' ? m + s * .8 : vh - m }; }
+function posMarca(tw, cx, cy) { const w = S.wm, th = (w.ang || 0) * Math.PI / 180, d = [Math.cos(th), -Math.sin(th)], up = [-Math.sin(th), -Math.cos(th)], cap = w.tam * .7; return { x: cx - d[0] * tw / 2 - up[0] * cap / 2, y: cy - d[1] * tw / 2 - up[1] * cap / 2 }; }
+function centrosMarca(vw, vh) { if (!S.wm.mosaico) return [[vw / 2, vh / 2]]; const r = [], dx = S.wm.tam * 9, dy = S.wm.tam * 6; let lin = 0; for (let y = dy / 2; y < vh + dy; y += dy, lin++) for (let x = (lin % 2) * dx / 2; x < vw + dx; x += dx) r.push([x, y]); return r; }
+const WIN = '€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ';
+const limpa = t => String(t).replace(/[^\n\x20-\x7e\xa0-\xff]/g, c => WIN.includes(c) ? c : c === '\t' ? '  ' : '?');
+const hexRgb = h => { const n = parseInt(h.slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
+
+/* =====================================================================
+   Abrir arquivos
+   ===================================================================== */
+async function importa(files) {
+  files = [...files].filter(Boolean); if (!files.length) return false;
+  try { busy('Preparando as ferramentas…'); await libs(); }
+  catch (e) { busyOff(); toast('Não consegui carregar as ferramentas: ' + e.message, 6000); return false; }
+  const antes = S.pages.length; let n = 0; marca();
+  for (const f of files) {
+    n++; busy(`Abrindo ${f.name}`, files.length > 1 ? (n - 1) / files.length : null, files.length > 1 ? `${n} de ${files.length}` : kb(f.size));
+    try {
+      if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) await addPDF(await bytesDe(f), f.name);
+      else if (f.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(f.name)) await addImagem(f);
+      else toast(`${f.name}: só dá para abrir PDF e imagens`, 4000);
+    } catch (e) { console.error(e); toast(`Não consegui abrir ${f.name}: ${e.message}`, 6000); }
+  }
+  busyOff();
+  if (S.pages.length === antes) { hist.pop(); botoesHist(); return false; }
+  if (!antes) { $('#nome').value = files[0].name.replace(/\.[^.]+$/, '').slice(0, 60) || 'documento'; setTimeout(ajustaNome); }
+  mostraWs(); atualiza();
+  if (antes) toast(`${S.pages.length - antes} página(s) adicionada(s)`, 2500, 'check');
+  return true;
+}
+function pedeSenha(nome, errada) {
+  return new Promise(res => {
+    abreDlg({ icone: 'cadeado', cor: '#b7791f', titulo: 'PDF com senha', sub: `<b>${esc(nome)}</b> está protegido. ${errada ? '<b style="color:var(--bad)">Senha incorreta, tente de novo.</b> ' : ''}A senha não sai do seu computador, e o PDF que você baixar daqui sai <b>sem senha</b>.`, corpo: '<input type="password" id="dSenha" autocomplete="off" placeholder="Senha do PDF">' },
+      [{ t: 'Pular este arquivo', fn: () => res(null) }, { t: 'Abrir', pri: true, fn: () => res($('#dSenha').value) }], () => res(null));
+    setTimeout(() => { const i = $('#dSenha'); i.focus(); i.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('#dlgA .pri').click(); } }; }, 50);
+  });
+}
+async function carregaSrc(id, nome, bytes, cor) {
+  const s = { id, nome, bytes, enc: false, info: [], cor, txt: {} };
+  const task = pdfjsLib.getDocument({ data: bytes.slice(), isEvalSupported: false });
+  let cancelou = false;
+  task.onPassword = (upd, motivo) => { busyOff(); pedeSenha(nome, motivo === 2).then(pw => { if (pw == null) { cancelou = true; task.destroy(); } else { busy('Abrindo ' + nome); upd(pw); } }); };
+  try { s.pdf = await task.promise; } catch (e) { if (cancelou) return null; throw new Error(/Invalid PDF|structure/i.test(e.message) ? 'o arquivo parece corrompido' : e.message); }
+  try { s.lib = await PDFLib.PDFDocument.load(bytes, { updateMetadata: false }); }
+  catch (e) { console.warn(e); s.enc = true; }
+  for (let i = 0; i < s.pdf.numPages; i++) { const pg = await s.pdf.getPage(i + 1), [x0, y0, x1, y1] = pg.view; s.info.push({ w: x1 - x0, h: y1 - y0, ox: x0, oy: y0, rot0: pg.rotate || 0 }); if (i % 25 === 24) await espera(); }
+  SRC[id] = s; return s;
+}
+async function addPDF(bytes, nome) {
+  const id = 's' + (++seq), s = await carregaSrc(id, nome, bytes, CORES[Object.keys(SRC).length % CORES.length]);
+  if (!s) return;
+  for (let i = 0; i < s.pdf.numPages; i++) S.pages.push({ id: novoId(), src: id, i, rot: 0, ov: [] });
+  DB.put('src:' + id, { nome, bytes, cor: s.cor }).catch(() => { });
+  if (s.enc) toast(`${nome} é protegido: as páginas dele vão sair como imagem, já sem a proteção`, 6000, 'cadeado');
+}
+async function addImagem(f) {
+  if (ehHeic(f)) { // foto de iPhone: converte com libheif (heic-to)
+    busy('Convertendo foto do iPhone (HEIC)…', null, 'na primeira vez baixa o conversor, ~3 MB');
+    const { heicTo } = await modulo('heic');
+    f = new File([await heicTo({ blob: f, type: 'image/jpeg', quality: .92 })], f.name.replace(/\.hei[cf]$/i, '.jpg'), { type: 'image/jpeg' });
+  }
+  const bmp = await createImageBitmap(f, { imageOrientation: 'from-image' });
+  const k = Math.min(1, 3000 / Math.max(bmp.width, bmp.height)), c = novoCv(bmp.width * k, bmp.height * k), g = c.getContext('2d'), png = f.type === 'image/png';
+  if (!png) { g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); }
+  g.drawImage(bmp, 0, 0, c.width, c.height);
+  const doc = await PDFLib.PDFDocument.create();
+  const img = png ? await doc.embedPng(await bytesDe(await blobDe(c, 'image/png'))) : await doc.embedJpg(await jpegBytes(c, .88));
+  const deitada = c.width > c.height, [W, H] = deitada ? [A4.h, A4.w] : [A4.w, A4.h], m = 24, s = Math.min((W - 2 * m) / c.width, (H - 2 * m) / c.height);
+  doc.addPage([W, H]).drawImage(img, { x: (W - c.width * s) / 2, y: (H - c.height * s) / 2, width: c.width * s, height: c.height * s });
+  await addPDF(await doc.save(), f.name);
+}
+
+/* =====================================================================
+   Desenho das páginas
+   ===================================================================== */
+const baseCache = new Map();
+async function renderPg(p, R, largura) {
+  const inf = infoDe(p), [vw, vh] = dimsView(inf, R), k = largura / vw, c = novoCv(vw * k, vh * k), g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+  if (!p.src) return c;
+  const pg = await SRC[p.src].pdf.getPage(p.i + 1);
+  if (!p.crop) { await pg.render({ annotationMode: 1 /* ENABLE: desenha campos de formulário */, canvasContext: g, viewport: pg.getViewport({ scale: k, rotation: R }) }).promise; return c; }
+  // recortada: desenha a página inteira e copia só o pedaço
+  const base = SRC[p.src].info[p.i], [bw, bh] = dimsView(base, R), full = novoCv(bw * k, bh * k), fg = full.getContext('2d');
+  fg.fillStyle = '#fff'; fg.fillRect(0, 0, full.width, full.height);
+  await pg.render({ annotationMode: 1 /* ENABLE: desenha campos de formulário */, canvasContext: fg, viewport: pg.getViewport({ scale: k, rotation: R }) }).promise;
+  const a = u2v(p.crop.x, p.crop.y, R), b = u2v(p.crop.x + p.crop.w, p.crop.y + p.crop.h, R);
+  const x = Math.min(a[0], b[0]) * full.width, y = Math.min(a[1], b[1]) * full.height;
+  g.drawImage(full, x, y, c.width, c.height, 0, 0, c.width, c.height); return c;
+}
+function chaveBase(p) { const R = rotTotal(p); return (p.src ? `${p.src}|${p.i}` : `b|${p.w}|${p.h}`) + `|${R}|${p.crop ? [p.crop.x, p.crop.y, p.crop.w, p.crop.h].map(v => v.toFixed(4)).join(',') : ''}`; }
+function baseThumb(p) { const k = chaveBase(p); if (!baseCache.has(k)) baseCache.set(k, renderPg(p, rotTotal(p), 320)); return baseCache.get(k); }
+const imgCache = new Map();
+function imgDe(src) { let im = imgCache.get(src); if (!im) { im = new Image(); im.onload = () => agendaRedesenho(); im.src = src; imgCache.set(src, im); } return im; }
+let rdT = 0; function agendaRedesenho() { clearTimeout(rdT); rdT = setTimeout(() => { redesenhaThumbs(); if (!$('#ed').hidden) edDesenhaBase(); }, 60); }
+function desenhaOv(g, ov, R, Wpx, Hpx, k) {
+  const b = boxConv(ov.box, ov.ang, R), x = b.x * Wpx, y = b.y * Hpx, w = b.w * Wpx, h = b.h * Hpx;
+  if (ov.t === 'tarja') { g.fillStyle = '#000'; g.fillRect(x, y, w, h); return; }
+  if (ov.t === 'branco') { g.fillStyle = '#fff'; g.fillRect(x, y, w, h); return; }
+  if (ov.t === 'destaque') { g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgba(255,230,0,.45)'; g.fillRect(x, y, w, h); g.restore(); return; }
+  const d = R - ov.ang, odd = Math.abs(d / 90) % 2 === 1, iw = odd ? h : w, ih = odd ? w : h;
+  g.save(); g.translate(x + w / 2, y + h / 2); g.rotate(d * Math.PI / 180);
+  if (ov.t === 'img') { const im = imgDe(ov.src); if (im.complete && im.naturalWidth) g.drawImage(im, -iw / 2, -ih / 2, iw, ih); }
+  else { const s = ov.size * k; g.font = `${ov.bold ? 'bold ' : ''}${s}px Helvetica, Arial, sans-serif`; g.fillStyle = ov.cor; ov.txt.split('\n').forEach((l, i) => g.fillText(l, -iw / 2, -ih / 2 + s * (.88 + 1.2 * i))); }
+  g.restore();
+}
+function desenhaExtras(g, p, idx, total, Wpx, comOv = true) {
+  const inf = infoDe(p), R = rotTotal(p), [vw, vh] = dimsView(inf, R), k = Wpx / vw, Hpx = vh * k;
+  if (comOv) for (const ov of p.ov) desenhaOv(g, ov, R, Wpx, Hpx, k);
+  if (S.wm && S.wm.txt) {
+    const w = S.wm; g.save(); g.globalAlpha = w.op; g.fillStyle = w.cor; g.font = `bold ${w.tam * k}px Helvetica, Arial, sans-serif`;
+    const tw = g.measureText(w.txt).width / k;
+    for (const [cx, cy] of centrosMarca(vw, vh)) { const o = posMarca(tw, cx, cy); g.save(); g.translate(o.x * k, o.y * k); g.rotate(-(w.ang || 0) * Math.PI / 180); g.fillText(w.txt, 0, 0); g.restore(); }
+    g.restore();
+  }
+  const t = textoNum(idx, total);
+  if (t) { const n = S.num; g.font = `${n.tam * k}px Helvetica, Arial, sans-serif`; g.fillStyle = n.cor || '#111'; const tw = g.measureText(t).width / k, o = posNum(tw, vw, vh); g.fillText(t, o.x * k, o.y * k); }
+}
+
+/* =====================================================================
+   Área de trabalho
+   ===================================================================== */
+function mostraWs() { $('#home').hidden = true; $('#ws').hidden = false; scrollTo(0, 0); }
+function mostraHome() { $('#ws').hidden = true; $('#home').hidden = false; montaRecup(); }
+let obs = null, buscaIds = new Set();
+function atualiza() {
+  const grid = $('#grid'), ant = new Map($$('#grid .pg').map(el => [el.dataset.id, el])), frag = document.createDocumentFragment();
+  S.pages.forEach((p, idx) => {
+    let el = ant.get(p.id);
+    if (!el) {
+      el = document.createElement('div'); el.className = 'pg'; el.dataset.id = p.id;
+      el.innerHTML = `<div class="th"><canvas width="12" height="16"></canvas></div><div class="pb"><span class="n"></span><i class="dot"></i><span class="nm"></span></div><span class="chk">${ic('check')}</span><div class="bdg"></div><div class="acts"><button data-a="ed" title="Editar: texto, assinatura, tarja">${ic('lapis')}</button><button data-a="rot" title="Girar (R)">${ic('girar')}</button><button data-a="del" title="Apagar (Delete)">${ic('apagar')}</button></div>`;
+    }
+    el.classList.toggle('sel', sel.has(p.id)); el.classList.toggle('achou', buscaIds.has(p.id));
+    el.querySelector('.n').textContent = idx + 1;
+    const s = p.src ? SRC[p.src] : null, nm = el.querySelector('.nm');
+    el.querySelector('.dot').style.background = s ? s.cor : 'var(--ln2)';
+    nm.textContent = s ? s.nome : 'Página em branco'; nm.title = s ? `${s.nome} · página ${p.i + 1}` : '';
+    const t = new Set(p.ov.map(o => o.t === 'img' && o.assin ? 'assinar' : o.t));
+    el.querySelector('.bdg').innerHTML = [['texto', 'escrever', 'Texto'], ['assinar', 'assinar', 'Assinatura'], ['img', 'imagem', 'Imagem'], ['tarja', 'tarjar', 'Tarja preta'], ['destaque', 'marcatexto', 'Marca-texto'], ['branco', 'corretivo', 'Corretivo']].filter(([k]) => t.has(k)).map(([, i, ti]) => `<span title="${ti}">${ic(i)}</span>`).join('') + (p.crop ? `<span title="Recortada">${ic('recortar')}</span>` : '') + (s && s.enc ? `<span title="Protegida: sai como imagem">${ic('cadeado')}</span>` : '');
+    frag.appendChild(el);
+  });
+  const add = document.createElement('div'); add.className = 'add'; add.innerHTML = ic('mais') + 'Adicionar arquivos'; add.onclick = () => $('#file').click(); frag.appendChild(add);
+  grid.replaceChildren(frag);
+  if (obs) obs.disconnect();
+  obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.dataset.vis = 1; pintaThumb(e.target); } }), { rootMargin: '500px' });
+  $$('#grid .pg').forEach(el => { obs.observe(el); if (el.dataset.vis) pintaThumb(el); });
+  const total = S.pages.length, srcs = new Set(S.pages.map(p => p.src).filter(Boolean));
+  $('#info').innerHTML = total ? `<span class="arqs">${[...srcs].map(id => `<span title="${esc(SRC[id].nome)}"><i style="background:${SRC[id].cor}"></i><em>${esc(SRC[id].nome)}</em><b>${S.pages.filter(p => p.src === id).length}</b></span>`).join('')}</span>${total} página${total > 1 ? 's' : ''}` : 'Nenhuma página';
+  montaLateral(); montaSelbar(); salvaDepois();
+}
+function redesenhaThumbs() { $$('#grid .pg').forEach(el => { if (el.dataset.vis) pintaThumb(el); }); }
+async function pintaThumb(el) {
+  const idx = S.pages.findIndex(p => p.id === el.dataset.id); if (idx < 0) return;
+  const p = S.pages[idx], base = await baseThumb(p).catch(e => { console.warn(e); return null; }); if (!base || S.pages[idx] !== p) return;
+  const cv = el.querySelector('canvas'); cv.width = base.width; cv.height = base.height;
+  const g = cv.getContext('2d'); g.drawImage(base, 0, 0); desenhaExtras(g, p, idx, S.pages.length, base.width);
+}
+function montaSelbar() {
+  const b = $('#selbar'), n = sel.size;
+  b.classList.toggle('fora', !n || !$('#ed').hidden);
+  if (!n) return;
+  b.innerHTML = `<b>${n} selecionada${n > 1 ? 's' : ''}</b>${n === 1 ? `<button data-acao="editar">${ic('lapis')}Editar</button>` : ''}<button data-acao="girarE" title="Girar para a esquerda">${ic('girarE')}</button><button data-acao="girarD">${ic('girar')}Girar</button><button data-acao="duplicar">${ic('copiar')}Duplicar</button><button data-acao="extrair">${ic('extrair')}Baixar</button><span class="sep"></span><button data-acao="apagar" class="del">${ic('apagar')}Apagar</button><button data-acao="limpaSel" title="Limpar seleção (Esc)">${ic('x')}</button>`;
+}
+$('#selbar').onclick = e => { const b = e.target.closest('[data-acao]'); if (b) acao(b.dataset.acao); };
+
+/* seleção */
+$('#grid').addEventListener('click', e => {
+  const el = e.target.closest('.pg'); if (!el) return; const id = el.dataset.id, idx = S.pages.findIndex(p => p.id === id);
+  const a = e.target.closest('[data-a]');
+  if (a) { e.stopPropagation(); const p = S.pages[idx]; if (a.dataset.a === 'rot') { marca(); p.rot = (p.rot + 90) % 360; atualiza(); } else if (a.dataset.a === 'del') { marca(); S.pages.splice(idx, 1); sel.delete(id); atualiza(); toast('Página apagada. Ctrl+Z desfaz.', 2500, 'apagar'); } else edAbre(idx); return; }
+  const marcar = e.target.closest('.chk') || e.ctrlKey || e.metaKey || matchMedia('(pointer:coarse)').matches;
+  if (e.shiftKey && ultimoClique != null) { const a0 = Math.max(0, S.pages.findIndex(p => p.id === ultimoClique)), [i0, i1] = [Math.min(a0, idx), Math.max(a0, idx)]; for (let i = i0; i <= i1; i++) sel.add(S.pages[i].id); }
+  else if (marcar) { sel.has(id) ? sel.delete(id) : sel.add(id); }
+  else sel = new Set(sel.size === 1 && sel.has(id) ? [] : [id]);
+  ultimoClique = id; atualiza();
+});
+$('#grid').addEventListener('dblclick', e => { const el = e.target.closest('.pg'); if (el && !e.target.closest('[data-a],.chk')) edAbre(S.pages.findIndex(p => p.id === el.dataset.id)); });
+
+/* arrastar para reordenar: mouse e dedo (no celular, segure um instante antes) */
+let AR = null, engoleClique = false;
+const limpaIns = () => $$('.ins-antes,.ins-depois').forEach(x => x.classList.remove('ins-antes', 'ins-depois'));
+$('#grid').addEventListener('pointerdown', e => {
+  const el = e.target.closest('.pg'); if (!el || e.target.closest('[data-a],.chk') || e.button > 0) return;
+  AR = { el, id: el.dataset.id, x0: e.clientX, y0: e.clientY, ativo: false, toque: e.pointerType === 'touch', pronto: e.pointerType !== 'touch', alvo: null, pid: e.pointerId };
+  if (AR.toque) AR.timer = setTimeout(() => { if (AR) { AR.pronto = true; navigator.vibrate && navigator.vibrate(15); el.style.transform = 'scale(.95)'; } }, 350);
+});
+addEventListener('pointermove', e => {
+  if (!AR || e.pointerId !== AR.pid) return;
+  const dist = Math.hypot(e.clientX - AR.x0, e.clientY - AR.y0);
+  if (!AR.ativo) {
+    if (!AR.pronto) { if (dist > 8) { clearTimeout(AR.timer); AR = null; } return; }
+    if (dist < 6) return;
+    AR.ativo = true; if (!sel.has(AR.id)) { sel = new Set([AR.id]); atualiza(); }
+    AR.ids = S.pages.filter(p => sel.has(p.id)).map(p => p.id);
+    const g = document.createElement('div'), cv = AR.el.querySelector('canvas'), c2 = novoCv(cv.width, cv.height); c2.getContext('2d').drawImage(cv, 0, 0);
+    c2.style.cssText = 'width:96px;box-shadow:0 14px 34px #0006;border-radius:4px;background:#fff;display:block';
+    g.style.cssText = 'position:fixed;z-index:75;pointer-events:none;transform:rotate(-5deg);transition:none'; g.appendChild(c2);
+    if (AR.ids.length > 1) { const b = document.createElement('b'); b.textContent = AR.ids.length; b.style.cssText = 'position:absolute;top:-10px;right:-10px;background:#5b4fe9;color:#fff;border-radius:99px;padding:2px 9px;font-size:13px;box-shadow:0 4px 10px #0004'; g.appendChild(b); }
+    document.body.appendChild(g); AR.ghost = g; $$('#grid .pg').forEach(x => { if (sel.has(x.dataset.id)) x.style.opacity = .3; });
+  }
+  e.preventDefault();
+  AR.ghost.style.left = e.clientX - 48 + 'px'; AR.ghost.style.top = e.clientY - 56 + 'px';
+  const sob = document.elementFromPoint(e.clientX, e.clientY), el = sob && sob.closest('.pg'); limpaIns(); AR.alvo = null;
+  if (el) { const r = el.getBoundingClientRect(), depois = e.clientX > r.left + r.width / 2; el.classList.add(depois ? 'ins-depois' : 'ins-antes'); AR.alvo = { id: el.dataset.id, depois }; }
+  if (e.clientY < 100) scrollBy(0, -14); else if (e.clientY > innerHeight - 60) scrollBy(0, 14);
+}, { passive: false });
+addEventListener('touchmove', e => { if (AR && (AR.ativo || AR.pronto)) e.preventDefault(); }, { passive: false });
+function fimArrasto() {
+  if (!AR) return; clearTimeout(AR.timer); AR.el.style.transform = '';
+  if (AR.ativo) {
+    engoleClique = true; setTimeout(() => engoleClique = false, 60);
+    AR.ghost.remove(); limpaIns(); $$('#grid .pg').forEach(x => x.style.opacity = '');
+    const a = AR.alvo, ids = AR.ids;
+    if (a && !ids.includes(a.id)) { marca(); const mov = S.pages.filter(p => ids.includes(p.id)), resto = S.pages.filter(p => !ids.includes(p.id)); resto.splice(resto.findIndex(p => p.id === a.id) + (a.depois ? 1 : 0), 0, ...mov); S.pages = resto; }
+    atualiza();
+  }
+  AR = null;
+}
+addEventListener('pointerup', fimArrasto); addEventListener('pointercancel', fimArrasto);
+$('#grid').addEventListener('click', e => { if (engoleClique) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+
+/* ações */
+const alvos = () => S.pages.filter(p => sel.has(p.id));
+function acao(a) {
+  const ps = alvos();
+  if (a === 'limpaSel') { sel.clear(); atualiza(); return; }
+  if (a === 'editar') { if (ps[0]) edAbre(S.pages.indexOf(ps[0])); return; }
+  if (a === 'girarD' || a === 'girarE') { const l = ps.length ? ps : S.pages; marca(); l.forEach(p => p.rot = (p.rot + (a === 'girarD' ? 90 : 270)) % 360); atualiza(); if (!ps.length) toast('Todas as páginas foram giradas', 2500, 'girar'); return; }
+  if (a === 'inverter') { marca(); if (ps.length > 1) { const pos = S.pages.map((p, i) => sel.has(p.id) ? i : -1).filter(i => i >= 0), inv = pos.map(i => S.pages[i]).reverse(); pos.forEach((i, k) => S.pages[i] = inv[k]); } else S.pages.reverse(); atualiza(); toast(ps.length > 1 ? 'Ordem das selecionadas invertida' : 'Ordem invertida', 2500, 'inverter'); return; }
+  if (a === 'branco') { marca(); const ref = ps.length ? ps[ps.length - 1] : S.pages[S.pages.length - 1], [w, h] = ref ? dimsView(infoDe(ref), rotTotal(ref)) : [A4.w, A4.h]; const np = { id: novoId(), src: null, w, h, rot: 0, ov: [] }; S.pages.splice(ref ? S.pages.indexOf(ref) + 1 : 0, 0, np); sel = new Set([np.id]); atualiza(); return; }
+  if (!ps.length) return toast('Selecione páginas primeiro: clique nelas (Ctrl+clique para várias)', 3500, 'todas');
+  if (a === 'apagar') { marca(); S.pages = S.pages.filter(p => !sel.has(p.id)); sel.clear(); atualiza(); toast(`${ps.length} página(s) apagada(s). Ctrl+Z desfaz.`, 3000, 'apagar'); }
+  if (a === 'duplicar') { marca(); const novas = []; for (const p of ps) { const c = JSON.parse(JSON.stringify(p)); c.id = novoId(); S.pages.splice(S.pages.indexOf(p) + 1, 0, c); novas.push(c.id); } sel = new Set(novas); atualiza(); }
+  if (a === 'extrair') baixaPDF(ps, `${nomeBase()}-${ps.length === 1 ? 'pagina-' + (S.pages.indexOf(ps[0]) + 1) : 'paginas'}`);
+}
+const nomeBase = () => ($('#nome').value.trim() || 'documento').replace(/[\\/:*?"<>|]+/g, '-');
+addEventListener('keydown', e => {
+  const k = e.key.toLowerCase(), c = e.ctrlKey || e.metaKey;
+  if (c && k === 'k' && !$('#ws').hidden) { e.preventDefault(); abrePaleta(); return; }
+  if ($('#ws').hidden || $('#dlg').open || !$('#pal').hidden || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  if (c && k === 'z') { e.preventDefault(); e.shiftKey ? refazer() : desfaz(); return; }
+  if (c && k === 'y') { e.preventDefault(); refazer(); return; }
+  if (!$('#ed').hidden) return;
+  if (c && k === 'a') { e.preventDefault(); sel = new Set(S.pages.map(p => p.id)); atualiza(); }
+  else if (c && k === 's') { e.preventDefault(); baixaPrincipal(); }
+  else if (c && k === 'f') { e.preventDefault(); $('#procura').focus(); }
+  else if (k === 'delete' || k === 'backspace') { if (sel.size) { e.preventDefault(); acao('apagar'); } }
+  else if (k === 'r') acao(e.shiftKey ? 'girarE' : 'girarD');
+  else if (k === 'd' && sel.size) acao('duplicar');
+  else if (k === 'enter' && sel.size === 1) acao('editar');
+  else if (k === 'escape') { sel.clear(); atualiza(); }
+});
+
+/* procurar texto nas páginas */
+async function textoDaPagina(p) {
+  let t = p.ov.filter(o => o.t === 'texto').map(o => o.txt).join(' ');
+  if (p.src) { const s = SRC[p.src]; if (s.txt[p.i] == null) { const tc = await (await s.pdf.getPage(p.i + 1)).getTextContent(); s.txt[p.i] = semAcento(tc.items.map(x => x.str).join(' ')); } t = s.txt[p.i] + ' ' + semAcento(t); }
+  return t;
+}
+let buscaT = 0, buscaSeq = 0;
+$('#procura').addEventListener('input', () => { clearTimeout(buscaT); buscaT = setTimeout(procura, 250); });
+$('#procura').addEventListener('keydown', e => { if (e.key === 'Enter' && buscaIds.size) { sel = new Set(buscaIds); atualiza(); toast(`${sel.size} página(s) selecionada(s)`, 2500, 'todas'); } if (e.key === 'Escape') { e.target.value = ''; procura(); e.target.blur(); } });
+async function procura() {
+  const q = semAcento($('#procura').value.trim()), meu = ++buscaSeq;
+  if (!q) { buscaIds = new Set(); $('#procN').textContent = ''; atualiza(); return; }
+  const achou = new Set();
+  for (const p of S.pages) { if ((await textoDaPagina(p)).includes(q)) achou.add(p.id); if (meu !== buscaSeq) return; }
+  buscaIds = achou; $('#procN').textContent = achou.size ? `${achou.size} pág. · Enter seleciona` : 'nada';
+  atualiza(); const pri = S.pages.find(p => achou.has(p.id)); if (pri) document.querySelector(`.pg[data-id="${pri.id}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+/* =====================================================================
+   Montagem do PDF final
+   ===================================================================== */
+async function montaVetor(lista, { comMeta = true } = {}) {
+  const { PDFDocument, StandardFonts, degrees, rgb } = PDFLib;
+  const out = await PDFDocument.create();
+  const fonte = await out.embedFont(StandardFonts.Helvetica), fonteN = await out.embedFont(StandardFonts.HelveticaBold);
+  const copiadas = new Array(lista.length), porSrc = new Map();
+  lista.forEach((p, k) => { if (p.src && !SRC[p.src].enc) { if (!porSrc.has(p.src)) porSrc.set(p.src, []); porSrc.get(p.src).push(k); } });
+  for (const [sid, ks] of porSrc) { // copia por arquivo: recursos em comum entram uma vez só
+    let resto = ks;
+    while (resto.length) { const usados = new Set(), agora = [], depois = []; for (const k of resto) { const i = lista[k].i; if (usados.has(i)) depois.push(k); else { usados.add(i); agora.push(k); } } const pgs = await out.copyPages(SRC[sid].lib, agora.map(k => lista[k].i)); agora.forEach((k, j) => copiadas[k] = pgs[j]); resto = depois; }
+  }
+  const imgs = new Map();
+  const embutir = async src => { if (!imgs.has(src)) { const b = await bytesDe(await (await fetch(src)).blob()); imgs.set(src, /^data:image\/png/.test(src) ? await out.embedPng(b) : await out.embedJpg(b)); } return imgs.get(src); };
+  for (let k = 0; k < lista.length; k++) {
+    if (k % 10 === 0) { busy('Montando o PDF…', k / lista.length, `página ${k + 1} de ${lista.length}`); await espera(); }
+    const p = lista[k], inf = infoDe(p), R = rotTotal(p), [vw, vh] = dimsView(inf, R);
+    let pg, semOff = false;
+    if (!p.src) { pg = out.addPage([inf.w, inf.h]); semOff = true; }
+    else if (SRC[p.src].enc) { const c = await renderPg({ src: p.src, i: p.i, crop: p.crop }, 0, inf.w * 150 / 72), img = await out.embedJpg(await jpegBytes(c, .85)); pg = out.addPage([inf.w, inf.h]); pg.drawImage(img, { x: 0, y: 0, width: inf.w, height: inf.h }); semOff = true; }
+    else { pg = out.addPage(copiadas[k]); if (p.crop) { pg.setMediaBox(inf.ox, inf.oy, inf.w, inf.h); pg.setCropBox(inf.ox, inf.oy, inf.w, inf.h); } }
+    pg.setRotation(degrees(R));
+    const P = (x, y, A) => ptUser(x, y, A, inf, semOff);
+    for (const ov of p.ov) {
+      const [aw, ah] = dimsView(inf, ov.ang), bx = ov.box.x * aw, by = ov.box.y * ah, bw = ov.box.w * aw, bh = ov.box.h * ah;
+      if (ov.t === 'texto') { const f = ov.bold ? fonteN : fonte, [r, g, b] = hexRgb(ov.cor); limpa(ov.txt).split('\n').forEach((l, i) => { if (!l) return; const o = P(bx, by + ov.size * (.88 + 1.2 * i), ov.ang); pg.drawText(l, { x: o.x, y: o.y, size: ov.size, font: f, color: rgb(r, g, b), rotate: degrees(ov.ang) }); }); }
+      else {
+        const o = P(bx, by + bh, ov.ang), opc = { x: o.x, y: o.y, width: bw, height: bh, rotate: degrees(ov.ang) };
+        if (ov.t === 'img') pg.drawImage(await embutir(ov.src), opc);
+        else pg.drawRectangle({ ...opc, color: ov.t === 'tarja' ? rgb(0, 0, 0) : ov.t === 'branco' ? rgb(1, 1, 1) : rgb(1, .9, 0), opacity: ov.t === 'destaque' ? .4 : 1, blendMode: ov.t === 'destaque' ? 'Multiply' : undefined });
+      }
+    }
+    if (S.wm && S.wm.txt) { const w = S.wm, txt = limpa(w.txt), tw = fonteN.widthOfTextAtSize(txt, w.tam), [r, g, b] = hexRgb(w.cor); for (const [cx, cy] of centrosMarca(vw, vh)) { const v = posMarca(tw, cx, cy), o = P(v.x, v.y, R); pg.drawText(txt, { x: o.x, y: o.y, size: w.tam, font: fonteN, color: rgb(r, g, b), opacity: w.op, rotate: degrees(R + (w.ang || 0)) }); } }
+    const t = textoNum(k, lista.length);
+    if (t) { const n = S.num, tw = fonte.widthOfTextAtSize(t, n.tam), v = posNum(tw, vw, vh), o = P(v.x, v.y, R), [r, g, b] = hexRgb(n.cor || '#111111'); pg.drawText(t, { x: o.x, y: o.y, size: n.tam, font: fonte, color: rgb(r, g, b), rotate: degrees(R) }); }
+  }
+  aplicaMeta(out, comMeta);
+  return out.save({ useObjectStreams: true });
+}
+function aplicaMeta(out, comMeta = true) { // o PDF novo não herda nada dos originais
+  const m = comMeta && S.meta || {};
+  out.setTitle(m.titulo || ''); out.setAuthor(m.autor || ''); out.setSubject(m.assunto || ''); out.setKeywords(m.chaves ? m.chaves.split(',').map(s => s.trim()).filter(Boolean) : []);
+  out.setCreator('Papelada'); out.setProducer('Papelada'); const agora = new Date(); out.setCreationDate(agora); out.setModificationDate(agora);
+}
+const NIVEIS = { leve: { dpi: 150, q: .8, nome: 'leve', esperta: 1 }, media: { dpi: 120, q: .66, nome: 'média', esperta: 1 }, forte: { dpi: 90, q: .5, nome: 'forte', esperta: 1 }, maxima: { dpi: 72, q: .42, nome: 'máxima' } };
+
+/* ---- imagens dentro do PDF: ler, recomprimir, extrair ---- */
+async function inflate(u8) { const s = new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate')); return new Uint8Array(await new Response(s).arrayBuffer()); }
+function infoImagem(ctx, obj) { // devolve {w,h,canais,tipo} ou null se for um tipo que não sabemos tratar
+  const { PDFName, PDFRawStream, PDFArray, PDFNumber, PDFBool } = PDFLib, d = obj.dict, N = n => PDFName.of(n);
+  if (!(obj instanceof PDFRawStream) || d.get(N('Subtype')) !== N('Image')) return null;
+  const im = d.lookup(N('ImageMask')); if (im instanceof PDFBool && im.asBoolean()) return null;
+  if (d.has(N('Decode'))) return null;
+  let f = d.lookup(N('Filter')); if (f instanceof PDFArray) { if (f.size() !== 1) return null; f = f.lookup(0); }
+  const tipo = f === N('DCTDecode') ? 'jpg' : f === N('FlateDecode') ? 'flate' : null; if (!tipo) return null;
+  if (tipo === 'flate' && d.has(N('DecodeParms'))) return null;
+  let cs = d.lookup(N('ColorSpace')), canais = 0;
+  if (cs === N('DeviceRGB')) canais = 3; else if (cs === N('DeviceGray')) canais = 1;
+  else if (cs instanceof PDFArray && cs.lookup(0) === N('ICCBased')) { const n = cs.lookup(1).dict.lookup(N('N')); canais = n instanceof PDFNumber ? n.asNumber() : 0; }
+  if (canais !== 1 && canais !== 3) return null;
+  const bpc = d.lookup(N('BitsPerComponent')); if (tipo === 'flate' && (!(bpc instanceof PDFNumber) || bpc.asNumber() !== 8)) return null;
+  const w = d.lookup(N('Width')).asNumber(), h = d.lookup(N('Height')).asNumber();
+  return { w, h, canais, tipo };
+}
+async function canvasDaImagem(obj, inf, maxLado = 1e9) {
+  const k = Math.min(1, maxLado / Math.max(inf.w, inf.h)), c = novoCv(inf.w * k, inf.h * k), g = c.getContext('2d');
+  if (inf.tipo === 'jpg') { const bmp = await createImageBitmap(new Blob([obj.contents], { type: 'image/jpeg' })); g.drawImage(bmp, 0, 0, c.width, c.height); bmp.close(); return c; }
+  const raw = await inflate(obj.contents); if (raw.length < inf.w * inf.h * inf.canais) return null;
+  const id = new ImageData(inf.w, inf.h), px = id.data;
+  for (let i = 0, j = 0; i < inf.w * inf.h; i++, j += inf.canais) { const o = i * 4; if (inf.canais === 3) { px[o] = raw[j]; px[o + 1] = raw[j + 1]; px[o + 2] = raw[j + 2]; } else px[o] = px[o + 1] = px[o + 2] = raw[j]; px[o + 3] = 255; }
+  if (k === 1) { g.putImageData(id, 0, 0); return c; }
+  const t = novoCv(inf.w, inf.h); t.getContext('2d').putImageData(id, 0, 0); g.imageSmoothingQuality = 'high'; g.drawImage(t, 0, 0, c.width, c.height); return c;
+}
+async function comprimeImagens(bytes, { dpi, q }) {
+  const { PDFDocument, PDFName } = PDFLib, doc = await PDFDocument.load(bytes, { updateMetadata: false }), ctx = doc.context, N = n => PDFName.of(n);
+  const maxLado = Math.round(11.7 * dpi), objs = ctx.enumerateIndirectObjects(); let k = 0;
+  for (const [ref, obj] of objs) {
+    k++; const inf = infoImagem(ctx, obj); if (!inf || inf.w * inf.h < 40000) continue;
+    busy('Comprimindo as imagens…', k / objs.length, 'o texto continua selecionável'); await espera();
+    try {
+      const c = await canvasDaImagem(obj, inf, maxLado); if (!c) continue;
+      const jpg = await jpegBytes(c, q, inf.canais === 1);
+      if (jpg.length > obj.contents.length * .9) continue;
+      const nd = { Type: 'XObject', Subtype: 'Image', Width: c.width, Height: c.height, BitsPerComponent: 8, ColorSpace: inf.canais === 1 ? 'DeviceGray' : 'DeviceRGB', Filter: 'DCTDecode' };
+      const novo = ctx.stream(jpg, nd);
+      for (const chave of ['SMask', 'Interpolate', 'Intent']) { const v = obj.dict.get(N(chave)); if (v) novo.dict.set(N(chave), v); }
+      ctx.assign(ref, novo);
+    } catch (e) { console.warn('imagem ignorada', e); }
+  }
+  return doc.save({ useObjectStreams: true });
+}
+async function extraiImagens() {
+  const ids = [...new Set((sel.size ? alvos() : S.pages).map(p => p.src).filter(Boolean))], arqs = [];
+  try {
+    for (const id of ids) {
+      const s = SRC[id]; if (!s.lib) continue; const ctx = s.lib.context, objs = ctx.enumerateIndirectObjects(); let k = 0;
+      for (const [, obj] of objs) {
+        k++; const inf = infoImagem(ctx, obj); if (!inf || inf.w * inf.h < 2500) continue;
+        busy('Tirando as imagens…', k / objs.length, `${arqs.length} encontrada(s)`); await espera();
+        const base = `${s.nome.replace(/\.[^.]+$/, '')}-imagem-${String(arqs.length + 1).padStart(3, '0')}`;
+        if (inf.tipo === 'jpg') arqs.push({ nome: base + '.jpg', dados: new Uint8Array(obj.contents) }); // original, sem perder qualidade
+        else { const c = await canvasDaImagem(obj, inf); if (c) arqs.push({ nome: base + '.png', dados: await bytesDe(await blobDe(c, 'image/png')) }); }
+      }
+    }
+    busyOff();
+    if (!arqs.length) return toast('Não achei imagens dentro deste PDF', 4000, 'imagem');
+    if (arqs.length === 1) baixa(new Blob([arqs[0].dados]), arqs[0].nome); else baixa(zip(arqs), nomeBase() + '-imagens-originais.zip');
+    toast(`${arqs.length} imagem(ns) extraída(s) na qualidade original`, 4000, 'check');
+  } catch (e) { busyOff(); console.error(e); toast('Erro: ' + e.message, 6000); }
+}
+async function rasteriza(bytes, lista, { todas = false, dpi = 150, q = .85, cinza = false } = {}) {
+  const { PDFDocument } = PDFLib, quais = lista.map(p => todas || p.ov.some(o => o.t === 'tarja'));
+  if (!quais.some(Boolean)) return bytes;
+  const doc = await pdfjsLib.getDocument({ data: bytes.slice(), isEvalSupported: false }).promise, vec = await PDFDocument.load(bytes), out = await PDFDocument.create();
+  const manter = quais.map((r, i) => r ? -1 : i).filter(i => i >= 0), copiadas = manter.length ? await out.copyPages(vec, manter) : [];
+  let c = 0;
+  for (let i = 0; i < lista.length; i++) {
+    if (!quais[i]) { out.addPage(copiadas[c++]); continue; }
+    busy(todas ? (cinza ? 'Convertendo para preto e branco…' : 'Comprimindo…') : 'Aplicando as tarjas…', i / lista.length, `página ${i + 1} de ${lista.length}`); await espera();
+    const pg = await doc.getPage(i + 1), vp1 = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: dpi / 72 });
+    const cv = novoCv(vp.width, vp.height), g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
+    await pg.render({ annotationMode: 1 /* ENABLE: desenha campos de formulário */, canvasContext: g, viewport: vp }).promise;
+    const R = rotTotal(lista[i]);
+    for (const ov of lista[i].ov) if (ov.t === 'tarja') { const b = boxConv(ov.box, ov.ang, R); g.fillStyle = '#000'; g.fillRect(b.x * cv.width - 1, b.y * cv.height - 1, b.w * cv.width + 2, b.h * cv.height + 2); }
+    if (cinza) { const id = g.getImageData(0, 0, cv.width, cv.height), d = id.data; for (let j = 0; j < d.length; j += 4) d[j] = d[j + 1] = d[j + 2] = .299 * d[j] + .587 * d[j + 1] + .114 * d[j + 2]; g.putImageData(id, 0, 0); }
+    const img = await out.embedJpg(await jpegBytes(cv, q, cinza));
+    out.addPage([vp1.width, vp1.height]).drawImage(img, { x: 0, y: 0, width: vp1.width, height: vp1.height });
+  }
+  aplicaMeta(out); doc.destroy();
+  return out.save({ useObjectStreams: true });
+}
+let semGanho = false;
+async function geraFinal(lista, { saida = S.saida } = {}) {
+  const vet = await montaVetor(lista), nv = NIVEIS[saida.compr];
+  const normal = await rasteriza(vet, lista, { dpi: 150, q: .85 });
+  semGanho = false;
+  if (!nv && !saida.cinza) return normal;
+  const comp = nv && nv.esperta && !saida.cinza
+    ? await comprimeImagens(normal, nv) // só as imagens: o texto continua texto
+    : await rasteriza(vet, lista, { todas: true, dpi: nv ? nv.dpi : 150, q: nv ? nv.q : .85, cinza: saida.cinza });
+  if (nv && !saida.cinza && comp.length >= normal.length * .97) { semGanho = true; return normal; }
+  return comp;
+}
+async function baixaPDF(lista, nome) {
+  if (!lista.length) return toast('Não há páginas para baixar');
+  try {
+    busy('Montando o PDF…'); const t0 = performance.now(), bytes = await geraFinal(lista); busyOff();
+    baixa(new Blob([bytes], { type: 'application/pdf' }), nome + '.pdf');
+    const orig = [...new Set(lista.map(p => p.src).filter(Boolean))].reduce((s, id) => s + SRC[id].bytes.length, 0);
+    if (semGanho) toast(`Este PDF já está enxuto (${kb(bytes.length)}): quase não tem imagens para comprimir, então mantive a versão normal.`, 7000, 'info');
+    else toast(`${nome}.pdf · ${lista.length} página${lista.length > 1 ? 's' : ''} · ${kb(bytes.length)}${S.saida.compr !== 'nao' && orig ? ` (era ${kb(orig)}, ${Math.round((1 - bytes.length / orig) * 100)}% menor)` : ''} · ${((performance.now() - t0) / 1000).toFixed(1).replace('.', ',')} s`, 5000, 'check');
+    return bytes;
+  } catch (e) { busyOff(); console.error(e); toast('Deu erro ao montar o PDF: ' + e.message, 7000); }
+}
+const baixaPrincipal = () => baixaPDF(S.pages, nomeBase());
+
+/* =====================================================================
+   Ferramentas
+   ===================================================================== */
+const CATS = [['tudo', 'Todas'], ['org', 'Organizar'], ['edit', 'Editar'], ['conv', 'Converter'], ['otim', 'Otimizar'], ['priv', 'Privacidade']];
+const TOOLS = [
+  { id: 'juntar', cat: 'org', t: 'Juntar PDFs', d: 'Vários PDFs e fotos num arquivo só, na ordem que você quiser.', c: '#5b4fe9' },
+  { id: 'dividir', cat: 'org', t: 'Dividir PDF', d: 'Cada página separada, a cada N páginas ou por intervalos.', c: '#db2777' },
+  { id: 'organizar', cat: 'org', t: 'Organizar páginas', d: 'Arraste para reordenar, duplique e insira páginas em branco.', c: '#9333ea' },
+  { id: 'girar', cat: 'org', t: 'Girar páginas', d: 'Endireite páginas de lado ou de cabeça para baixo.', c: '#0e9f6e' },
+  { id: 'apagar', cat: 'org', t: 'Apagar páginas', d: 'Tire as páginas que não interessam.', c: '#e5484d' },
+  { id: 'extrair', cat: 'org', t: 'Extrair páginas', d: 'Faça um PDF novo só com as páginas escolhidas.', c: '#c2410c' },
+  { id: 'vazias', cat: 'org', t: 'Tirar páginas em branco', d: 'Acha sozinho as páginas vazias de um escaneamento.', c: '#64748b', novo: 1 },
+  { id: 'buscar', cat: 'org', t: 'Achar página por texto', d: 'Encontre em segundos a página que fala de um assunto.', c: '#f59e0b', novo: 1 },
+  { id: 'branco', cat: 'org', t: 'Inserir página em branco', d: 'Para separar seções ou ajustar a impressão frente e verso.', c: '#94a3b8' },
+  { id: 'comparar', cat: 'org', t: 'Comparar duas versões', d: 'Mostra palavra por palavra o que mudou entre dois PDFs.', c: '#0d9488', novo: 1 },
+  { id: 'assinar', cat: 'edit', t: 'Assinar PDF', d: 'Desenhe sua assinatura uma vez e use em qualquer documento.', c: '#0f766e' },
+  { id: 'rubricar', cat: 'edit', t: 'Rubricar todas as páginas', d: 'Sua rubrica no canto de cada página, num clique só.', c: '#1d4ed8', novo: 1 },
+  { id: 'formulario', cat: 'edit', t: 'Preencher formulário', d: 'Preenche os campos de PDFs com formulário e trava as respostas.', c: '#ca8a04', novo: 1 },
+  { id: 'escrever', cat: 'edit', t: 'Escrever no PDF', d: 'Texto, marca-texto, corretivo e imagens em cima da página.', c: '#0891b2' },
+  { id: 'numerar', cat: 'edit', t: 'Numerar páginas', d: '"1", "1 de 10" ou "Página 1", na posição que você quiser.', c: '#2563eb' },
+  { id: 'marca', cat: 'edit', t: "Marca d'água", d: 'CONFIDENCIAL, CÓPIA ou o que quiser, discreta ou em mosaico.', c: '#be185d' },
+  { id: 'recortar', cat: 'edit', t: 'Recortar margens', d: 'Corta o branco em volta automaticamente, ou na medida exata.', c: '#7c3aed', novo: 1 },
+  { id: 'img2pdf', cat: 'conv', t: 'Fotos para PDF', d: 'Fotos e prints viram um PDF A4. Aceita até foto de iPhone (HEIC).', c: '#d97706' },
+  { id: 'pdf2img', cat: 'conv', t: 'PDF para imagens', d: 'Cada página vira um JPG ou PNG, em até 300 dpi.', c: '#ea580c' },
+  { id: 'ocr', cat: 'conv', t: 'OCR: PDF pesquisável', d: 'Lê o texto de documentos escaneados para buscar e copiar.', c: '#9333ea' },
+  { id: 'word', cat: 'conv', t: 'PDF para Word', d: 'Vira um .docx editável, com parágrafos, títulos e negrito.', c: '#2b579a', novo: 1 },
+  { id: 'excel', cat: 'conv', t: 'PDF para Excel', d: 'Tabelas viram planilha, e "R$ 1.250,00" já vira número.', c: '#217346', novo: 1 },
+  { id: 'extimg', cat: 'conv', t: 'Tirar as imagens do PDF', d: 'Salva as fotos de dentro do PDF na qualidade original.', c: '#c026d3', novo: 1 },
+  { id: 'texto', cat: 'conv', t: 'PDF para texto', d: 'Copie todo o texto do PDF de uma vez.', c: '#475569' },
+  { id: 'scanner', cat: 'conv', t: 'Digitalizar papel', d: 'Use a câmera do celular para transformar papel em PDF.', c: '#0284c7', link: 'https://gabrieldlara22.github.io/digitaliza/' },
+  { id: 'comprimir', cat: 'otim', t: 'Comprimir PDF', d: 'Deixa o arquivo bem menor para mandar por e-mail ou WhatsApp.', c: '#0e9f6e' },
+  { id: 'cinza', cat: 'otim', t: 'Preto e branco', d: 'Converte para tons de cinza, bom para imprimir.', c: '#52525b' },
+  { id: 'nup', cat: 'otim', t: 'Várias páginas por folha', d: '2, 4 ou 6 páginas por folha para imprimir gastando menos.', c: '#16a34a', novo: 1 },
+  { id: 'tarjar', cat: 'priv', t: 'Tarjar de verdade', d: 'Esconda CPF, valores e nomes: o texto embaixo some de fato.', c: '#3f3f46' },
+  { id: 'proteger', cat: 'priv', t: 'Proteger com senha', d: 'Só abre quem tiver a senha. Dá para bloquear cópia e impressão.', c: '#b91c1c', novo: 1 },
+  { id: 'senha', cat: 'priv', t: 'Remover senha', d: 'Abra com a senha uma vez e baixe o PDF sem proteção.', c: '#b7791f' },
+  { id: 'meta', cat: 'priv', t: 'Limpar dados escondidos', d: 'Sai sem autor, programa e histórico, ou com os dados que você definir.', c: '#0e7490' }
+];
+const T = id => TOOLS.find(t => t.id === id);
+const tiHtml = (id, cls = 'ti') => { const t = T(id); return `<span class="${cls}" style="--c:${t.c};background:${t.c}">${ic(t.id)}</span>`; };
+let catAtual = 'tudo';
+function montaTools() {
+  $('#filtros').innerHTML = CATS.map(([k, n]) => `<button data-cat="${k}" class="${k === catAtual ? 'on' : ''}">${n}</button>`).join('') + `<label class="busca">${ic('buscar')}<input id="qTools" placeholder="Procurar ferramenta…" autocomplete="off"></label>`;
+  desenhaTools();
+  $('#qTools').oninput = desenhaTools;
+}
+function desenhaTools() {
+  const q = semAcento(($('#qTools') || {}).value || '');
+  const l = TOOLS.filter(t => (catAtual === 'tudo' || t.cat === catAtual) && (!q || semAcento(t.t + ' ' + t.d).includes(q)));
+  $('#tools').innerHTML = l.map(t => `<button class="tool" data-tool="${t.id}">${tiHtml(t.id)}<div><b>${t.t}${t.novo ? '<em>novo</em>' : ''}</b><span>${t.d}</span></div></button>`).join('') || `<p style="color:var(--mu)">Nenhuma ferramenta com esse nome.</p>`;
+}
+$('#filtros').onclick = e => { const b = e.target.closest('[data-cat]'); if (!b) return; catAtual = b.dataset.cat; $$('#filtros [data-cat]').forEach(x => x.classList.toggle('on', x === b)); desenhaTools(); };
+let ferramentaPendente = null;
+$('#tools').onclick = e => {
+  const b = e.target.closest('[data-tool]'); if (!b) return; const t = T(b.dataset.tool);
+  if (t.link) { open(t.link, '_blank', 'noopener'); return; }
+  if (S.pages.length) { mostraWs(); ferramenta(t.id); return; }
+  ferramentaPendente = t.id; $('#file').accept = t.id === 'img2pdf' ? 'image/*,.heic,.heif' : 'application/pdf,.pdf,image/*,.heic,.heif'; $('#file').click();
+};
+function montaLateral() {
+  const chips = [];
+  if (S.saida.compr !== 'nao') chips.push(['compr', 'Comprimir: ' + NIVEIS[S.saida.compr].nome]);
+  if (S.saida.cinza) chips.push(['cinza', 'Preto e branco']);
+  if (S.num) chips.push(['num', 'Numeração']);
+  if (S.wm && S.wm.txt) chips.push(['wm', 'Marca: ' + S.wm.txt.slice(0, 14)]);
+  if (S.meta && (S.meta.titulo || S.meta.autor)) chips.push(['meta', 'Metadados']);
+  const enc = S.pages.some(p => p.src && SRC[p.src].enc), tarjas = S.pages.filter(p => p.ov.some(o => o.t === 'tarja')).length;
+  const grupos = CATS.slice(1).map(([k, n]) => `<h3>${n}</h3>` + TOOLS.filter(t => t.cat === k && !['juntar', 'organizar', 'img2pdf'].includes(t.id)).map(t => `<button class="tl" data-tool="${t.id}">${tiHtml(t.id)}${t.t}</button>`).join('')).join('');
+  $('#side').innerHTML = `<h3>Aplicado ao baixar</h3><div class="saida">${chips.length ? `<div class="ch">${chips.map(([k, t]) => `<span>${esc(t)}<button data-tira="${k}" title="Tirar">${ic('x')}</button></span>`).join('')}</div>` : 'Nada extra por enquanto. Numeração, marca d\'água, compressão e afins se acumulam aqui e são aplicados juntos quando você baixar.'}${tarjas ? `<div class="aviso">${ic('tarjar')}<span>${tarjas} página(s) com tarja: o texto embaixo será apagado.</span></div>` : ''}${enc ? `<div class="aviso">${ic('cadeado')}<span>Há páginas protegidas: elas saem como imagem, sem senha.</span></div>` : ''}</div>${grupos}
+  <h3>Atalhos</h3><div class="atalhos"><kbd>Ctrl</kbd>+<kbd>K</kbd> comandos · <kbd>Ctrl</kbd>+<kbd>Z</kbd> desfaz<br><kbd>R</kbd> gira · <kbd>D</kbd> duplica · <kbd>Del</kbd> apaga<br><kbd>Ctrl</kbd>+clique seleciona várias<br>Duplo clique ou <kbd>Enter</kbd> edita a página<br><kbd>Ctrl</kbd>+<kbd>F</kbd> procura · <kbd>Ctrl</kbd>+<kbd>S</kbd> baixa</div>`;
+}
+$('#side').onclick = e => {
+  const t = e.target.closest('[data-tool]'); if (t) { $('#side').classList.remove('aberta'); return ferramenta(t.dataset.tool); }
+  const x = e.target.closest('[data-tira]'); if (!x) return; marca();
+  ({ compr: () => S.saida.compr = 'nao', cinza: () => S.saida.cinza = false, num: () => S.num = null, wm: () => S.wm = null, meta: () => S.meta = null })[x.dataset.tira](); atualiza();
+};
+
+/* diálogos */
+let dlgFechar = null;
+function abreDlg({ icone, tool, cor, titulo, sub = '', corpo = '' }, acoes, aoCancelar) {
+  const t = tool && T(tool), cab = `<div class="hd"><span class="ti" style="background:${t ? t.c : cor || 'var(--ac)'}">${ic(t ? t.id : icone || 'info')}</span><div><h3>${titulo || t.t}</h3>${sub ? `<p class="sub">${sub}</p>` : ''}</div></div>`;
+  $('#dlgC').innerHTML = cab + corpo; $('#dlgA').innerHTML = '';
+  acoes.forEach(a => { const b = document.createElement('button'); b.className = 'btn' + (a.pri ? ' pri' : ''); b.innerHTML = (a.ic ? ic(a.ic) : '') + esc(a.t); b.onclick = async () => { const r = await a.fn(); if (r !== false) { dlgFechar = null; $('#dlg').close(); } }; $('#dlgA').appendChild(b); });
+  dlgFechar = aoCancelar || null; $('#dlg').showModal();
+}
+$('#dlg').addEventListener('close', () => { if (dlgFechar) { const f = dlgFechar; dlgFechar = null; f(); } });
+const val = id => $('#' + id).value, marcado = n => { const r = document.querySelector(`input[name="${n}"]:checked`); return r && r.value; };
+const alvoTxt = () => sel.size ? `as ${sel.size} páginas selecionadas` : `todas as ${S.pages.length} páginas`;
+
+function ferramenta(id) {
+  if (!S.pages.length) return toast('Abra um arquivo primeiro');
+  const pagIni = () => sel.size ? S.pages.indexOf(alvos()[0]) : 0;
+  const F = {
+    juntar: () => toast('Adicione mais arquivos no "+" e arraste as páginas para pôr em ordem', 5000, 'juntar'),
+    organizar: () => toast('Arraste as páginas para reordenar. Ctrl+clique seleciona várias.', 4500, 'organizar'),
+    img2pdf: () => toast('Pronto! Arraste para ordenar e clique em "Baixar PDF"', 4500, 'img2pdf'),
+    girar: () => abreDlg({ tool: 'girar', sub: `Vale para ${alvoTxt()}.`, corpo: `<div class="ops"><label><input type="radio" name="g" value="90" checked><span><b>Para a direita</b><small>90° no sentido do relógio</small></span></label><label><input type="radio" name="g" value="270"><span><b>Para a esquerda</b><small>90° contra o relógio</small></span></label><label><input type="radio" name="g" value="180"><span><b>De cabeça para baixo</b><small>180°</small></span></label></div>` },
+      [{ t: 'Cancelar', fn: () => { } }, { t: 'Girar', pri: true, fn: () => { marca(); const g = +marcado('g'); (sel.size ? alvos() : S.pages).forEach(p => p.rot = (p.rot + g) % 360); atualiza(); } }]),
+    apagar: () => sel.size ? acao('apagar') : toast('Clique nas páginas que quer apagar (Ctrl+clique para várias) e aperte Delete', 5000, 'apagar'),
+    extrair: () => sel.size ? acao('extrair') : toast('Selecione as páginas que quer tirar e clique em "Baixar" na barra de baixo', 5000, 'extrair'),
+    branco: () => acao('branco'),
+    buscar: () => { $('#procura').focus(); toast('Digite uma palavra: as páginas que têm ela ficam marcadas', 4000, 'buscar'); },
+    word: paraWord, excel: paraExcel, extimg: extraiImagens,
+    proteger: dlgProteger, formulario: dlgFormulario, comparar: dlgComparar, rubricar: rubrica,
+    dividir: dlgDividir, comprimir: dlgComprimir, pdf2img: dlgImagens, texto: extraiTexto, ocr: dlgOCR, numerar: dlgNumerar, marca: dlgMarca, meta: dlgMeta, recortar: dlgRecortar, nup: dlgNup, vazias: achaVazias,
+    cinza: () => { marca(); S.saida.cinza = !S.saida.cinza; atualiza(); toast(S.saida.cinza ? 'O PDF vai sair em preto e branco quando você baixar' : 'Preto e branco desligado', 3500, 'cinza'); },
+    senha: () => { const enc = S.pages.some(p => p.src && SRC[p.src].enc); toast(enc ? 'Pronto: ao baixar, o PDF sai sem senha' : 'Abra o PDF protegido: a senha é pedida uma vez e o arquivo que você baixar daqui sai sem ela', 6000, 'senha'); },
+    assinar: () => { edAbre(pagIni()); setTimeout(() => edAdd('assin'), 80); },
+    escrever: () => { edAbre(pagIni()); setTimeout(() => edAdd('texto'), 80); },
+    tarjar: () => { edAbre(pagIni()); setTimeout(() => { edAdd('tarja'); toast('Arraste e estique a tarja sobre o que quer esconder. Ao baixar, o texto embaixo é apagado de verdade.', 6500, 'tarjar'); }, 80); },
+    scanner: () => open(T('scanner').link, '_blank', 'noopener')
+  };
+  F[id] && F[id]();
+}
+function dlgComprimir() {
+  const tam = [...new Set(S.pages.map(p => p.src).filter(Boolean))].reduce((s, id) => s + SRC[id].bytes.length, 0);
+  abreDlg({ tool: 'comprimir', sub: `Agora os arquivos somam <b>${kb(tam)}</b>. A Papelada recomprime as fotos e escaneamentos de dentro do PDF com o <b>mozjpeg</b> (o compressor do Squoosh, do Google), e <b>o texto continua texto</b>: dá para selecionar, copiar e buscar. Se não compensar, ela mantém o original.`,
+    corpo: `<div class="ops"><label><input type="radio" name="c" value="leve"><span><b>Leve</b><small>150 dpi · quase sem diferença visível</small></span></label><label><input type="radio" name="c" value="media" checked><span><b>Média (recomendada)</b><small>120 dpi · bom para e-mail e WhatsApp</small></span></label><label><input type="radio" name="c" value="forte"><span><b>Forte</b><small>90 dpi · bem pequeno, ainda legível na tela</small></span></label><label><input type="radio" name="c" value="maxima"><span><b>Máxima</b><small>Refaz cada página como imagem de 72 dpi. O menor possível, mas o texto deixa de ser selecionável</small></span></label><label><input type="radio" name="c" value="nao"><span><b>Sem compressão</b><small>O PDF já sai otimizado e sem dados duplicados</small></span></label></div>` },
+    [{ t: 'Só marcar para depois', fn: () => { marca(); S.saida.compr = marcado('c'); atualiza(); } }, { t: 'Comprimir e baixar', pri: true, ic: 'baixar', fn: () => { marca(); S.saida.compr = marcado('c'); atualiza(); setTimeout(baixaPrincipal, 50); } }]);
+  document.querySelector(`input[name=c][value="${S.saida.compr === 'nao' ? 'media' : S.saida.compr}"]`).checked = true;
+}
+function dlgDividir() {
+  const N = S.pages.length;
+  abreDlg({ tool: 'dividir', sub: `${N} páginas. Os arquivos saem juntos num .zip.`, corpo: `<div class="ops"><label><input type="radio" name="dv" value="cada" checked><span><b>Cada página num arquivo</b><small>${N} PDFs</small></span></label>
+  <label><input type="radio" name="dv" value="n"><span><b>A cada <input type="number" id="dvN" value="2" min="1" max="${N}" style="width:70px;display:inline-block;padding:3px 8px"> páginas</b></span></label>
+  <label><input type="radio" name="dv" value="faixas"><span style="flex:1"><b>Por intervalos</b><small>Um arquivo para cada intervalo, ex.: <code>1-3, 4, 5-${N}</code></small><input type="text" id="dvF" placeholder="1-3, 4, 5-${N}" style="margin-top:8px"></span></label>
+  ${sel.size ? `<label><input type="radio" name="dv" value="sel"><span><b>Só as ${sel.size} selecionadas</b><small>num PDF único</small></span></label>` : ''}</div>` },
+    [{ t: 'Cancelar', fn: () => { } }, { t: 'Dividir e baixar', pri: true, ic: 'baixar', fn: () => divide() }]);
+  $('#dvF').onfocus = () => document.querySelector('input[name=dv][value=faixas]').checked = true;
+  $('#dvN').onfocus = () => document.querySelector('input[name=dv][value=n]').checked = true;
+}
+async function divide() {
+  const modo = marcado('dv'), N = S.pages.length, grupos = [];
+  if (modo === 'sel') { baixaPDF(alvos(), nomeBase() + '-selecionadas'); return; }
+  if (modo === 'cada') for (let i = 0; i < N; i++) grupos.push([i]);
+  else if (modo === 'n') { const n = Math.max(1, +val('dvN') || 1); for (let i = 0; i < N; i += n) grupos.push([...Array(Math.min(n, N - i)).keys()].map(k => i + k)); }
+  else {
+    const txt = val('dvF').trim(); if (!txt) { toast('Escreva os intervalos, ex.: 1-3, 4'); return false; }
+    for (const parte of txt.split(/[,;]+/)) { const m = parte.trim().match(/^(\d+)\s*(?:-\s*(\d+))?$/); if (!m) { toast('Não entendi "' + parte.trim() + '"'); return false; } const a = +m[1], b = m[2] ? +m[2] : a; if (a < 1 || b > N || a > b) { toast(`Intervalo inválido: ${parte.trim()} (o PDF tem ${N} páginas)`); return false; } grupos.push([...Array(b - a + 1).keys()].map(k => a - 1 + k)); }
+  }
+  try {
+    const arqs = [];
+    for (let g = 0; g < grupos.length; g++) { const b = await geraFinal(grupos[g].map(i => S.pages[i])); busy('Dividindo…', (g + 1) / grupos.length, `arquivo ${g + 1} de ${grupos.length}`); const a = grupos[g][0] + 1, z = grupos[g][grupos[g].length - 1] + 1; arqs.push({ nome: `${nomeBase()}-${a === z ? 'p' + a : 'p' + a + '-' + z}.pdf`, dados: new Uint8Array(b) }); }
+    busyOff();
+    if (arqs.length === 1) baixa(new Blob([arqs[0].dados], { type: 'application/pdf' }), arqs[0].nome); else baixa(zip(arqs), nomeBase() + '-dividido.zip');
+    toast(`${arqs.length} arquivo(s) gerado(s)`, 3000, 'check');
+  } catch (e) { busyOff(); toast('Erro ao dividir: ' + e.message, 6000); }
+}
+function dlgImagens() {
+  abreDlg({ tool: 'pdf2img', sub: `${alvoTxt()[0].toUpperCase() + alvoTxt().slice(1)}, já com giros, textos e assinaturas.`, corpo: `<div class="row2"><div><label class="f">Formato</label><select id="imF"><option value="jpeg">JPG (arquivo menor)</option><option value="png">PNG (sem perda)</option></select></div><div><label class="f">Qualidade</label><select id="imD"><option value="96">Tela (96 dpi)</option><option value="150" selected>Boa (150 dpi)</option><option value="300">Impressão (300 dpi)</option></select></div></div>` },
+    [{ t: 'Cancelar', fn: () => { } }, { t: 'Converter e baixar', pri: true, ic: 'baixar', fn: () => paraImagens(val('imF'), +val('imD')) }]);
+}
+async function renderFinal(lista, dpi, cb) {
+  const bytes = await geraFinal(lista), doc = await pdfjsLib.getDocument({ data: bytes.slice(), isEvalSupported: false }).promise;
+  for (let i = 0; i < doc.numPages; i++) { const pg = await doc.getPage(i + 1), vp = pg.getViewport({ scale: dpi / 72 }), c = novoCv(vp.width, vp.height), g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); await pg.render({ annotationMode: 1 /* ENABLE: desenha campos de formulário */, canvasContext: g, viewport: vp }).promise; await cb(c, i, doc.numPages); }
+  doc.destroy();
+}
+async function paraImagens(fmt, dpi) {
+  const lista = sel.size ? alvos() : S.pages, ext = fmt === 'png' ? 'png' : 'jpg', arqs = [];
+  try {
+    await renderFinal(lista, dpi, async (c, i, n) => { busy('Convertendo em imagens…', (i + 1) / n, `página ${i + 1} de ${n}`); arqs.push({ nome: `${nomeBase()}-p${String(i + 1).padStart(String(n).length, '0')}.${ext}`, dados: await bytesDe(await blobDe(c, 'image/' + fmt, .9)) }); });
+    busyOff();
+    if (arqs.length === 1) baixa(new Blob([arqs[0].dados]), arqs[0].nome); else baixa(zip(arqs), `${nomeBase()}-imagens.zip`);
+    toast(`${arqs.length} imagem(ns) gerada(s)`, 3000, 'check');
+  } catch (e) { busyOff(); toast('Erro: ' + e.message, 6000); }
+}
+async function extraiTexto() {
+  try {
+    const lista = sel.size ? alvos() : S.pages; let txt = '', vazias = 0;
+    busy('Lendo o texto…'); const bytes = await geraFinal(lista, { saida: { compr: 'nao', cinza: false } }), doc = await pdfjsLib.getDocument({ data: bytes.slice(), isEvalSupported: false }).promise;
+    for (let i = 0; i < doc.numPages; i++) { const tc = await (await doc.getPage(i + 1)).getTextContent(); let t = ''; for (const it of tc.items) t += it.str + (it.hasEOL ? '\n' : ''); t = t.replace(/[ \t]+\n/g, '\n').trim(); if (!t) vazias++; txt += (doc.numPages > 1 ? `\n\n——— Página ${i + 1} ———\n\n` : '') + t; }
+    doc.destroy(); busyOff(); txt = txt.trim();
+    abreDlg({ tool: 'texto', titulo: 'Texto do PDF', sub: `${txt.length.toLocaleString('pt-BR')} caracteres.${vazias ? ` <b>${vazias} página(s) sem texto</b>: provavelmente são escaneadas. Use o <a href="#" id="irOcr">OCR</a> para ler o texto delas.` : ''}`, corpo: `<textarea id="txOut" readonly>${esc(txt)}</textarea>` },
+      [{ t: 'Baixar .txt', ic: 'baixar', fn: () => { baixa(new Blob([txt], { type: 'text/plain;charset=utf-8' }), nomeBase() + '.txt'); return false; } }, { t: 'Copiar tudo', ic: 'copiar', fn: async () => { await navigator.clipboard.writeText(txt).then(() => toast('Texto copiado', 2000, 'check'), () => toast('Não deu para copiar: selecione e use Ctrl+C')); return false; } }, { t: 'Fechar', pri: true, fn: () => { } }]);
+    const ir = $('#irOcr'); if (ir) ir.onclick = e => { e.preventDefault(); $('#dlg').close(); dlgOCR(); };
+  } catch (e) { busyOff(); toast('Erro: ' + e.message, 6000); }
+}
+function dlgOCR() {
+  abreDlg({ tool: 'ocr', sub: 'A leitura (Tesseract) roda no seu navegador e coloca uma camada de texto invisível sobre cada página. O PDF fica com a mesma cara, mas agora dá para buscar (Ctrl+F), selecionar e copiar. Na primeira vez são baixados cerca de 15 MB.',
+    corpo: `<label class="f">Idioma do documento</label><select id="ocL"><option value="por">Português</option><option value="por+eng">Português + inglês</option><option value="eng">Inglês</option><option value="spa">Espanhol</option></select><p class="sub" style="margin-top:12px">Vale para ${alvoTxt()}. Leva alguns segundos por página.</p>` },
+    [{ t: 'Cancelar', fn: () => { } }, { t: 'Ler e baixar', pri: true, ic: 'ocr', fn: () => { ocr(val('ocL')); } }]);
+}
+async function ocr(lang) {
+  const lista = sel.size ? alvos() : S.pages; let worker = null;
+  try {
+    busy('Baixando o leitor de texto…', null, 'só na primeira vez'); await script(LIB.tess);
+    let atual = 0; const total = lista.length;
+    worker = await Tesseract.createWorker(lang, 1, { logger: m => { if (m.status === 'recognizing text') busy('Lendo o texto…', (atual + m.progress) / total, `página ${atual + 1} de ${total}`); else if (/load|initializ/.test(m.status)) busy('Preparando o leitor…', null, 'só na primeira vez demora mais'); } });
+    const { PDFDocument, degrees } = PDFLib;
+    const bytes = await geraFinal(lista), out = await PDFDocument.load(bytes), doc = await pdfjsLib.getDocument({ data: bytes.slice(), isEvalSupported: false }).promise;
+    let texto = '';
+    for (let i = 0; i < doc.numPages; i++) {
+      atual = i; const pg = await doc.getPage(i + 1), R = pg.rotate || 0, vp = pg.getViewport({ scale: 220 / 72 }), c = novoCv(vp.width, vp.height), g = c.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); await pg.render({ annotationMode: 1 /* ENABLE: desenha campos de formulário */, canvasContext: g, viewport: vp }).promise;
+      const { data } = await worker.recognize(c, { pdfTitle: nomeBase(), pdfTextOnly: true }, { text: true, pdf: true });
+      texto += (doc.numPages > 1 ? `\n\n——— Página ${i + 1} ———\n\n` : '') + (data.text || '').trim();
+      if (data.pdf) { const [emb] = await out.embedPdf(new Uint8Array(data.pdf), [0]), [x0, y0, x1, y1] = pg.view, inf = { w: x1 - x0, h: y1 - y0, ox: x0, oy: y0 }, [vw, vh] = dimsView(inf, R), o = ptUser(0, vh, R, inf); out.getPage(i).drawPage(emb, { x: o.x, y: o.y, width: vw, height: vh, rotate: degrees(R) }); }
+    }
+    doc.destroy(); await worker.terminate(); worker = null;
+    busy('Salvando…'); const fim = await out.save({ useObjectStreams: true }); busyOff();
+    baixa(new Blob([fim], { type: 'application/pdf' }), nomeBase() + '-pesquisavel.pdf');
+    texto = texto.trim();
+    abreDlg({ tool: 'ocr', titulo: 'Pronto: PDF pesquisável baixado', sub: `A leitura encontrou ${texto.length.toLocaleString('pt-BR')} caracteres:`, corpo: `<textarea readonly>${esc(texto)}</textarea>` },
+      [{ t: 'Baixar .txt', ic: 'baixar', fn: () => { baixa(new Blob([texto], { type: 'text/plain;charset=utf-8' }), nomeBase() + '.txt'); return false; } }, { t: 'Copiar', ic: 'copiar', fn: async () => { await navigator.clipboard.writeText(texto).catch(() => { }); toast('Texto copiado', 2000, 'check'); return false; } }, { t: 'Fechar', pri: true, fn: () => { } }]);
+  } catch (e) { busyOff(); console.error(e); toast('Erro no OCR: ' + (e.message || e), 7000); if (worker) worker.terminate(); }
+}
+function dlgNumerar() {
+  const n = S.num || { pos: 'bc', fmt: 'nN', inicio: 1, tam: 11, pular1: false, margem: 28, cor: '#111111' };
+  const P = ['tl', 'tc', 'tr', 'bl', 'bc', 'br'], al = { l: 'start', c: 'center', r: 'end' };
+  abreDlg({ tool: 'numerar', sub: 'Aparece nas miniaturas na hora, e você pode mudar ou tirar quando quiser.', corpo: `<div class="row2"><div><label class="f">Posição</label><div class="pos" id="nPos">${P.map(k => `<button type="button" data-p="${k}" class="${n.pos === k ? 'on' : ''}" style="justify-items:${al[k[1]]};align-items:${k[0] === 't' ? 'start' : 'end'};padding:6px 7px"><i></i></button>`).join('')}</div></div>
+  <div><label class="f">Formato</label><select id="nF"><option value="n">1</option><option value="nN">1 de ${S.pages.length}</option><option value="pag">Página 1</option><option value="pagN">Página 1 de ${S.pages.length}</option></select></div></div>
+  <div class="row2"><div><label class="f">Começar do número</label><input type="number" id="nI" value="${n.inicio}" min="0"></div><div><label class="f">Tamanho da letra</label><input type="number" id="nT" value="${n.tam}" min="6" max="40"></div></div>
+  <label class="ck"><input type="checkbox" id="nP" ${n.pular1 ? 'checked' : ''}> Não numerar a primeira página (capa)</label>` },
+    [{ t: S.num ? 'Tirar numeração' : 'Cancelar', fn: () => { if (S.num) { marca(); S.num = null; atualiza(); } } }, { t: 'Aplicar', pri: true, fn: () => { marca(); S.num = { pos: $('#nPos .on').dataset.p, fmt: val('nF'), inicio: +val('nI') || 1, tam: Math.max(6, +val('nT') || 11), pular1: $('#nP').checked, margem: 28, cor: '#111111' }; atualiza(); toast('Numeração aplicada', 2500, 'numerar'); } }]);
+  $('#nF').value = n.fmt; $('#nPos').onclick = e => { const b = e.target.closest('button'); if (b) $$('#nPos button').forEach(x => x.classList.toggle('on', x === b)); };
+}
+function dlgMarca() {
+  const w = S.wm || { txt: 'CONFIDENCIAL', tam: 60, op: .15, ang: 45, cor: '#dc2626', mosaico: false };
+  abreDlg({ tool: 'marca', sub: 'Escrita no PDF de verdade, em todas as páginas.', corpo: `<label class="f">Texto</label><input type="text" id="wT" value="${esc(w.txt)}" maxlength="60">
+  <div class="row2"><div><label class="f">Tamanho</label><input type="range" id="wS" min="16" max="140" value="${w.tam}" style="width:100%;accent-color:var(--ac)"></div><div><label class="f">Intensidade</label><input type="range" id="wO" min="5" max="80" value="${Math.round(w.op * 100)}" style="width:100%;accent-color:var(--ac)"></div></div>
+  <div class="row2"><div><label class="f">Ângulo</label><select id="wA"><option value="45">Diagonal ↗</option><option value="0">Reta</option><option value="-45">Diagonal ↘</option></select></div><div><label class="f">Cor</label><select id="wC"><option value="#dc2626">Vermelho</option><option value="#111111">Preto</option><option value="#6b7280">Cinza</option><option value="#2563eb">Azul</option></select></div></div>
+  <label class="ck"><input type="checkbox" id="wM" ${w.mosaico ? 'checked' : ''}> Repetir em mosaico (bem mais difícil de apagar)</label>` },
+    [{ t: S.wm ? 'Tirar marca' : 'Cancelar', fn: () => { if (S.wm) { marca(); S.wm = null; atualiza(); } } }, { t: 'Aplicar', pri: true, fn: () => { const txt = val('wT').trim(); if (!txt) { toast('Escreva o texto da marca'); return false; } marca(); S.wm = { txt, tam: +val('wS'), op: +val('wO') / 100, ang: +val('wA'), cor: val('wC'), mosaico: $('#wM').checked }; atualiza(); } }]);
+  $('#wA').value = String(w.ang); $('#wC').value = w.cor;
+}
+function dlgMeta() {
+  const m = S.meta || {};
+  abreDlg({ tool: 'meta', sub: 'PDFs guardam informações escondidas: quem criou, com qual programa, quando e o histórico de edição. <b>A Papelada sempre monta um PDF novo, sem nada disso.</b> Se quiser, defina abaixo o que deve aparecer.', corpo: `<label class="f">Título</label><input type="text" id="mT" value="${esc(m.titulo || '')}"><div class="row2"><div><label class="f">Autor</label><input type="text" id="mA" value="${esc(m.autor || '')}" placeholder="(em branco)"></div><div><label class="f">Assunto</label><input type="text" id="mS" value="${esc(m.assunto || '')}"></div></div><label class="f">Palavras-chave (separadas por vírgula)</label><input type="text" id="mK" value="${esc(m.chaves || '')}">` },
+    [{ t: 'Deixar tudo em branco', fn: () => { marca(); S.meta = null; atualiza(); toast('O PDF vai sair sem metadados', 3000, 'meta'); } }, { t: 'Salvar', pri: true, fn: () => { marca(); S.meta = { titulo: val('mT').trim(), autor: val('mA').trim(), assunto: val('mS').trim(), chaves: val('mK').trim() }; atualiza(); } }]);
+}
+
+/* recortar margens */
+function mudaCrop(p, novo) { // mantém textos e assinaturas no mesmo lugar da página
+  const velho = p.crop || { x: 0, y: 0, w: 1, h: 1 }, n = novo || { x: 0, y: 0, w: 1, h: 1 };
+  for (const ov of p.ov) {
+    const a = v2u(ov.box.x, ov.box.y, ov.ang), b = v2u(ov.box.x + ov.box.w, ov.box.y + ov.box.h, ov.ang);
+    const conv = ([X, Y]) => u2v((velho.x + X * velho.w - n.x) / n.w, (velho.y + Y * velho.h - n.y) / n.h, ov.ang);
+    const A = conv(a), B = conv(b); ov.box = { x: Math.min(A[0], B[0]), y: Math.min(A[1], B[1]), w: Math.abs(B[0] - A[0]), h: Math.abs(B[1] - A[1]) };
+  }
+  p.crop = novo || undefined; if (!novo) delete p.crop;
+}
+async function cropAuto(p, margemPt) {
+  if (!p.src) return null;
+  const base = SRC[p.src].info[p.i], c = await renderPg({ src: p.src, i: p.i, ov: [] }, 0, 500), g = c.getContext('2d', { willReadFrequently: true }), d = g.getImageData(0, 0, c.width, c.height).data;
+  let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
+  for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) { const j = (y * c.width + x) * 4; if (d[j] < 235 || d[j + 1] < 235 || d[j + 2] < 235) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+  if (x1 < 0) return null;
+  const mx = margemPt / base.w * c.width, my = margemPt / base.h * c.height;
+  x0 = Math.max(0, x0 - mx); y0 = Math.max(0, y0 - my); x1 = Math.min(c.width, x1 + 1 + mx); y1 = Math.min(c.height, y1 + 1 + my);
+  let cr = { x: x0 / c.width, y: 1 - y1 / c.height, w: (x1 - x0) / c.width, h: (y1 - y0) / c.height };
+  // o que você colocou na página (texto, assinatura) nunca fica de fora do recorte
+  const v = p.crop || { x: 0, y: 0, w: 1, h: 1 };
+  for (const ov of p.ov) {
+    const a = v2u(ov.box.x, ov.box.y, ov.ang), b = v2u(ov.box.x + ov.box.w, ov.box.y + ov.box.h, ov.ang);
+    const X0 = Math.max(0, v.x + Math.min(a[0], b[0]) * v.w), X1 = Math.min(1, v.x + Math.max(a[0], b[0]) * v.w), Y0 = Math.max(0, v.y + Math.min(a[1], b[1]) * v.h), Y1 = Math.min(1, v.y + Math.max(a[1], b[1]) * v.h);
+    const nx = Math.min(cr.x, X0), ny = Math.min(cr.y, Y0); cr = { x: nx, y: ny, w: Math.max(cr.x + cr.w, X1) - nx, h: Math.max(cr.y + cr.h, Y1) - ny };
+  }
+  return cr.w > .995 && cr.h > .995 ? null : cr;
+}
+function dlgRecortar() {
+  abreDlg({ tool: 'recortar', sub: `Vale para ${alvoTxt()}. Os textos e assinaturas que você colocou ficam no mesmo lugar.`, corpo: `<div class="ops">
+  <label><input type="radio" name="cr" value="auto" checked><span style="flex:1"><b>Automático</b><small>Corta o branco em volta do conteúdo de cada página, deixando uma folga de <input type="number" id="crM" value="5" min="0" max="40" style="width:64px;display:inline-block;padding:2px 6px"> mm</small></span></label>
+  <label><input type="radio" name="cr" value="fixo"><span><b>Medida fixa</b><small>Corta <input type="number" id="crF" value="10" min="1" max="100" style="width:64px;display:inline-block;padding:2px 6px"> mm de cada lado</small></span></label>
+  <label><input type="radio" name="cr" value="tira"><span><b>Desfazer recorte</b><small>Volta as páginas ao tamanho original</small></span></label></div>` },
+    [{ t: 'Cancelar', fn: () => { } }, { t: 'Recortar', pri: true, ic: 'recortar', fn: async () => {
+      const modo = marcado('cr'), lista = sel.size ? alvos() : S.pages, mm = 72 / 25.4; marca(); let n = 0;
+      try {
+        for (let k = 0; k < lista.length; k++) {
+          const p = lista[k]; busy('Recortando…', k / lista.length, `página ${k + 1} de ${lista.length}`); await espera();
+          if (modo === 'tira') { if (p.crop) { mudaCrop(p, null); n++; } continue; }
+          if (!p.src) continue;
+          const base = SRC[p.src].info[p.i];
+          let cr = modo === 'auto' ? await cropAuto(p, (+val('crM') || 0) * mm) : (() => { const f = (+val('crF') || 0) * mm, fx = f / base.w, fy = f / base.h; return fx < .45 && fy < .45 ? { x: fx, y: fy, w: 1 - 2 * fx, h: 1 - 2 * fy } : null; })();
+          if (cr) { mudaCrop(p, cr); n++; }
+        }
+      } finally { busyOff(); }
+      atualiza(); toast(n ? `${n} página(s) recortada(s)` : 'Nenhuma página precisou de recorte', 3000, 'recortar');
+    } }]);
+  $('#crM').onfocus = () => document.querySelector('input[name=cr][value=auto]').checked = true;
+  $('#crF').onfocus = () => document.querySelector('input[name=cr][value=fixo]').checked = true;
+}
+
+/* páginas em branco */
+async function achaVazias() {
+  const vazias = [];
+  try {
+    for (let k = 0; k < S.pages.length; k++) {
+      const p = S.pages[k]; busy('Procurando páginas em branco…', k / S.pages.length, `página ${k + 1} de ${S.pages.length}`);
+      if (p.ov.length) continue;
+      const c = await baseThumb(p), d = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, c.width, c.height).data;
+      let tinta = 0; const m = Math.round(c.width * .03); // ignora uma faixa na borda (sombra de scanner)
+      for (let y = m; y < c.height - m; y++) for (let x = m; x < c.width - m; x++) { const j = (y * c.width + x) * 4; if (d[j] * .3 + d[j + 1] * .59 + d[j + 2] * .11 < 200) tinta++; }
+      if (tinta / ((c.width - 2 * m) * (c.height - 2 * m)) < .0012) vazias.push(p);
+    }
+  } finally { busyOff(); }
+  if (!vazias.length) return toast('Nenhuma página em branco encontrada', 3000, 'check');
+  const urls = await Promise.all(vazias.map(async p => (await baseThumb(p)).toDataURL('image/jpeg', .6)));
+  abreDlg({ tool: 'vazias', titulo: `${vazias.length} página(s) em branco`, sub: 'Confira antes: páginas quase vazias (como uma assinatura bem fraquinha) podem aparecer aqui.', corpo: `<div class="lista">${vazias.map((p, i) => `<div><img src="${urls[i]}" alt=""><br>página ${S.pages.indexOf(p) + 1}</div>`).join('')}</div>` },
+    [{ t: 'Só selecionar', fn: () => { sel = new Set(vazias.map(p => p.id)); atualiza(); } }, { t: `Apagar ${vazias.length}`, pri: true, ic: 'apagar', fn: () => { marca(); const ids = new Set(vazias.map(p => p.id)); S.pages = S.pages.filter(p => !ids.has(p.id)); sel.clear(); atualiza(); toast(`${ids.size} página(s) em branco apagada(s). Ctrl+Z desfaz.`, 3500, 'apagar'); } }]);
+}
+
+/* ---- leitura do layout do texto (para Word e Excel) ---- */
+async function linhasDaPagina(pg) {
+  const tc = await pg.getTextContent(), vp = pg.getViewport({ scale: 1 });
+  let negrito = {}; try { await pg.getOperatorList(); for (const it of tc.items) if (it.fontName && negrito[it.fontName] == null) negrito[it.fontName] = pg.commonObjs.has(it.fontName) && /bold|black|heavy|semibold|demi/i.test(pg.commonObjs.get(it.fontName).name || ''); } catch { }
+  const itens = tc.items.filter(it => it.str && it.str.trim()).map(it => { const [a, b, , , e, f] = pdfjsLib.Util.transform(vp.transform, it.transform), size = Math.hypot(a, b) || 10; return { x: e, y: f, x2: e + it.width, size, str: it.str, bold: !!negrito[it.fontName] }; });
+  itens.sort((p, q) => p.y - q.y || p.x - q.x);
+  const linhas = [];
+  for (const it of itens) { const l = linhas.find(l => Math.abs(l.y - it.y) < Math.max(l.size, it.size) * .45); if (l) { l.itens.push(it); l.size = Math.max(l.size, it.size); } else linhas.push({ y: it.y, size: it.size, itens: [it] }); }
+  for (const l of linhas) { l.itens.sort((p, q) => p.x - q.x); l.x = l.itens[0].x; l.x2 = Math.max(...l.itens.map(i => i.x2)); l.bold = l.itens.every(i => i.bold); l.texto = l.itens.reduce((t, i, k) => { const ant = l.itens[k - 1]; return t + (ant && i.x - ant.x2 > i.size * .18 && !/\s$/.test(t) && !/^\s/.test(i.str) ? ' ' : '') + i.str; }, '').replace(/\s+/g, ' ').trim(); }
+  linhas.sort((p, q) => p.y - q.y);
+  return { linhas, w: vp.width, h: vp.height };
+}
+async function docFinalTexto() { const lista = sel.size ? alvos() : S.pages, bytes = await geraFinal(lista, { saida: { compr: 'nao', cinza: false } }); return pdfjsLib.getDocument({ data: bytes.slice(), isEvalSupported: false }).promise; }
+async function paraWord() {
+  try {
+    busy('Preparando o Word…'); await script(LIB.docx); const D = docx, doc = await docFinalTexto(), paginas = [];
+    for (let i = 1; i <= doc.numPages; i++) { busy('Lendo o layout…', i / doc.numPages, `página ${i} de ${doc.numPages}`); paginas.push(await linhasDaPagina(await doc.getPage(i))); }
+    doc.destroy();
+    const tams = paginas.flatMap(p => p.linhas.flatMap(l => l.itens.map(i => Math.round(i.size)))).sort((a, b) => a - b), base = tams[Math.floor(tams.length / 2)] || 11;
+    const filhos = []; let vazias = 0;
+    paginas.forEach((pg, n) => {
+      if (n) filhos.push(new D.Paragraph({ children: [new D.PageBreak()] }));
+      if (!pg.linhas.length) { vazias++; filhos.push(new D.Paragraph({ children: [new D.TextRun({ text: `[Página ${n + 1}: não tem texto, provavelmente é escaneada. Rode o OCR da Papelada antes e converta de novo.]`, italics: true, color: '888888' })] })); return; }
+      let par = null; const fecha = () => { if (!par) return; const t = par.texto.replace(/\s+/g, ' ').trim(), r = par.size / base;
+        const heading = r >= 1.55 ? D.HeadingLevel.HEADING_1 : r >= 1.25 ? D.HeadingLevel.HEADING_2 : undefined;
+        filhos.push(new D.Paragraph({ heading, alignment: par.centro ? D.AlignmentType.CENTER : undefined, spacing: { after: 120 }, children: [new D.TextRun({ text: t, bold: par.bold || undefined, size: Math.round(par.size * 2), font: 'Calibri', color: heading ? '1F1F1F' : undefined })] })); par = null; };
+      pg.linhas.forEach((l, k) => {
+        const ant = pg.linhas[k - 1], centro = Math.abs((l.x + l.x2) / 2 - pg.w / 2) < pg.w * .04 && l.x2 - l.x < pg.w * .6;
+        const novo = !par || !ant || l.y - ant.y > Math.max(l.size, ant.size) * 1.65 || Math.abs(l.size - par.size) > par.size * .12 || l.bold !== par.bold || centro !== par.centro || l.x > ant.x + l.size * 1.5 || (ant.x2 < pg.w * .62 && /[.:;!?]$/.test(ant.texto));
+        if (novo) { fecha(); par = { texto: l.texto, size: l.size, bold: l.bold, centro }; }
+        else par.texto = /[a-zà-ú]-$/i.test(par.texto) && /^[a-zà-ú]/.test(l.texto) ? par.texto.slice(0, -1) + l.texto : par.texto + ' ' + l.texto;
+      });
+      fecha();
+    });
+    const arq = new D.Document({ creator: 'Papelada', styles: { default: { document: { run: { font: 'Calibri' } } } }, sections: [{ children: filhos }] });
+    const blob = await D.Packer.toBlob(arq); busyOff();
+    baixa(blob, nomeBase() + '.docx');
+    toast(vazias ? `Word baixado. ${vazias} página(s) sem texto: use o OCR nelas primeiro.` : 'Word baixado: dá para editar no Word, no Google Docs ou no LibreOffice', 5500, 'check');
+  } catch (e) { busyOff(); console.error(e); toast('Erro ao converter para Word: ' + e.message, 7000); }
+}
+const numeroBR = s => { const t = s.replace(/\s/g, ''); if (!/^-?(R\$)?-?\d{1,3}(\.\d{3})*(,\d+)?%?$|^-?(R\$)?-?\d+(,\d+)?%?$/.test(t)) return null; const n = Number(t.replace(/R\$|%/g, '').replace(/\./g, '').replace(',', '.')); return isFinite(n) ? (t.endsWith('%') ? n / 100 : n) : null; };
+async function paraExcel() {
+  try {
+    busy('Preparando o Excel…'); await script(LIB.xlsx); const doc = await docFinalTexto(), wb = XLSX.utils.book_new(); let celulas = 0;
+    for (let i = 1; i <= doc.numPages; i++) {
+      busy('Procurando tabelas…', i / doc.numPages, `página ${i} de ${doc.numPages}`);
+      const { linhas } = await linhasDaPagina(await doc.getPage(i));
+      // cada linha vira células onde houver um espaço grande entre os textos
+      const cel = linhas.map(l => { const r = []; for (const it of l.itens) { const u = r[r.length - 1]; if (u && it.x - u.x2 < it.size * 1.1) { u.t += (it.x - u.x2 > it.size * .18 ? ' ' : '') + it.str; u.x2 = it.x2; } else r.push({ x: it.x, x2: it.x2, t: it.str }); } return r; });
+      // colunas: posições de início que se repetem nas linhas com várias células
+      const xs = cel.filter(r => r.length > 1).flatMap(r => r.map(c => c.x)).sort((a, b) => a - b), cols = [];
+      for (const x of xs) { const u = cols[cols.length - 1]; if (u && x - u.x < 14) { u.n++; u.x = (u.x * (u.n - 1) + x) / u.n; } else cols.push({ x, n: 1 }); }
+      const ancoras = cols.filter(c => c.n >= 2).map(c => c.x); if (!ancoras.length) ancoras.push(0);
+      const aoa = cel.map(r => { const linha = []; for (const c of r) { let k = 0; ancoras.forEach((a, j) => { if (a <= c.x + 8) k = j; }); while (linha[k] != null && k < ancoras.length + 20) k++; const t = c.t.trim(), n = numeroBR(t); linha[k] = n == null ? t : { t: 'n', v: n, z: /%$/.test(t) ? '0.##%' : /R\$/.test(t) ? '"R$" #,##0.00' : /,\d/.test(t) ? '#,##0.00' : 'General' }; celulas++; } return Array.from(linha, v => v ?? ''); });
+      const ws = XLSX.utils.aoa_to_sheet(aoa.length ? aoa : [['(página sem texto: rode o OCR antes)']]);
+      ws['!cols'] = Array.from({ length: Math.max(1, ...aoa.map(r => r.length)) }, (_, j) => ({ wch: Math.min(60, Math.max(8, ...aoa.map(r => String(r[j] ?? '').length + 2))) }));
+      XLSX.utils.book_append_sheet(wb, ws, `Página ${i}`);
+    }
+    doc.destroy();
+    const out = XLSX.write(wb, { bookType: 'xlsx', type: 'array' }); busyOff();
+    baixa(new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), nomeBase() + '.xlsx');
+    toast(`Planilha baixada: uma aba por página, ${celulas} células. Valores como "R$ 1.250,00" já viram número.`, 5500, 'check');
+  } catch (e) { busyOff(); console.error(e); toast('Erro ao converter para Excel: ' + e.message, 7000); }
+}
+
+/* proteger com senha */
+function forcaSenha(s) { let p = 0; if (s.length >= 6) p++; if (s.length >= 10) p++; if (/[a-z]/.test(s) && /[A-Z]/.test(s)) p++; if (/\d/.test(s)) p++; if (/[^\w]/.test(s)) p++; return Math.min(4, p); }
+function dlgProteger() {
+  abreDlg({ tool: 'proteger', sub: 'O PDF que você baixar só abre com a senha. Ela é usada aqui no navegador e não fica guardada em lugar nenhum: <b>não esqueça dela</b>.', corpo: `<label class="f">Senha para abrir</label><input type="password" id="pSen" autocomplete="new-password"><div class="forca"><i id="pFor"></i></div><small id="pForT" style="color:var(--mu)"></small>
+  <label class="f">Repita a senha</label><input type="password" id="pSen2" autocomplete="new-password">
+  <label class="ck"><input type="checkbox" id="pImp" checked> Permitir imprimir</label><label class="ck"><input type="checkbox" id="pCop" checked> Permitir copiar o texto</label>` },
+    [{ t: 'Cancelar', fn: () => { } }, { t: 'Proteger e baixar', pri: true, ic: 'proteger', fn: () => {
+      const a = val('pSen'), b = val('pSen2');
+      if (a.length < 4) { toast('Use pelo menos 4 caracteres'); return false; }
+      if (a !== b) { toast('As duas senhas estão diferentes'); return false; }
+      protege(a, $('#pImp').checked, $('#pCop').checked);
+    } }]);
+  $('#pSen').oninput = e => { const f = forcaSenha(e.target.value), c = ['#e5484d', '#e5484d', '#d97706', '#65a30d', '#0e9f6e'][f]; $('#pFor').style.cssText = `width:${(f + 1) * 20}%;background:${c}`; $('#pForT').textContent = e.target.value ? ['Muito fraca', 'Fraca', 'Razoável', 'Boa', 'Forte'][f] : ''; };
+}
+async function protege(senha, imprimir, copiar) {
+  try {
+    busy('Preparando a proteção…'); await script(LIB.cripto);
+    const bytes = await geraFinal(S.pages); busy('Trancando o PDF…');
+    const dono = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join('');
+    const out = await PDFEncryptLite.encryptPDF(new Uint8Array(bytes), senha, { ownerPassword: dono, allowPrinting: imprimir, allowHighQualityPrint: imprimir, allowCopying: copiar, allowExtraction: true, allowModifying: false, allowAssembly: false, allowAnnotating: false, allowFillingForms: true });
+    busyOff(); baixa(new Blob([out], { type: 'application/pdf' }), nomeBase() + '-protegido.pdf');
+    toast('PDF protegido baixado. Guarde bem a senha!', 5000, 'proteger');
+    return out;
+  } catch (e) { busyOff(); console.error(e); toast(e && e.code === 'UNSUPPORTED_PASSWORD_CHARACTER' ? 'A senha tem um caractere que o PDF não aceita (como emoji). Use letras, números e símbolos comuns.' : 'Erro ao proteger: ' + e.message, 7000); }
+}
+
+/* preencher formulário */
+function camposDe(s) {
+  const L = PDFLib, out = [];
+  try { for (const f of s.lib.getForm().getFields()) {
+    const nome = f.getName(), rot = nome.split('.').pop().replace(/[_]+/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').trim().toLowerCase().replace(/^./, c => c.toUpperCase()) || nome;
+    if (f instanceof L.PDFTextField) out.push({ nome, rot, tipo: 'texto', v: f.getText() || '', multi: f.isMultiline() });
+    else if (f instanceof L.PDFCheckBox) out.push({ nome, rot, tipo: 'caixa', v: f.isChecked() });
+    else if (f instanceof L.PDFDropdown || f instanceof L.PDFOptionList) out.push({ nome, rot, tipo: 'lista', v: (f.getSelected() || [])[0] || '', ops: f.getOptions() });
+    else if (f instanceof L.PDFRadioGroup) out.push({ nome, rot, tipo: 'radio', v: f.getSelected() || '', ops: f.getOptions() });
+  } } catch (e) { console.warn(e); }
+  return out;
+}
+function dlgFormulario() {
+  const fontes = [...new Set(S.pages.map(p => p.src).filter(Boolean))].map(id => SRC[id]).filter(s => s.lib).map(s => ({ s, campos: camposDe(s) })).filter(x => x.campos.length);
+  if (!fontes.length) return toast('Este PDF não tem campos de formulário. Para escrever em qualquer lugar, use "Escrever no PDF".', 6000, 'formulario');
+  const total = fontes.reduce((n, x) => n + x.campos.length, 0);
+  const corpo = `<div class="campos">${fontes.map((x, si) => `${fontes.length > 1 ? `<label class="f" style="color:var(--ac)">${esc(x.s.nome)}</label>` : ''}${x.campos.map((c, ci) => {
+    const id = `fc${si}_${ci}`;
+    if (c.tipo === 'caixa') return `<label class="ck"><input type="checkbox" id="${id}" ${c.v ? 'checked' : ''}> ${esc(c.rot)}</label>`;
+    if (c.tipo === 'lista' || c.tipo === 'radio') return `<label class="f" for="${id}">${esc(c.rot)}</label><select id="${id}"><option value=""></option>${c.ops.map(o => `<option ${o === c.v ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+    return `<label class="f" for="${id}">${esc(c.rot)}</label>${c.multi ? `<textarea id="${id}" style="min-height:80px;font:inherit">${esc(c.v)}</textarea>` : `<input type="text" id="${id}" value="${esc(c.v)}">`}`;
+  }).join('')}`).join('')}</div>`;
+  abreDlg({ tool: 'formulario', sub: `${total} campo(s) encontrado(s). Ao aplicar, as respostas são gravadas no PDF e travadas, para ninguém mudar depois.`, corpo },
+    [{ t: 'Cancelar', fn: () => { } }, { t: 'Preencher', pri: true, ic: 'check', fn: () => { const vals = fontes.map((x, si) => x.campos.map((c, ci) => { const el = $(`#fc${si}_${ci}`); return c.tipo === 'caixa' ? el.checked : el.value; })); preenche(fontes, vals); } }]);
+}
+async function preenche(fontes, vals) {
+  try {
+    busy('Preenchendo…'); marca();
+    for (let k = 0; k < fontes.length; k++) {
+      const { s, campos } = fontes[k], doc = await PDFLib.PDFDocument.load(s.bytes), form = doc.getForm();
+      campos.forEach((c, i) => { const v = vals[k][i]; try {
+        if (c.tipo === 'texto') form.getTextField(c.nome).setText(limpa(v));
+        else if (c.tipo === 'caixa') v ? form.getCheckBox(c.nome).check() : form.getCheckBox(c.nome).uncheck();
+        else if (c.tipo === 'radio') { if (v) form.getRadioGroup(c.nome).select(v); }
+        else if (v) { const f = form.getField(c.nome); f.select(v); }
+      } catch (e) { console.warn(c.nome, e); } });
+      try { form.updateFieldAppearances(await doc.embedFont(PDFLib.StandardFonts.Helvetica)); } catch (e) { console.warn(e); }
+      form.flatten();
+      const bytes = await doc.save(), id = 's' + (++seq), novo = await carregaSrc(id, s.nome, bytes, s.cor);
+      DB.put('src:' + id, { nome: s.nome, bytes, cor: s.cor }).catch(() => { });
+      S.pages.forEach(p => { if (p.src === s.id) p.src = novo.id; });
+    }
+    busyOff(); atualiza(); toast('Formulário preenchido. Ctrl+Z desfaz.', 3500, 'check');
+  } catch (e) { busyOff(); console.error(e); toast('Erro ao preencher: ' + e.message, 7000); }
+}
+
+/* comparar duas versões */
+async function textoPaginas(pdf) {
+  const r = [];
+  for (let i = 1; i <= pdf.numPages; i++) { const tc = await (await pdf.getPage(i)).getTextContent(); let t = ''; for (const it of tc.items) t += it.str + (it.hasEOL ? '\n' : ' '); r.push(t.replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').trim()); }
+  return r;
+}
+function dlgComparar() {
+  abreDlg({ tool: 'comparar', sub: 'Escolha a outra versão do documento (a antiga ou a nova). A Papelada compara o texto das duas, palavra por palavra, e mostra o que entrou e o que saiu.', corpo: `<input type="file" id="cmpF" accept="application/pdf,.pdf" hidden><button class="btn big" id="cmpB" style="width:100%;margin-top:6px">${ic('arquivo')}Escolher a outra versão</button>` },
+    [{ t: 'Fechar', fn: () => { } }]);
+  $('#cmpB').onclick = () => $('#cmpF').click();
+  $('#cmpF').onchange = e => { const f = e.target.files[0]; if (f) { dlgFechar = null; $('#dlg').close(); compara(f); } };
+}
+async function compara(f) {
+  try {
+    busy('Comparando…'); await script(LIB.diff);
+    const outro = await pdfjsLib.getDocument({ data: await bytesDe(f), isEvalSupported: false }).promise, tb = await textoPaginas(outro); outro.destroy();
+    const ta = [];
+    for (const p of S.pages) { if (!p.src) continue; const s = SRC[p.src]; s.bruto ||= {}; if (s.bruto[p.i] == null) s.bruto[p.i] = (await textoPaginas({ numPages: 1, getPage: () => s.pdf.getPage(p.i + 1) }))[0]; ta.push(s.bruto[p.i]); }
+    const A = ta.join('\n\n'), B = tb.join('\n\n');
+    if (!A.trim() && !B.trim()) { busyOff(); return toast('Os dois PDFs não têm texto (são escaneados?). Rode o OCR neles antes.', 6000); }
+    const partes = Diff.diffWordsWithSpace(A, B); busyOff();
+    let mais = 0, menos = 0, html = '';
+    for (const p of partes) {
+      const n = (p.value.match(/\S+/g) || []).length;
+      if (p.added) { mais += n; html += `<ins>${esc(p.value)}</ins>`; }
+      else if (p.removed) { menos += n; html += `<del>${esc(p.value)}</del>`; }
+      else if (p.value.length > 320) html += `${esc(p.value.slice(0, 140))}<span class="cx"> […] </span>${esc(p.value.slice(-140))}`;
+      else html += esc(p.value);
+    }
+    const igual = !mais && !menos;
+    abreDlg({ tool: 'comparar', titulo: igual ? 'O texto é idêntico' : 'O que mudou', sub: `Comparando <b>${esc($('#nome').value)}.pdf</b> (aberto aqui) com <b>${esc(f.name)}</b>.`, corpo: `<div class="resumo"><span style="background:#0e9f6e1f;color:var(--ok)">+${mais} palavra(s) em ${esc(f.name)}</span><span style="background:#e5484d1a;color:var(--bad)">−${menos} palavra(s) que só tem aqui</span></div><div class="diff">${igual ? 'Nenhuma diferença no texto. (Imagens e formatação não entram na comparação.)' : html}</div>` },
+      [{ t: 'Fechar', pri: true, fn: () => { } }]);
+  } catch (e) { busyOff(); console.error(e); toast('Erro ao comparar: ' + e.message, 6000); }
+}
+
+/* rubricar todas as páginas */
+async function rubrica() {
+  const sig = await pedeAssinatura(); if (!sig) return;
+  const im = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = sig; });
+  const lista = sel.size ? alvos() : S.pages; marca();
+  for (const p of lista) {
+    const R = rotTotal(p), [vw, vh] = dimsView(infoDe(p), R), w = Math.min(80, vw * .16), h = w * im.naturalHeight / im.naturalWidth, m = 22;
+    p.ov = p.ov.filter(o => !o.rubrica);
+    p.ov.push({ t: 'img', src: sig, assin: true, rubrica: true, ang: R, box: { x: (vw - w - m) / vw, y: (vh - h - m) / vh, w: w / vw, h: h / vh } });
+  }
+  atualiza(); toast(`Rubrica colocada em ${lista.length} página(s). Para mudar a posição numa página, abra o editor dela.`, 5000, 'rubricar');
+}
+
+/* várias páginas por folha */
+function dlgNup() {
+  abreDlg({ tool: 'nup', sub: 'Gera um PDF para imprimir com várias páginas em cada folha A4, já com tudo o que você fez (giros, assinaturas, numeração).', corpo: `<div class="ops">
+  <label><input type="radio" name="nu" value="2" checked><span><b>2 por folha</b><small>lado a lado, folha deitada</small></span></label>
+  <label><input type="radio" name="nu" value="4"><span><b>4 por folha</b><small>2 × 2, folha em pé</small></span></label>
+  <label><input type="radio" name="nu" value="6"><span><b>6 por folha</b><small>2 × 3, folha em pé</small></span></label></div>
+  <label class="ck"><input type="checkbox" id="nuB" checked> Contorno fino em volta de cada página</label>` },
+    [{ t: 'Cancelar', fn: () => { } }, { t: 'Gerar e baixar', pri: true, ic: 'baixar', fn: () => { nup(+marcado('nu'), $('#nuB').checked); } }]);
+}
+async function nup(n, borda) {
+  try {
+    const { PDFDocument, degrees, rgb } = PDFLib, lista = sel.size ? alvos() : S.pages;
+    busy('Montando as folhas…'); const bytes = await geraFinal(lista), src = await PDFDocument.load(bytes), out = await PDFDocument.create();
+    const emb = []; // caixa explícita: páginas recortadas não começam no (0,0)
+    for (const sp of src.getPages()) { const b = sp.getMediaBox(); emb.push(await out.embedPage(sp, { left: b.x, bottom: b.y, right: b.x + b.width, top: b.y + b.height })); }
+    const [cols, rows, W, H] = n === 2 ? [2, 1, A4.h, A4.w] : n === 4 ? [2, 2, A4.w, A4.h] : [2, 3, A4.w, A4.h], m = 18, gap = 12;
+    const cw = (W - 2 * m - gap * (cols - 1)) / cols, ch = (H - 2 * m - gap * (rows - 1)) / rows;
+    let folha = null;
+    for (let i = 0; i < emb.length; i++) {
+      if (i % n === 0) folha = out.addPage([W, H]);
+      const sp = src.getPage(i), R = ((sp.getRotation().angle % 360) + 360) % 360, { width: w, height: h } = sp.getMediaBox(), [vw, vh] = R % 180 ? [h, w] : [w, h];
+      const s = Math.min(cw / vw, ch / vh), col = i % n % cols, row = Math.floor(i % n / cols);
+      const bx = m + col * (cw + gap) + (cw - vw * s) / 2, by = H - m - row * (ch + gap) - ch + (ch - vh * s) / 2;
+      const o = { 0: [bx, by], 90: [bx, by + w * s], 180: [bx + w * s, by + h * s], 270: [bx + h * s, by] }[R];
+      folha.drawPage(emb[i], { x: o[0], y: o[1], width: w * s, height: h * s, rotate: degrees(-R) });
+      if (borda) folha.drawRectangle({ x: bx, y: by, width: vw * s, height: vh * s, borderColor: rgb(.75, .75, .78), borderWidth: .6 });
+    }
+    aplicaMeta(out); const fim = await out.save({ useObjectStreams: true }); busyOff();
+    baixa(new Blob([fim], { type: 'application/pdf' }), `${nomeBase()}-${n}-por-folha.pdf`);
+    toast(`${Math.ceil(emb.length / n)} folha(s) em vez de ${emb.length}`, 4000, 'check');
+  } catch (e) { busyOff(); console.error(e); toast('Erro: ' + e.message, 6000); }
+}
+
+/* =====================================================================
+   Assinatura
+   ===================================================================== */
+const sigsSalvas = () => { try { return JSON.parse(localStorage.getItem('papelada.assinaturas') || '[]'); } catch { return []; } };
+function pedeAssinatura() {
+  return new Promise(res => {
+    const salvas = sigsSalvas();
+    abreDlg({ tool: 'assinar', titulo: 'Sua assinatura', sub: salvas.length ? 'Toque numa assinatura salva ou desenhe uma nova.' : 'Desenhe com o mouse, com a caneta ou com o dedo. Ela fica guardada só neste navegador.',
+      corpo: `${salvas.length ? `<div class="sigs" id="sigs">${salvas.map((s, i) => `<div data-i="${i}"><img src="${s}" alt="Assinatura salva"><button data-x="${i}" title="Esquecer esta">${ic('x')}</button></div>`).join('')}</div>` : ''}<canvas id="sigCv"></canvas><div style="display:flex;gap:8px;align-items:center;margin-top:10px"><button type="button" class="btn sm" data-cor="#111827"><span style="width:10px;height:10px;border-radius:50%;background:#111827"></span>Preta</button><button type="button" class="btn sm" data-cor="#1d4ed8"><span style="width:10px;height:10px;border-radius:50%;background:#1d4ed8"></span>Azul</button><span class="sp"></span><button type="button" class="btn sm ghost" id="sigLimpa">Limpar</button></div>` },
+      [{ t: 'Cancelar', fn: () => res(null) }, { t: 'Usar assinatura', pri: true, fn: () => { const d = sigRecorta(); if (!d) { toast('Desenhe a assinatura primeiro'); return false; } try { localStorage.setItem('papelada.assinaturas', JSON.stringify([d, ...sigsSalvas().filter(x => x !== d)].slice(0, 6))); } catch { } res(d); } }], () => res(null));
+    const cv = $('#sigCv'), dpr = Math.min(2, devicePixelRatio || 1); cv.width = cv.clientWidth * dpr; cv.height = cv.clientHeight * dpr;
+    const g = cv.getContext('2d'); g.scale(dpr, dpr); g.lineCap = g.lineJoin = 'round'; g.strokeStyle = '#111827'; let pts = null, usou = false;
+    cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); pts = [[e.offsetX, e.offsetY]]; usou = true; g.beginPath(); g.arc(e.offsetX, e.offsetY, 1.2, 0, 7); g.fillStyle = g.strokeStyle; g.fill(); };
+    cv.onpointermove = e => { if (!pts) return; const p = [e.offsetX, e.offsetY], a = pts[pts.length - 1], d = Math.hypot(p[0] - a[0], p[1] - a[1]); if (d < 1.5) return; g.lineWidth = Math.max(1.5, 3.4 - d * .07) * (e.pressure && e.pointerType === 'pen' ? .5 + e.pressure : 1); g.beginPath(); if (pts.length > 1) { const b = pts[pts.length - 2]; g.moveTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); g.quadraticCurveTo(a[0], a[1], (a[0] + p[0]) / 2, (a[1] + p[1]) / 2); } else { g.moveTo(a[0], a[1]); g.lineTo(p[0], p[1]); } g.stroke(); pts.push(p); };
+    cv.onpointerup = () => pts = null;
+    $('#sigLimpa').onclick = () => { g.clearRect(0, 0, cv.width, cv.height); usou = false; };
+    $$('[data-cor]').forEach(b => b.onclick = () => g.strokeStyle = b.dataset.cor);
+    window.sigRecorta = () => { if (!usou) return null; const d = g.getImageData(0, 0, cv.width, cv.height).data; let x0 = cv.width, y0 = cv.height, x1 = -1, y1 = -1; for (let y = 0; y < cv.height; y++) for (let x = 0; x < cv.width; x++) if (d[(y * cv.width + x) * 4 + 3] > 10) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } if (x1 < 0) return null; const m = 6, o = novoCv(x1 - x0 + m * 2, y1 - y0 + m * 2); o.getContext('2d').drawImage(cv, x0 - m, y0 - m, o.width, o.height, 0, 0, o.width, o.height); return o.toDataURL('image/png'); };
+    const box = $('#sigs');
+    if (box) box.onclick = e => { const x = e.target.closest('[data-x]'); if (x) { e.stopPropagation(); const l = sigsSalvas(); l.splice(+x.dataset.x, 1); localStorage.setItem('papelada.assinaturas', JSON.stringify(l)); x.parentElement.remove(); return; } const d = e.target.closest('[data-i]'); if (d) { dlgFechar = null; $('#dlg').close(); res(sigsSalvas()[+d.dataset.i]); } };
+  });
+}
+
+/* =====================================================================
+   Editor de página
+   ===================================================================== */
+const E = { idx: 0, p: null, R: 0, k: 1, zoom: 1, Wpx: 0, Hpx: 0, sel: null, drag: null };
+const ADDS = [['texto', 'escrever', 'Texto'], ['assin', 'assinar', 'Assinatura'], ['img', 'imagem', 'Imagem'], ['destaque', 'marcatexto', 'Marca-texto'], ['branco', 'corretivo', 'Corretivo'], ['tarja', 'tarjar', 'Tarja preta']];
+$('#edAdds').innerHTML = ADDS.map(([k, i, t]) => `<button class="btn sm" data-add="${k}" title="${t}">${ic(i)}<span class="esconde">${t}</span></button>`).join('');
+async function edAbre(idx) {
+  if (idx < 0 || idx >= S.pages.length) return;
+  $('#ed').hidden = false; document.body.style.overflow = 'hidden'; montaSelbar();
+  E.idx = idx; E.p = S.pages[idx]; E.R = rotTotal(E.p); E.sel = null;
+  $('#edTit').textContent = `Página ${idx + 1} de ${S.pages.length}`;
+  $('#edAnt').disabled = idx === 0; $('#edProx').disabled = idx === S.pages.length - 1;
+  edLayout(); edMonta(); edProps(); await edDesenhaBase();
+}
+function edFecha() { $('#ed').hidden = true; document.body.style.overflow = ''; atualiza(); }
+function edLayout() {
+  const st = $('#edStage').getBoundingClientRect(), [vw, vh] = dimsView(infoDe(E.p), E.R);
+  E.k = Math.min((st.width - 84) / vw, (st.height - 84) / vh) * E.zoom; E.Wpx = vw * E.k; E.Hpx = vh * E.k;
+  $('#edPage').style.width = E.Wpx + 'px'; $('#edPage').style.height = E.Hpx + 'px';
+}
+let edToken = 0;
+async function edDesenhaBase() {
+  const t = ++edToken, dpr = Math.min(2, devicePixelRatio || 1), p = E.p, c = await renderPg(p, E.R, Math.min(4000, E.Wpx * dpr));
+  if (t !== edToken) return;
+  const cv = $('#edCv'); cv.width = c.width; cv.height = c.height; const g = cv.getContext('2d'); g.drawImage(c, 0, 0);
+  desenhaExtras(g, p, E.idx, S.pages.length, c.width, false);
+}
+function edMedeTexto(ov) {
+  const m = document.createElement('div'); m.style.cssText = `position:absolute;visibility:hidden;white-space:pre;line-height:1.2;font-family:Helvetica,Arial,sans-serif;font-size:${ov.size * E.k}px;font-weight:${ov.bold ? 700 : 400}`;
+  m.textContent = ov.txt || ' '; document.body.appendChild(m); const w = m.offsetWidth + 2, h = m.offsetHeight; m.remove();
+  const [aw, ah] = dimsView(infoDe(E.p), ov.ang); ov.box.w = w / E.k / aw; ov.box.h = h / E.k / ah;
+}
+function edMonta() {
+  const lay = $('#edOv'); lay.innerHTML = '';
+  E.p.ov.forEach((ov, n) => {
+    const b = boxConv(ov.box, ov.ang, E.R), el = document.createElement('div');
+    el.className = 'ov t-' + ov.t + (E.sel === ov ? ' sel' : ''); el.dataset.n = n;
+    el.style.cssText = `left:${b.x * 100}%;top:${b.y * 100}%;width:${b.w * 100}%;height:${b.h * 100}%`;
+    if (ov.t === 'texto' || ov.t === 'img') {
+      const d = E.R - ov.ang, odd = Math.abs(d / 90) % 2 === 1, w = b.w * E.Wpx, h = b.h * E.Hpx, inn = document.createElement(ov.t === 'img' ? 'img' : 'div');
+      inn.className = 'inn'; inn.style.width = (odd ? h : w) + 'px'; inn.style.height = (odd ? w : h) + 'px'; inn.style.transform = `translate(-50%,-50%) rotate(${d}deg)`;
+      if (ov.t === 'img') { inn.src = ov.src; inn.draggable = false; } else { inn.textContent = ov.txt; inn.style.fontSize = ov.size * E.k + 'px'; inn.style.color = ov.cor; inn.style.fontWeight = ov.bold ? 700 : 400; }
+      el.appendChild(inn);
+    }
+    const hd = document.createElement('i'); hd.className = 'hd'; el.appendChild(hd); lay.appendChild(el);
+  });
+}
+function edProps() {
+  const P = $('#edProps'), ov = E.sel;
+  if (!ov) {
+    P.innerHTML = `<h4>Editar a página</h4><div class="dica">${ic('mais')}<span>Use os botões lá em cima para pôr <b>texto</b>, sua <b>assinatura</b>, uma <b>imagem</b> (logotipo, carimbo), <b>marca-texto</b>, <b>corretivo</b> ou <b>tarja preta</b>.</span></div><div class="dica">${ic('organizar')}<span>Arraste para mover. Puxe a bolinha do canto para mudar o tamanho. <b>Delete</b> apaga.</span></div><div class="dica">${ic('tarjar')}<span>A tarja preta é de verdade: ao baixar, a página tarjada é refeita e o texto embaixo deixa de existir.</span></div>${E.p.ov.length ? `<button class="btn sm" id="edLimpaTudo">${ic('apagar')}Tirar tudo desta página</button>` : ''}`;
+    const l = $('#edLimpaTudo'); if (l) l.onclick = () => { marca(); E.p.ov = []; E.sel = null; edMonta(); edProps(); }; return;
+  }
+  const nomes = { texto: 'Texto', img: ov.assin ? 'Assinatura' : 'Imagem', tarja: 'Tarja preta', branco: 'Corretivo', destaque: 'Marca-texto' };
+  let h = `<h4>${nomes[ov.t]}</h4>`;
+  if (ov.t === 'texto') h += `<textarea id="epTxt">${esc(ov.txt)}</textarea><label>Tamanho <input type="range" id="epTam" min="6" max="72" step=".5" value="${ov.size}"><b id="epTamV" style="width:34px;text-align:right">${ov.size}</b></label><div class="cores">${['#111111', '#1d4ed8', '#dc2626', '#047857', '#ffffff'].map(c => `<button data-c="${c}" style="background:${c}" class="${ov.cor === c ? 'on' : ''}" title="${c}"></button>`).join('')}</div><label><input type="checkbox" id="epB" ${ov.bold ? 'checked' : ''}> Negrito</label>`;
+  if (ov.t === 'img') h += `<p>Puxe a bolinha do canto para aumentar ou diminuir. A proporção é mantida.</p>`;
+  if (ov.t === 'tarja') h += `<p>Cubra todo o texto que quer esconder. Ao baixar, esta página é refeita como imagem e o texto embaixo some de verdade, sem dar para copiar.</p>`;
+  if (ov.t === 'branco') h += `<p>Cobre algo com branco, como um corretivo. Diferente da tarja, o texto embaixo continua no arquivo.</p>`;
+  h += `<div style="display:flex;gap:8px;margin-top:16px"><button class="btn sm" id="epDup">${ic('copiar')}Duplicar</button><button class="btn sm" id="epDel" style="color:#ff8a8d">${ic('apagar')}Apagar</button></div>`;
+  P.innerHTML = h;
+  const tx = $('#epTxt');
+  if (tx) {
+    tx.onfocus = () => marca(); tx.oninput = () => { ov.txt = tx.value; edMedeTexto(ov); edMonta(); };
+    $('#epTam').oninput = e => { if (!E.tamM) { marca(); E.tamM = 1; } ov.size = +e.target.value; $('#epTamV').textContent = ov.size; edMedeTexto(ov); edMonta(); }; $('#epTam').onchange = () => E.tamM = 0;
+    $('#epB').onchange = e => { marca(); ov.bold = e.target.checked; edMedeTexto(ov); edMonta(); };
+    P.querySelector('.cores').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; marca(); ov.cor = b.dataset.c; edMonta(); edProps(); };
+  }
+  $('#epDel').onclick = () => { marca(); E.p.ov.splice(E.p.ov.indexOf(ov), 1); E.sel = null; edMonta(); edProps(); };
+  $('#epDup').onclick = () => { marca(); const c = JSON.parse(JSON.stringify(ov)); c.box.x += .03; c.box.y += .03; E.p.ov.push(c); E.sel = c; edMonta(); edProps(); };
+}
+async function edAdd(t) {
+  let extra = {};
+  if (t === 'assin') { const d = await pedeAssinatura(); if (!d) return; extra = { src: d, assin: true }; t = 'img'; }
+  else if (t === 'img') { const f = await new Promise(r => { const i = $('#fileImg'); i.value = ''; i.onchange = () => r(i.files[0]); i.click(); }); if (!f) return; const bmp = await createImageBitmap(f).catch(() => null); if (!bmp) return toast('Não consegui abrir essa imagem'); const k = Math.min(1, 1400 / Math.max(bmp.width, bmp.height)), c = novoCv(bmp.width * k, bmp.height * k); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); extra = { src: /png|webp|gif/.test(f.type) ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', .9) }; }
+  marca();
+  const ov = { t, ang: E.R, box: { x: .3, y: .42, w: .4, h: .04 }, ...extra };
+  if (t === 'texto') { Object.assign(ov, { txt: 'Escreva aqui', size: 14, cor: '#111111', bold: false }); edMedeTexto(ov); ov.box.x = .5 - ov.box.w / 2; }
+  if (t === 'img') { const im = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = ov.src; }); const w = ov.assin ? .32 : .4, h = w * E.Wpx * im.naturalHeight / im.naturalWidth / E.Hpx; ov.box = { x: .5 - w / 2, y: ov.assin ? .72 : .5 - h / 2, w, h }; }
+  if (t === 'destaque') ov.box = { x: .25, y: .45, w: .5, h: .025 };
+  if (t === 'branco') ov.box = { x: .3, y: .45, w: .4, h: .05 };
+  E.p.ov.push(ov); E.sel = ov; edMonta(); edProps();
+  if (t === 'texto') { const tx = $('#epTxt'); tx.focus(); tx.select(); }
+}
+$('#edAdds').onclick = e => { const b = e.target.closest('[data-add]'); if (b) edAdd(b.dataset.add); };
+const lay = $('#edOv');
+lay.addEventListener('pointerdown', e => {
+  const el = e.target.closest('.ov');
+  if (!el) { if (E.sel) { E.sel = null; edMonta(); edProps(); } return; }
+  const ov = E.p.ov[+el.dataset.n], mudou = E.sel !== ov; E.sel = ov;
+  E.drag = { ov, b0: boxConv(ov.box, ov.ang, E.R), res: e.target.classList.contains('hd'), x0: e.clientX, y0: e.clientY, s0: ov.size, marcou: false };
+  lay.setPointerCapture(e.pointerId); e.preventDefault(); edMonta(); if (mudou) edProps();
+});
+lay.addEventListener('pointermove', e => {
+  const D = E.drag; if (!D) return;
+  if (!D.marcou && Math.hypot(e.clientX - D.x0, e.clientY - D.y0) < 3) return;
+  if (!D.marcou) { marca(); D.marcou = true; }
+  const dx = (e.clientX - D.x0) / E.Wpx, dy = (e.clientY - D.y0) / E.Hpx, b = { ...D.b0 }, ov = D.ov;
+  if (!D.res) { b.x = Math.min(1 - b.w * .2, Math.max(-b.w * .8, D.b0.x + dx)); b.y = Math.min(1 - b.h * .2, Math.max(-b.h * .8, D.b0.y + dy)); }
+  else if (ov.t === 'texto' || ov.t === 'img') { const f = Math.max(.15, Math.max((D.b0.w + dx) / D.b0.w, (D.b0.h + dy) / D.b0.h)); b.w = D.b0.w * f; b.h = D.b0.h * f; if (ov.t === 'texto') ov.size = Math.round(D.s0 * f * 2) / 2; }
+  else { b.w = Math.max(.01, D.b0.w + dx); b.h = Math.max(.006, D.b0.h + dy); }
+  ov.box = boxConv(b, E.R, ov.ang); if (ov.t === 'texto') { const x = ov.box.x, y = ov.box.y; edMedeTexto(ov); if (ov.ang === E.R) { ov.box.x = x; ov.box.y = y; } }
+  edMonta();
+});
+lay.addEventListener('pointerup', () => { if (E.drag && E.drag.marcou && E.sel && E.sel.t === 'texto') edProps(); E.drag = null; });
+addEventListener('keydown', e => {
+  if ($('#ed').hidden || $('#dlg').open || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if ((e.key === 'Delete' || e.key === 'Backspace') && E.sel) { marca(); E.p.ov.splice(E.p.ov.indexOf(E.sel), 1); E.sel = null; edMonta(); edProps(); }
+  else if (e.key === 'Escape') { if (E.sel) { E.sel = null; edMonta(); edProps(); } else edFecha(); }
+  else if (e.key === 'ArrowRight' && !E.sel) $('#edProx').click(); else if (e.key === 'ArrowLeft' && !E.sel) $('#edAnt').click();
+  else if (E.sel && /^Arrow/.test(e.key)) { e.preventDefault(); marca(); const st = e.shiftKey ? 10 : 1, b = boxConv(E.sel.box, E.sel.ang, E.R); if (e.key === 'ArrowLeft') b.x -= st / E.Wpx; if (e.key === 'ArrowRight') b.x += st / E.Wpx; if (e.key === 'ArrowUp') b.y -= st / E.Hpx; if (e.key === 'ArrowDown') b.y += st / E.Hpx; E.sel.box = boxConv(b, E.R, E.sel.ang); edMonta(); }
+  else if (e.key === '+' || e.key === '=') $('#edMais').click(); else if (e.key === '-') $('#edMenos').click();
+});
+$('#edFecha').onclick = edFecha;
+$('#edAnt').onclick = () => edAbre(E.idx - 1); $('#edProx').onclick = () => edAbre(E.idx + 1);
+const zoomEd = f => { E.zoom = Math.min(4, Math.max(.5, E.zoom * f)); edLayout(); edMonta(); edDesenhaBase(); };
+$('#edMais').onclick = () => zoomEd(1.25); $('#edMenos').onclick = () => zoomEd(.8);
+addEventListener('resize', () => { if (!$('#ed').hidden) { edLayout(); edMonta(); edDesenhaBase(); } });
+
+/* =====================================================================
+   Paleta de comandos (Ctrl+K)
+   ===================================================================== */
+const ACOES_PAL = [
+  { t: 'Baixar PDF', ic: 'baixar', c: '#5b4fe9', fn: () => baixaPrincipal(), k: 'Ctrl S' },
+  { t: 'Adicionar arquivos', ic: 'mais', c: '#5b4fe9', fn: () => $('#file').click() },
+  { t: 'Selecionar todas as páginas', ic: 'todas', c: '#64748b', fn: () => { sel = new Set(S.pages.map(p => p.id)); atualiza(); }, k: 'Ctrl A' },
+  { t: 'Desfazer', ic: 'undo', c: '#64748b', fn: desfaz, k: 'Ctrl Z' }, { t: 'Refazer', ic: 'redo', c: '#64748b', fn: refazer, k: 'Ctrl Y' },
+  { t: 'Inverter a ordem das páginas', ic: 'inverter', c: '#64748b', fn: () => acao('inverter') },
+  { t: 'Trocar tema claro/escuro', ic: 'lua', c: '#334155', fn: () => trocaTema() },
+  { t: 'Fechar documento e começar outro', ic: 'sair', c: '#e5484d', fn: () => fechaDoc() }
+];
+let palSel = 0, palItens = [];
+function abrePaleta() { $('#pal').hidden = false; $('#palQ').value = ''; palFiltra(); setTimeout(() => $('#palQ').focus(), 10); }
+function palFiltra() {
+  const q = semAcento($('#palQ').value.trim());
+  const todos = [...TOOLS.filter(t => !['juntar', 'organizar', 'img2pdf'].includes(t.id)).map(t => ({ t: t.t, d: t.d, c: t.c, ic: t.id, fn: () => ferramenta(t.id) })), ...ACOES_PAL];
+  palItens = todos.filter(x => !q || semAcento(x.t + ' ' + (x.d || '')).includes(q)); palSel = 0; palDesenha();
+}
+function palDesenha() { $('#palL').innerHTML = palItens.map((x, i) => `<li data-i="${i}" class="${i === palSel ? 'on' : ''}"><span class="ti" style="background:${x.c}">${ic(x.ic)}</span>${esc(x.t)}${x.k ? `<small>${x.k.split(' ').map(k => `<kbd>${k}</kbd>`).join(' ')}</small>` : ''}</li>`).join('') || '<div class="vz">Nada encontrado</div>'; const on = $('#palL .on'); if (on) on.scrollIntoView({ block: 'nearest' }); }
+const palFecha = () => { $('#pal').hidden = true; };
+function palRoda(i) { const x = palItens[i]; if (!x) return; palFecha(); setTimeout(x.fn, 30); }
+$('#palQ').oninput = palFiltra;
+$('#palQ').onkeydown = e => { if (e.key === 'ArrowDown') { e.preventDefault(); palSel = Math.min(palItens.length - 1, palSel + 1); palDesenha(); } else if (e.key === 'ArrowUp') { e.preventDefault(); palSel = Math.max(0, palSel - 1); palDesenha(); } else if (e.key === 'Enter') { e.preventDefault(); palRoda(palSel); } else if (e.key === 'Escape') palFecha(); };
+$('#palL').onclick = e => { const li = e.target.closest('li'); if (li) palRoda(+li.dataset.i); };
+$('#pal').onclick = e => { if (e.target.id === 'pal') palFecha(); };
+$('#bCmd').onclick = abrePaleta;
+
+/* =====================================================================
+   Continuar de onde parou
+   ===================================================================== */
+let salvaT = 0;
+function salvaDepois() { clearTimeout(salvaT); salvaT = setTimeout(salvaAgora, 700); }
+async function salvaAgora() {
+  try {
+    if (!S.pages.length) { await DB.del('estado'); return; }
+    const usados = [...new Set(S.pages.map(p => p.src).filter(Boolean))];
+    await DB.put('estado', { S: foto(), nome: $('#nome').value, srcs: usados.map(id => ({ id, nome: SRC[id].nome, cor: SRC[id].cor })), quando: Date.now(), seq });
+  } catch (e) { console.warn('não deu para salvar a sessão', e); }
+}
+async function montaRecup() {
+  const box = $('#recup'); box.innerHTML = '';
+  if (S.pages.length) { box.innerHTML = `<div class="recup">${ic('arquivo')}<div><b>Você está com ${S.pages.length} página(s) abertas</b><small>${esc($('#nome').value)}.pdf</small></div><button class="btn pri sm" id="rcVolta">Voltar para o documento</button></div>`; $('#rcVolta').onclick = mostraWs; return; }
+  let est = null; try { est = await DB.get('estado'); } catch { }
+  if (!est || !est.srcs || !est.srcs.length) return;
+  const min = Math.round((Date.now() - est.quando) / 60000), q = min < 1 ? 'agora há pouco' : min < 60 ? `há ${min} min` : min < 1440 ? `há ${Math.round(min / 60)} h` : `há ${Math.round(min / 1440)} dia(s)`;
+  const n = JSON.parse(est.S).pages.length;
+  box.innerHTML = `<div class="recup">${ic('historico')}<div><b>Continuar de onde parou?</b><small>${esc(est.nome)}.pdf · ${n} página(s) · ${q} · salvo só neste navegador</small></div><button class="btn sm ghost" id="rcDesc">Descartar</button><button class="btn pri sm" id="rcCont">Continuar</button></div>`;
+  $('#rcDesc').onclick = async () => { await DB.limpa().catch(() => { }); box.innerHTML = ''; };
+  $('#rcCont').onclick = () => recupera(est);
+}
+async function recupera(est) {
+  try {
+    busy('Reabrindo seus arquivos…'); await libs();
+    for (const s of est.srcs) { if (SRC[s.id]) continue; const r = await DB.get('src:' + s.id); if (r) await carregaSrc(s.id, r.nome, r.bytes, r.cor); }
+    const o = JSON.parse(est.S); o.pages = o.pages.filter(p => !p.src || SRC[p.src]); Object.assign(S, o);
+    seq = Math.max(seq, est.seq || 0, ...S.pages.map(p => +p.id.slice(1) || 0)) + 1;
+    $('#nome').value = est.nome || 'documento'; busyOff(); mostraWs(); atualiza(); toast('Tudo de volta, do jeito que você deixou', 3000, 'historico');
+  } catch (e) { busyOff(); toast('Não consegui reabrir: ' + e.message, 6000); }
+}
+function fechaDoc() {
+  abreDlg({ icone: 'sair', cor: '#e5484d', titulo: 'Fechar este documento?', sub: 'As páginas e tudo o que você fez aqui somem deste navegador. Baixe o PDF antes se ainda precisar dele.' },
+    [{ t: 'Cancelar', fn: () => { } }, { t: 'Fechar documento', pri: true, fn: async () => { S.pages = []; S.num = S.wm = S.meta = null; S.saida = { compr: 'nao', cinza: false }; sel.clear(); hist.length = refaz.length = 0; for (const k in SRC) { SRC[k].pdf.destroy(); delete SRC[k]; } baseCache.clear(); botoesHist(); await DB.limpa().catch(() => { }); $('#nome').value = 'documento'; mostraHome(); } }]);
+}
+
+/* =====================================================================
+   Tema, entradas e inicialização
+   ===================================================================== */
+function trocaTema(t) { const n = t || (document.documentElement.dataset.tema === 'escuro' ? 'claro' : 'escuro'); document.documentElement.dataset.tema = n; localStorage.setItem('papelada.tema', n); pintaTema(); }
+function pintaTema() { const e = document.documentElement.dataset.tema === 'escuro'; ['#bTema1', '#bTema2'].forEach(s => $(s).innerHTML = ic(e ? 'sol' : 'lua')); }
+$('#bTema1').onclick = () => trocaTema(); $('#bTema2').onclick = () => trocaTema();
+$('#file').onchange = async e => {
+  const fs = [...e.target.files]; e.target.value = ''; $('#file').accept = 'application/pdf,.pdf,image/*,.heic,.heif';
+  const ok = await importa(fs);
+  if (ok && ferramentaPendente) { const t = ferramentaPendente; ferramentaPendente = null; setTimeout(() => ferramenta(t), 150); } else ferramentaPendente = null;
+};
+let dragN = 0;
+addEventListener('dragenter', e => { if (e.dataTransfer.types.includes('Files')) { dragN++; $('#solta').classList.add('on'); } });
+addEventListener('dragleave', e => { if (e.dataTransfer.types.includes('Files') && --dragN <= 0) { dragN = 0; $('#solta').classList.remove('on'); } });
+addEventListener('dragover', e => { if (e.dataTransfer.types.includes('Files')) e.preventDefault(); });
+addEventListener('drop', e => { if (!e.dataTransfer.files.length) return; e.preventDefault(); dragN = 0; $('#solta').classList.remove('on'); importa(e.dataTransfer.files); });
+addEventListener('paste', e => { const fs = [...(e.clipboardData?.files || [])]; if (fs.length && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) importa(fs); });
+addEventListener('beforeunload', () => { if (S.pages.length) salvaAgora(); });
+$('#bAdd').onclick = () => $('#file').click();
+$('#bTodas').onclick = () => { sel = sel.size === S.pages.length ? new Set() : new Set(S.pages.map(p => p.id)); atualiza(); };
+$$('.barra [data-acao]').forEach(b => b.onclick = () => acao(b.dataset.acao));
+$('#bFechar').onclick = fechaDoc;
+$('#zoom').oninput = e => document.documentElement.style.setProperty('--tw', e.target.value + 'px');
+$('#bUndo').onclick = desfaz; $('#bRedo').onclick = refazer;
+$('#bBaixar').onclick = baixaPrincipal;
+$('#voltaHome').onclick = mostraHome;
+const medidor = document.createElement('canvas').getContext('2d');
+const ajustaNome = () => { const i = $('#nome'), cs = getComputedStyle(i); medidor.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; i.style.width = Math.max(40, Math.ceil(medidor.measureText(i.value || ' ').width) + 4) + 'px'; };
+document.fonts && document.fonts.ready.then(ajustaNome);
+addEventListener('pointerdown', e => { const s = $('#side'); if (s.classList.contains('aberta') && !e.target.closest('#side,#fab')) s.classList.remove('aberta'); });
+$('#nome').oninput = () => { ajustaNome(); salvaDepois(); };
+new MutationObserver(ajustaNome).observe($('#ws'), { attributes: true, attributeFilter: ['hidden'] });
+$('#fab').onclick = () => $('#side').classList.toggle('aberta');
+let pedidoInstalar = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedidoInstalar = e; $('#bInstalar').hidden = false; });
+$('#bInstalar').onclick = async () => { if (!pedidoInstalar) return; pedidoInstalar.prompt(); await pedidoInstalar.userChoice; pedidoInstalar = null; $('#bInstalar').hidden = true; };
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
+
+/* textos com ícones */
+const comIc = (sel, i, t) => { $(sel).innerHTML = ic(i) + (t ? `<span>${t}</span>` : ''); };
+comIc('#ctaAbrir', 'mais', 'Escolher PDFs ou fotos'); comIc('#bInstalar', 'instalar', 'Instalar');
+comIc('#bBaixar', 'baixar', 'Baixar PDF'); comIc('#bAdd', 'mais', 'Adicionar'); comIc('#bTodas', 'todas', 'Selecionar todas');
+comIc('.barra [data-acao=branco]', 'branco', 'Página em branco'); comIc('.barra [data-acao=inverter]', 'inverter', 'Inverter ordem'); comIc('#bFechar', 'sair', 'Fechar documento');
+comIc('#bUndo', 'undo'); comIc('#bRedo', 'redo'); comIc('#icBusca', 'buscar'); comIc('#icCmd', 'cmd'); comIc('#icZoom', 'zmais'); comIc('#icPal', 'buscar');
+comIc('#edFecha', 'check', 'Pronto'); comIc('#edAnt', 'esq'); comIc('#edProx', 'dir'); comIc('#edMais', 'zmais'); comIc('#edMenos', 'zmenos');
+comIc('#fab', 'ferramentas', 'Ferramentas'); $('#solta').innerHTML = ic('baixar') + 'Solte os arquivos aqui';
+$('#selos').innerHTML = [['infinito', 'Sem limite de tamanho'], ['usuario', 'Sem cadastro'], ['wifi', 'Funciona offline'], ['undo', 'Ctrl+Z em tudo']].map(([i, t]) => `<span>${ic(i)}${t}</span>`).join('');
+$('#chip1').innerHTML = ic('juntar') + 'Juntar'; $('#chip2').innerHTML = ic('assinar') + 'Assinar'; $('#chip3').innerHTML = ic('tarjar') + 'Tarjar';
+$('#mtoast').innerHTML = ic('check') + 'contrato.pdf pronto · enviado a servidores: <b>0 bytes</b>';
+$$('.ntools').forEach(e => e.textContent = TOOLS.length);
+pintaTema(); montaTools(); montaLateral(); montaRecup();
+libs().catch(() => { });
+window.__pap = { S, SRC, importa, geraFinal, montaVetor, rasteriza, boxConv, v2u, u2v, zip, ferramenta, edAbre, edAdd, E, atualiza, marca, nup, cropAuto, mudaCrop, achaVazias, procura, DB, recupera, infoDe };
+</script>
+</body>
+</html>
