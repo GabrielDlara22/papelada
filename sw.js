@@ -1,5 +1,5 @@
 // Papelada: guarda o site e as bibliotecas para funcionar sem internet
-const CACHE = 'papelada-v2';
+const CACHE = 'papelada-v3';
 const PRE = [
   './', './index.html', './icone.svg', './manifest.webmanifest',
   'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',

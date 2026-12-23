@@ -6,36 +6,38 @@
 
 ![Página inicial](docs/inicio.jpg)
 
-A maioria dos sites de PDF funciona assim: você envia o seu documento para o servidor da empresa, espera, baixa o resultado. Se precisar de duas coisas (juntar *e* assinar *e* comprimir), repete tudo três vezes. E o seu contrato, RG ou holerite passou pelo computador de outra pessoa.
+A maioria dos sites de PDF funciona assim: você envia o seu documento para o servidor da empresa, espera e baixa o resultado. Se precisar de duas coisas (juntar *e* assinar *e* comprimir), repete tudo três vezes. E o seu contrato, RG ou holerite passou pelo computador de outra pessoa.
 
 A Papelada faz o contrário: **leva as ferramentas até o arquivo**. Tudo acontece no seu computador ou celular. Dá para abrir a página, desligar a internet e continuar usando.
 
-## O que dá para fazer (34 ferramentas)
+## O que dá para fazer (37 ferramentas)
 
 | Organizar | Editar | Converter | Otimizar | Privacidade |
 |---|---|---|---|---|
-| Juntar PDFs | Assinar (desenhando) | Fotos para PDF, **inclusive HEIC do iPhone** | Comprimir **mantendo o texto selecionável** | **Tarja preta de verdade** |
-| Dividir (cada página, a cada N, por intervalos) | **Rubricar todas as páginas** | PDF para imagens (até 300 dpi) | Preto e branco | **Proteger com senha** |
-| Organizar arrastando | Escrever, marca-texto, corretivo, imagem | **PDF para Word (.docx)** | 2, 4 ou 6 páginas por folha | Remover senha |
-| Girar, apagar, extrair, duplicar | Numerar páginas | **PDF para Excel (.xlsx)** | | Limpar dados escondidos (metadados) |
-| **Achar e tirar páginas em branco** | Marca d'água (inclusive em mosaico) | **OCR: PDF escaneado vira pesquisável** | | |
-| **Procurar texto entre as páginas** | **Preencher formulários** | Tirar as imagens do PDF (qualidade original) | | |
-| **Comparar duas versões** (palavra por palavra) | Recortar margens (automático) | PDF para texto | | |
-| | **Assinatura digitada** em letra cursiva | **Word para PDF** (texto continua pesquisável) | | |
-| | **Carimbos** (PAGO, APROVADO, RECEBIDO + data), ✓ / ✗, data de hoje | **Excel para PDF** (uma aba vira páginas) | | |
+| Juntar PDFs | Assinar (desenhando ou **digitando em letra cursiva**) | **Word para PDF** | Comprimir **mantendo o texto selecionável** | **Assinatura digital com certificado A1 (ICP-Brasil)** |
+| Dividir (cada página, a cada N, por intervalos) | **Editar o texto que já está no PDF** | **PowerPoint para PDF** | **Vários PDFs de uma vez** (vira um .zip) | **Tarja preta de verdade** |
+| Organizar arrastando | **Rubricar todas as páginas** | **Excel para PDF** | Preto e branco | **Proteger com senha** |
+| Girar, apagar, extrair, duplicar | **Carimbos** (PAGO, APROVADO, RECEBIDO + data), ✓ / ✗, data de hoje | Fotos para PDF, **inclusive HEIC do iPhone** | 2, 4 ou 6 páginas por folha | Remover senha |
+| **Achar e tirar páginas em branco** | Escrever, marca-texto, corretivo, imagem | **PDF para Word (.docx)** e **para Excel (.xlsx)** | | Limpar dados escondidos (metadados) |
+| **Procurar texto entre as páginas** | Numerar páginas, marca d'água | **OCR: PDF escaneado vira pesquisável** (até página de lado) | | |
+| **Comparar duas versões** (palavra por palavra) | **Preencher formulários**, recortar margens | PDF para imagens, tirar as imagens, PDF para texto | | |
 
-No celular, o botão **Enviar** manda o PDF pronto direto para o WhatsApp, e-mail etc.
+No celular, o botão **Enviar** manda o PDF pronto direto para o WhatsApp, o e-mail etc.
 
-E o principal: **você combina tudo de uma vez**. Junta três arquivos, gira, apaga uma página, assina, numera, comprime, e baixa uma vez só.
+E o principal: **você combina tudo de uma vez**. Junta três arquivos, gira, apaga uma página, assina, numera, comprime e baixa uma vez só.
 
 ![Área de trabalho](docs/area-de-trabalho.jpg)
 
 ## Diferenças que importam
 
+- **Assinatura com validade jurídica.** Com o seu certificado digital A1 (.pfx), o PDF sai assinado no padrão **PAdES** (ICP-Brasil), com selo visível. Qualquer alteração depois da assinatura é detectada. O certificado e a senha não saem do navegador. Conferido com OpenSSL e pyHanko; dá para validar em validar.iti.gov.br.
+- **Editar o texto original de verdade.** Clique numa linha do PDF e reescreva. O texto antigo é **removido dos comandos da página**, e não só coberto: ninguém consegue copiar nem achar na busca o valor que você trocou. O resto da página continua texto.
 - **Tarja que esconde mesmo.** Muitos programas só desenham um retângulo preto por cima, e o texto continua lá embaixo (dá para copiar). Aqui a página tarjada é refeita do zero e o que estava embaixo deixa de existir no arquivo.
+- **Word, PowerPoint e Excel para PDF com texto de verdade.** O fundo (tabelas, imagens, gráficos) vira imagem e o texto é escrito por cima como texto vetorial, com fontes de mesma medida das do Office (Carlito, Caladea, Arimo, Tinos, Cousine). O documento fica igual mesmo em quem não tem Office, nítido em qualquer zoom, e leve: um .docx de 4 páginas virou um PDF de 104 KB.
 - **Compressão que não estraga o PDF.** Só as fotos e escaneamentos de dentro do PDF são recomprimidos, com o **mozjpeg** (o mesmo compressor do Squoosh, do Google). O texto continua texto: num relatório de teste, 688 KB viraram 85 KB e o texto continuou copiável.
+- **OCR que endireita sozinho.** Página escaneada de lado ou de cabeça para baixo é detectada e lida na posição certa.
 - **Ctrl+Z em tudo.** Errou? Desfaz. Fechou a aba sem querer? Ao voltar, aparece "Continuar de onde parou" (salvo só no seu navegador).
-- **PDF limpo.** O arquivo final não carrega autor, programa nem histórico do original.
+- **Aguenta arquivo grande.** Testado com 300 páginas (abre em 0,3 s) e com um escaneado de 51 MB / 150 páginas. As miniaturas longe da tela são descartadas para não pesar no celular.
 - **Sem limite, sem cadastro, sem anúncio.** Funciona offline e pode ser instalado como aplicativo.
 - **Atalhos:** `Ctrl+K` abre a paleta de comandos, `R` gira, `D` duplica, `Del` apaga, `Ctrl+F` procura, `Ctrl+S` baixa.
 
@@ -51,20 +53,24 @@ E o principal: **você combina tudo de uma vez**. Junta três arquivos, gira, ap
 | [PDF.js](https://github.com/mozilla/pdf.js) (Mozilla) | desenhar as páginas, ler o texto e o layout |
 | [Tesseract.js](https://github.com/naptha/tesseract.js) | OCR em português |
 | [jSquash / mozjpeg](https://github.com/jamsinclair/jSquash) | compressão de imagem em WebAssembly |
+| [node-forge](https://github.com/digitalbazaar/forge) | ler o certificado A1 e gerar a assinatura CMS |
+| [docx-preview](https://github.com/VolodymyrBaydalka/docxjs) | desenhar documentos do Word |
+| [pptx-renderer](https://github.com/aiden0z/pptx-renderer) | desenhar slides do PowerPoint, com gráficos |
+| [snapdom](https://github.com/zumerlab/snapdom) | fotografar o fundo do documento desenhado |
+| [fontkit](https://github.com/foliojs/fontkit) + [Fontsource](https://fontsource.org) | embutir as fontes compatíveis com as do Office |
 | [docx](https://github.com/dolanmiu/docx) | gerar o arquivo do Word |
-| [SheetJS](https://github.com/SheetJS/sheetjs) | gerar a planilha do Excel |
+| [SheetJS](https://github.com/SheetJS/sheetjs) | ler e gerar planilhas |
 | [heic-to](https://github.com/hoppergee/heic-to) (libheif) | abrir fotos HEIC do iPhone |
 | [jsdiff](https://github.com/kpdecker/jsdiff) | comparar versões |
-| [docx-preview](https://github.com/VolodymyrBaydalka/docxjs) | desenhar documentos do Word |
-| [snapdom](https://github.com/zumerlab/snapdom) | transformar o documento desenhado em imagem de alta resolução |
 | [pdf-encrypt-lite](https://github.com/smither777/pdfsmaller-pdfencryptlite) | proteger com senha |
 
 Algumas partes feitas à mão:
+- a assinatura **PAdES** (CMS com `signingCertificateV2`, ByteRange e selo visível);
+- o leitor de comandos de página que acompanha as matrizes de texto para apagar só a linha editada;
 - a geometria que mantém textos e assinaturas no lugar certo mesmo em páginas giradas ou recortadas;
 - o leitor de layout que transforma linhas soltas em parágrafos, títulos e colunas de tabela (para o Word e o Excel);
-- a detecção de página em branco e o recorte automático de margens;
-- o gravador de `.zip`;
-- o arrastar-e-soltar que funciona com mouse e com o dedo.
+- a detecção de página em branco, de página de lado (OCR) e o recorte automático de margens;
+- o gravador de `.zip` e o arrastar-e-soltar que funciona com mouse e com o dedo.
 
 ## Rodar localmente
 
